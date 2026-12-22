@@ -8,7 +8,7 @@ Markum Reed, Ph.D. (2026)
 
 | File | For |
 | :--- | :--- |
-| [Business-Application-Development.pdf](Business-Application-Development.pdf) | Reading on screen or printing (720 pages) |
+| [Business-Application-Development.pdf](Business-Application-Development.pdf) | Reading on screen or printing (724 pages) |
 | [Business-Application-Development.epub](Business-Application-Development.epub) | E-readers and reading apps |
 
 To keep a copy, open the file and choose **Download raw file**.
@@ -16,7 +16,7 @@ To keep a copy, open the file and choose **Download raw file**.
 The student files the book uses, such as its datasets and example programs, are in the
 companion repository, [business-app-dev-companion](https://github.com/markumreed/business-app-dev-companion).
 
-This edition: December 18, 2026.
+This edition: December 22, 2026.
 
 ## License
 
