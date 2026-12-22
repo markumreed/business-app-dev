@@ -6,6 +6,10 @@ Markum Reed, Ph.D. (2026)
 
 ## Read the book
 
+**Read it online:** [markumreed.github.io/business-app-dev](https://markumreed.github.io/business-app-dev/)
+
+You can also download it:
+
 | File | For |
 | :--- | :--- |
 | [Business-Application-Development.pdf](Business-Application-Development.pdf) | Reading on screen or printing (724 pages) |
