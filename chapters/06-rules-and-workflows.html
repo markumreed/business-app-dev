@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+
+<title>6&nbsp; Business Rules and Workflows – Business Application Development in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/07-object-modeling.html" rel="next">
+<link href="../chapters/05-requirements.html" rel="prev">
+<link href="../web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../web/web.css">
+<meta property="og:title" content="6&nbsp; Business Rules and Workflows – Business Application Development in the Age of AI">
+<meta property="og:description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+<meta property="og:site_name" content="Business Application Development in the Age of AI">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Business Application Development in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/python-for-business/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Python for Business</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-requirements.html">Part II · Understanding and Modeling the Business</a></li><li class="breadcrumb-item"><a href="../chapters/06-rules-and-workflows.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I · Foundations of AI-Augmented Development</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-business-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-development-environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Modern Development Environment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-reading-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Computational Thinking and Reading Code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-working-with-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II · Understanding and Modeling the Business</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">From Business Problems to Requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-rules-and-workflows.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-object-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Object-Oriented Business Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-data-and-persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Business Data and Persistence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III · Building and Managing Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ai-assisted-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AI-Assisted Application Development</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-version-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Version Control and Development Evidence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-architecture-and-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Application Architecture and Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-changing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Managing Changing Requirements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV · Evaluating Business Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-testing-and-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Testing and Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-debugging-and-defect-investigation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Debugging and Defect Investigation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-human-centered-application-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Human-Centered Application Design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-generative-ai-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Applications Powered by Generative AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-security-privacy-responsible-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Security, Privacy, and Responsible AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V · Delivering Business Value</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-deploying-operating-maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Deploying, Operating, and Maintaining Applications</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-business-value-readiness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-communicating-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Capstone: Developing an AI-Augmented Business Application</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-oop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Object-Oriented Programming Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-git.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Git and GitHub Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">SQL and Database Fundamentals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-apis-json.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">APIs, HTTP, and JSON Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">AI Prompting and Context Engineering Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-requirements-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Requirements and Business Rule Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-testing-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Testing and Defect Reporting Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-documentation-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">AI Logs and Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-business-problem" id="toc-the-business-problem" class="nav-link active" data-scroll-target="#the-business-problem"><span class="header-section-number">6.1</span> The Business Problem</a></li>
+  <li><a href="#essential-concepts" id="toc-essential-concepts" class="nav-link" data-scroll-target="#essential-concepts"><span class="header-section-number">6.2</span> Essential Concepts</a>
+  <ul class="collapse">
+  <li><a href="#policies-rules-and-their-parts" id="toc-policies-rules-and-their-parts" class="nav-link" data-scroll-target="#policies-rules-and-their-parts"><span class="header-section-number">6.2.1</span> Policies, rules, and their parts</a></li>
+  <li><a href="#superficially-similar-rules-different-behavior" id="toc-superficially-similar-rules-different-behavior" class="nav-link" data-scroll-target="#superficially-similar-rules-different-behavior"><span class="header-section-number">6.2.2</span> Superficially similar rules, different behavior</a></li>
+  <li><a href="#decision-tables" id="toc-decision-tables" class="nav-link" data-scroll-target="#decision-tables"><span class="header-section-number">6.2.3</span> Decision tables</a></li>
+  <li><a href="#workflows-and-bpmn" id="toc-workflows-and-bpmn" class="nav-link" data-scroll-target="#workflows-and-bpmn"><span class="header-section-number">6.2.4</span> Workflows and BPMN</a></li>
+  <li><a href="#improving-the-process-not-only-automating-it" id="toc-improving-the-process-not-only-automating-it" class="nav-link" data-scroll-target="#improving-the-process-not-only-automating-it"><span class="header-section-number">6.2.5</span> Improving the process, not only automating it</a></li>
+  <li><a href="#givenwhenthen-scenarios" id="toc-givenwhenthen-scenarios" class="nav-link" data-scroll-target="#givenwhenthen-scenarios"><span class="header-section-number">6.2.6</span> Given–When–Then scenarios</a></li>
+  </ul></li>
+  <li><a href="#think-before-you-code" id="toc-think-before-you-code" class="nav-link" data-scroll-target="#think-before-you-code"><span class="header-section-number">6.3</span> Think Before You Code</a></li>
+  <li><a href="#working-with-ai" id="toc-working-with-ai" class="nav-link" data-scroll-target="#working-with-ai"><span class="header-section-number">6.4</span> Working with AI</a></li>
+  <li><a href="#under-the-hood" id="toc-under-the-hood" class="nav-link" data-scroll-target="#under-the-hood"><span class="header-section-number">6.5</span> Under the Hood</a></li>
+  <li><a href="#verify-the-solution" id="toc-verify-the-solution" class="nav-link" data-scroll-target="#verify-the-solution"><span class="header-section-number">6.6</span> Verify the Solution</a></li>
+  <li><a href="#when-things-go-wrong" id="toc-when-things-go-wrong" class="nav-link" data-scroll-target="#when-things-go-wrong"><span class="header-section-number">6.7</span> When Things Go Wrong</a></li>
+  <li><a href="#the-business-decision" id="toc-the-business-decision" class="nav-link" data-scroll-target="#the-business-decision"><span class="header-section-number">6.8</span> The Business Decision</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">6.9</span> Chapter Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">6.10</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#conceptual-review" id="toc-conceptual-review" class="nav-link" data-scroll-target="#conceptual-review"><span class="header-section-number">6.10.1</span> Conceptual review</a></li>
+  <li><a href="#critical-thinking" id="toc-critical-thinking" class="nav-link" data-scroll-target="#critical-thinking"><span class="header-section-number">6.10.2</span> Critical thinking</a></li>
+  <li><a href="#applied-business-exercises" id="toc-applied-business-exercises" class="nav-link" data-scroll-target="#applied-business-exercises"><span class="header-section-number">6.10.3</span> Applied business exercises</a></li>
+  <li><a href="#code-reading" id="toc-code-reading" class="nav-link" data-scroll-target="#code-reading"><span class="header-section-number">6.10.4</span> Code reading</a></li>
+  <li><a href="#ai-assisted-development" id="toc-ai-assisted-development" class="nav-link" data-scroll-target="#ai-assisted-development"><span class="header-section-number">6.10.5</span> AI-assisted development</a></li>
+  <li><a href="#verification" id="toc-verification" class="nav-link" data-scroll-target="#verification"><span class="header-section-number">6.10.6</span> Verification</a></li>
+  <li><a href="#independent-programming" id="toc-independent-programming" class="nav-link" data-scroll-target="#independent-programming"><span class="header-section-number">6.10.7</span> Independent programming</a></li>
+  <li><a href="#creative-and-ethical-reasoning" id="toc-creative-and-ethical-reasoning" class="nav-link" data-scroll-target="#creative-and-ethical-reasoning"><span class="header-section-number">6.10.8</span> Creative and ethical reasoning</a></li>
+  <li><a href="#communication-and-reflection" id="toc-communication-and-reflection" class="nav-link" data-scroll-target="#communication-and-reflection"><span class="header-section-number">6.10.9</span> Communication and reflection</a></li>
+  </ul></li>
+  <li><a href="#portfolio-deliverable" id="toc-portfolio-deliverable" class="nav-link" data-scroll-target="#portfolio-deliverable"><span class="header-section-number">6.11</span> Portfolio Deliverable</a></li>
+  <li><a href="#chapter-references" id="toc-chapter-references" class="nav-link" data-scroll-target="#chapter-references">Chapter References</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-requirements.html">Part II · Understanding and Modeling the Business</a></li><li class="breadcrumb-item"><a href="../chapters/06-rules-and-workflows.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch06" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Aisha Rahman manages sales for the western region of Kestrel Ridge Outfitters (the fictional retailer in this book’s case). She approves her team’s expenses on her phone, usually in a store parking lot between visits. When you ask to watch her do it, she opens an email from Jun Park. The attachment is a spreadsheet that her phone renders as a grid of tiny numbers. She scrolls once, types “approved,” and sends.</p>
+<p>“What did you just approve?” you ask.</p>
+<p>“Jun’s week,” she says. “Whatever was on it.”</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Business Question
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Who must do what, in what order, and on what information, for an expense to be reimbursed correctly? And can every rule in that process be written down precisely enough that two people, or a person and a program, will always reach the same decision?</p>
+</div>
+</div>
+<p><strong>Why this chapter matters.</strong> In Chapter 5 we turned conversations into requirements and recorded a decision on the most consequential reading in EP-7. However, requirements in prose are still ambiguous in ways that only become visible when they are laid side by side. In this chapter we introduce three structured representations that a policy owner can read and a program can execute: <strong>decision tables</strong> for rules, <strong>workflow models</strong> for who does what, and <strong>Given–When–Then scenarios</strong> for acceptance criteria. When we structure a policy <em>before</em> generating code, we leave an AI assistant fewer business questions to decide on our behalf.</p>
+<p><strong>Connections.</strong> Chapter 5 settled rule 7.2 in prose. In this chapter we put all of EP-7 into forms that can be checked row by row. The conditional statements of Chapter 3 return here as <strong>executable business rules</strong>, where each <code class="nobreak">if</code> corresponds to a row of a decision table that Renée can read. Chapter 7 then gives those rules a single owner in the code.</p>
+<p><strong>Learning objectives.</strong> After studying this chapter, you should be able to:</p>
+<ol type="1">
+<li>Express business rules as decision tables.</li>
+<li>Model a workflow with roles, triggers, activities, and decisions in introductory BPMN.</li>
+<li>Write Given–When–Then scenarios.</li>
+<li>Detect inconsistent boundary conventions across rules.</li>
+<li>Explain DMN as a standard for decisions, including its Unique hit policy.</li>
+<li>Identify waste in an as-is process and explain how a to-be process improves on it, not only automates it.</li>
+</ol>
+<p><strong>Key terms:</strong> activity · approval · as-is process · BPMN · business process improvement · business rule · decision table · DMN · exception · gap · gateway · Given–When–Then · hit policy · limit · overlap · policy · role · scenario · to-be process · trigger · value-added analysis · waste analysis · workflow</p>
+<section id="the-business-problem" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="the-business-problem"><span class="header-section-number">6.1</span> The Business Problem</h2>
+<p>Aisha’s approval illustrates a failure that no rule function can fix. The approval rule decided in Chapter 5 applies per line. However, the current <em>workflow</em> delivers whole reports to approvers as attachments they cannot read on the device they use. The rule says one thing, and the process makes another thing happen. Therefore, Kestrel Ridge’s audit finding (lines over $500 with no recorded approval) is as much a workflow failure as a rule failure.</p>
+<p>Four readings of EP-7 also remain open from earlier chapters, and the workflow cannot be designed until they are settled:</p>
+<ul>
+<li><strong>7.3 (A4):</strong> is a receipt required for a line of exactly $75.00?</li>
+<li><strong>7.6 (A5):</strong> is a claim submitted on day 60 on time?</li>
+<li><strong>7.4 (A7):</strong> when one employee pays for a shared meal, does the $60 limit apply to each attendee?</li>
+<li><strong>7.4 (A8):</strong> is “per day” a calendar day?</li>
+</ul>
+<p>The goal of this chapter is to complete application v0.3. This means that every rule in EP-7 except currency conversion (rule 7.7, Chapter 11) is expressed in a structured form that Renée Okafor has approved, together with a model of the new workflow and a set of executable acceptance scenarios.</p>
+</section>
+<section id="essential-concepts" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="essential-concepts"><span class="header-section-number">6.2</span> Essential Concepts</h2>
+<section id="policies-rules-and-their-parts" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="policies-rules-and-their-parts"><span class="header-section-number">6.2.1</span> Policies, rules, and their parts</h3>
+<p>A <strong>policy</strong> states an organization’s intent, as EP-7.1 does: “Employees may claim reasonable expenses incurred on company business.” A <strong>business rule</strong> is a precise, testable statement derived from a policy. It tells us that, given these facts, this conclusion follows. EP-7 mixes the two. Section 7.1 is a policy statement that no program can test, while 7.2 through 7.7 contain rules.</p>
+<p>Rules come in recognizable kinds:</p>
+<ul>
+<li><strong>Limits</strong> compare a value with a boundary: “$500.00 or more requires approval.”</li>
+<li><strong>Exceptions</strong> carve cases out of a rule: alcohol is not reimbursable <em>except</em> for approved client entertainment.</li>
+<li><strong>Approvals</strong> require a decision by a person in a role before something can proceed.</li>
+<li><strong>Deadlines</strong> compare dates: claims within 60 days.</li>
+</ul>
+<p>Every rule has the input–rule–output shape that we saw in Chapter 3, in which facts go in and a conclusion comes out.</p>
+</section>
+<section id="superficially-similar-rules-different-behavior" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="superficially-similar-rules-different-behavior"><span class="header-section-number">6.2.2</span> Superficially similar rules, different behavior</h3>
+<p>Rules that read alike can behave differently, and the differences sit exactly where testing is most likely to be thin. In the table below we place the readings Renée confirmed on March 22 (see The Business Decision) next to the 7.2 decision from Chapter 5:</p>
+<div id="tbl-ch06-conventions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch06-conventions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.1: Boundary conventions in EP-7 after the policy owner’s decisions (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch06-conventions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 25%">
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule</th>
+<th style="text-align: left;">Wording</th>
+<th style="text-align: left;">Boundary value</th>
+<th style="text-align: left;">Result at the boundary</th>
+<th style="text-align: left;">Convention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">7.2 approval</td>
+<td style="text-align: left;">“$500.00 or more”</td>
+<td style="text-align: left;">$500.00</td>
+<td style="text-align: left;">Requires approval</td>
+<td style="text-align: left;">Inclusive (<code class="nobreak">&gt;=</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">7.3 receipt</td>
+<td style="text-align: left;">“over $75”</td>
+<td style="text-align: left;">$75.00</td>
+<td style="text-align: left;">No receipt required</td>
+<td style="text-align: left;">Exclusive (<code class="nobreak">&gt;</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7.4 meals</td>
+<td style="text-align: left;">“up to $60 per person per day”</td>
+<td style="text-align: left;">$60.00 for one person</td>
+<td style="text-align: left;">Within the limit</td>
+<td style="text-align: left;">Inclusive (<code class="nobreak">&lt;=</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">7.6 deadline</td>
+<td style="text-align: left;">“within 60 days”</td>
+<td style="text-align: left;">Day 60</td>
+<td style="text-align: left;">On time</td>
+<td style="text-align: left;">Inclusive (<code class="nobreak">&lt;=</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Two rules in one short policy now use opposite conventions for money, since 7.2 includes its limit and 7.3 excludes its limit. Renée chose both deliberately. However, the contrast is still a <strong>consistency risk</strong>. For example, a developer who learns “our limits are inclusive” from 7.2 will get 7.3 wrong. A decision table puts the two side by side, where the difference cannot be missed.</p>
+</section>
+<section id="decision-tables" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="decision-tables"><span class="header-section-number">6.2.3</span> Decision tables</h3>
+<p>The Decision Model and Notation (DMN) standard defines a decision table as “a tabular representation of decision logic, based on a discretization of the possible values of the inputs of a decision, and organized into rules that map discretized input values onto discrete output values” <span class="citation" data-cites="omg2026">(<a href="../references.html#ref-omg2026" role="doc-biblioref">Object Management Group, 2026</a>)</span>. In plainer terms, the rows divide the possible inputs into ranges, and each row says what to conclude for inputs in its range.</p>
+<p>EP-7.2 and 7.3 both depend on one input, the line’s total paid. Therefore, they fit in one table:</p>
+<div id="tbl-ch06-table" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch06-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.2: Decision table for EP-7.2 and 7.3 (hit policy: Unique)
+</figcaption>
+<div aria-describedby="tbl-ch06-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 48%">
+<col style="width: 19%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule</th>
+<th style="text-align: left;">Line total</th>
+<th style="text-align: left;">Needs approval</th>
+<th style="text-align: left;">Needs receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">R1</td>
+<td style="text-align: left;">$0.00 to $75.00, both included</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R2</td>
+<td style="text-align: left;">over $75.00 and under $500.00</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R3</td>
+<td style="text-align: left;">$500.00 or more</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A decision table also needs a <strong>hit policy</strong>, which says what to do when an input matches more than one row. DMN’s default is <strong>Unique</strong>: “no overlap is possible, and all rules are disjoint. Only a single rule can be matched” <span class="citation" data-cites="omg2026">(<a href="../references.html#ref-omg2026" role="doc-biblioref">Object Management Group, 2026</a>)</span>. Under a Unique hit policy, we can find two kinds of error mechanically:</p>
+<ul>
+<li>a <strong>gap</strong>: an input that no row matches, for which the table gives no answer</li>
+<li>an <strong>overlap</strong>: an input that two rows match, possibly with different answers</li>
+</ul>
+<p>Both errors hide at boundaries. Thus, a checker that evaluates the table at every boundary value, and one cent either side, finds them. We build one in Under the Hood.</p>
+</section>
+<section id="workflows-and-bpmn" class="level3" data-number="6.2.4">
+<h3 data-number="6.2.4" class="anchored" data-anchor-id="workflows-and-bpmn"><span class="header-section-number">6.2.4</span> Workflows and BPMN</h3>
+<p>A <strong>workflow</strong> (or business process) is the sequence of work by which a business outcome is produced. A workflow model shows:</p>
+<ul>
+<li><strong>roles:</strong> who does the work (employee, manager, Accounts Payable)</li>
+<li><strong>triggers:</strong> the events that start or advance the work (an expense incurred, a report submitted)</li>
+<li><strong>activities:</strong> the work itself (enter lines, approve, export for payment)</li>
+<li><strong>decisions:</strong> points where the path splits (does any line need approval?)</li>
+</ul>
+<p>Business Process Model and Notation (BPMN) is the standard notation for such models. Its stated goal is “a notation that is readily understandable by all business users,” from analysts to developers <span class="citation" data-cites="omg2014">(<a href="../references.html#ref-omg2014" role="doc-biblioref">Object Management Group, 2014</a>)</span>. For introductory BPMN we need only a handful of its elements:</p>
+<div id="tbl-ch06-bpmn" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch06-bpmn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.3: Introductory BPMN elements, with descriptions quoted from the BPMN 2.0.2 specification <span class="citation" data-cites="omg2014">(<a href="../references.html#ref-omg2014" role="doc-biblioref">Object Management Group, 2014</a>)</span>
+</figcaption>
+<div aria-describedby="tbl-ch06-bpmn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 63%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">BPMN element</th>
+<th style="text-align: left;">Specification’s description</th>
+<th style="text-align: left;">Drawn as</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Event</td>
+<td style="text-align: left;">“something that ‘happens’ during the course of a Process”</td>
+<td style="text-align: left;">Circle</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Activity</td>
+<td style="text-align: left;">“a generic term for work that company performs”</td>
+<td style="text-align: left;">Rounded rectangle</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gateway</td>
+<td style="text-align: left;">Controls “the divergence and convergence of Sequence Flows”</td>
+<td style="text-align: left;">Diamond</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sequence flow</td>
+<td style="text-align: left;">The order in which activities are performed</td>
+<td style="text-align: left;">Solid arrow</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lane</td>
+<td style="text-align: left;">Lanes “organize and categorize Activities”, usually by role</td>
+<td style="text-align: left;">Horizontal or vertical band</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>We draw the diagrams in this chapter with a general-purpose diagram tool in BPMN’s spirit, using circles for events, rectangles for activities, diamonds for decisions, and boxes for lanes. A full BPMN tool adds precise symbols for message flows, timers, and many kinds of events.</p>
+<p>An <strong>as-is</strong> model describes the process as it works today, while a <strong>to-be</strong> model describes the process as it should work. It is important to draw the as-is model first, and to draw it from observation rather than from the policy, because this is what reveals where today’s process loses approvals.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-ch06-asis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch06-asis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-fig-alt="As-is expense workflow in three lanes. Employee: expense incurred, fill in a spreadsheet and photograph receipts, email the report to the manager. Manager: a decision, reply approved or no reply; no reply loops back to the employee following up. Employee: forward the approved email thread to Accounts Payable. Accounts Payable: re-key each line, then payment is scheduled." data-label="fig-ch06-asis">flowchart TB
+  subgraph EMP["Employee"]
+    S((Expense&lt;br/&gt;incurred)) --&gt; A1[Fill in spreadsheet;&lt;br/&gt;photograph receipts]
+    A1 --&gt; A2[Email report&lt;br/&gt;to manager]
+    A4[Forward thread&lt;br/&gt;to Accounts Payable]
+    F[Follow up&lt;br/&gt;by email]
+  end
+  subgraph MGR["Manager"]
+    D1{Reply?}
+  end
+  subgraph AP["Accounts Payable"]
+    A5[Re-key each line&lt;br/&gt;into accounting system] --&gt; E((Payment&lt;br/&gt;scheduled))
+  end
+  A2 --&gt; D1
+  D1 -- "&amp;quot;approved&amp;quot;" --&gt; A4
+  D1 -- "no reply" --&gt; F
+  F --&gt; D1
+  A4 --&gt; A5
+  classDef lane fill:#f6f8fb,stroke:#9aa5b5,color:#1f2933
+  class EMP,MGR,AP lane
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch06-asis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: The as-is expense workflow at Kestrel Ridge (fictional). Nothing in it records which lines were approved, or by whom.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-ch06-tobe" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch06-tobe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-fig-alt="To-be expense workflow in four lanes. Employee: expense incurred, enter lines and attach receipts, submit. Application: a decision, are receipts attached where required; if not, the employee corrects and resubmits. If so, a decision, any line of $500.00 or more. If yes, Manager lane: approve or reject each flagged line; rejection returns to the employee. If no, or after approval, Accounts Payable lane: review and export for payment, then reimbursed." data-label="fig-ch06-tobe">flowchart TB
+  subgraph EMP["Employee"]
+    S((Expense&lt;br/&gt;incurred)) --&gt; T1[Enter lines;&lt;br/&gt;attach receipts]
+    T1 --&gt; T2[Submit]
+    R[Correct and&lt;br/&gt;resubmit]
+  end
+  subgraph APP["Application"]
+    D1{Receipts attached&lt;br/&gt;where required?}
+    D2{Any line of&lt;br/&gt;$500.00 or more?}
+  end
+  subgraph MGR["Manager"]
+    M1[Approve or reject&lt;br/&gt;each flagged line]
+  end
+  subgraph AP["Accounts Payable"]
+    P1[Review and export&lt;br/&gt;for payment] --&gt; E((Reimbursed))
+  end
+  T2 --&gt; D1
+  D1 -- "no" --&gt; R
+  R --&gt; D1
+  D1 -- "yes" --&gt; D2
+  D2 -- "yes" --&gt; M1
+  D2 -- "no" --&gt; P1
+  M1 -- "all approved" --&gt; P1
+  M1 -- "rejected" --&gt; R
+  classDef lane fill:#f6f8fb,stroke:#9aa5b5,color:#1f2933
+  class EMP,APP,MGR,AP lane
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch06-tobe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: The to-be workflow for application v0.3 (fictional). Each flagged line is approved separately and recorded; no line is re-keyed.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>From <a href="#fig-ch06-asis" class="quarto-xref">Figure&nbsp;<span>6.1</span></a> we see why the audit found unrecorded approvals. The only approval artifact is an email reply about a whole report, and silence loops forever. In <a href="#fig-ch06-tobe" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> the rule checks move into the application, and managers receive only the lines that need them, which is what Aisha asked for in Chapter 5. However, Jun’s request to know <em>before</em> submitting which lines will need approval is not in the to-be model yet. The team decided to watch submitters at work before designing it (Chapter 15). Late claims are not in the model either. EP-7.6 says when a claim is late, but it does not say what happens to it. This is the question that the assistant’s invented requirement FR-6 answered in Chapter 5, and it remains Renée’s to answer.</p>
+</section>
+<section id="improving-the-process-not-only-automating-it" class="level3" data-number="6.2.5">
+<h3 data-number="6.2.5" class="anchored" data-anchor-id="improving-the-process-not-only-automating-it"><span class="header-section-number">6.2.5</span> Improving the process, not only automating it</h3>
+<p>The to-be model is more than the as-is model with a computer added. <strong>Business process improvement</strong> changes how work is done in order to improve an outcome, and automation is only one of its tools. Textbooks on business process management treat it as a cycle: identify a process, discover how it actually runs, analyze it, redesign it, implement the redesign, and monitor the result <span class="citation" data-cites="dumas2018">(<a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al., 2018</a>)</span>. Two analysis techniques from that tradition fit our maps. The first is <strong>value-added analysis</strong>, which looks for “unnecessary steps of the process,” and the second is <strong>waste analysis</strong>, which looks for “sources of waste” <span class="citation" data-cites="dumas2018">(<a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al., 2018</a>)</span>. When we apply them to <a href="#fig-ch06-asis" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>, we find the waste in <a href="#tbl-ch06-waste" class="quarto-xref">Table&nbsp;<span>6.4</span></a> below.</p>
+<div id="tbl-ch06-waste" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch06-waste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.4: Waste in the as-is expense workflow and the to-be response (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch06-waste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 31%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">As-is step</th>
+<th style="text-align: left;">Waste</th>
+<th style="text-align: left;">To-be response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fill in a spreadsheet; photograph receipts; email the report</td>
+<td style="text-align: left;">Data typed into a file that no system reads</td>
+<td style="text-align: left;">Lines entered once, in the application, with receipts attached</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wait for a reply; follow up by email</td>
+<td style="text-align: left;">Waiting with no limit: “no reply” loops back to the employee</td>
+<td style="text-align: left;">Managers see only flagged lines; how long a decision may wait is not yet set</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Forward the thread to Accounts Payable</td>
+<td style="text-align: left;">A handoff that adds nothing to the decision</td>
+<td style="text-align: left;">Approved lines go to Accounts Payable directly</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A reply of “approved” for the whole report</td>
+<td style="text-align: left;">A missing control: no record of which lines were approved</td>
+<td style="text-align: left;">Each flagged line approved separately and recorded</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Re-key each line into the accounting system</td>
+<td style="text-align: left;">The same data typed a second time</td>
+<td style="text-align: left;">Approved lines exported for payment</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Two cautions follow. First, if the team had automated the as-is model, the result would have been a faster version of its failures, that is, an application that emailed whole reports and recorded “approved” against every line in them. Second, a to-be model is a hypothesis about improvement until it is measured. The as-is figures from Chapter 5, a median of 17 days to reimbursement and about two days a week of re-keying, are the baseline the new process must beat. In Chapter 19 we set how a pilot will measure whether it does.</p>
+</section>
+<section id="givenwhenthen-scenarios" class="level3" data-number="6.2.6">
+<h3 data-number="6.2.6" class="anchored" data-anchor-id="givenwhenthen-scenarios"><span class="header-section-number">6.2.6</span> Given–When–Then scenarios</h3>
+<p>When acceptance criteria are written in a consistent structure, they are easier for stakeholders to approve and for developers to automate. A widely used structure is Given–When–Then, the core of the Gherkin language used by the Cucumber testing tool. Its reference defines the three step types:</p>
+<ul>
+<li>“Given steps are used to describe the initial context of the system”</li>
+<li>“When steps are used to describe an event, or an action”</li>
+<li>“Then steps are used to describe an expected outcome, or result” <span class="citation" data-cites="cucumber2026">(<a href="../references.html#ref-cucumber2026" role="doc-biblioref">Cucumber, n.d.</a>)</span></li>
+</ul>
+<p>A scenario reads like a sentence a policy owner can check: <em>Given an expense line totaling $500.00, when the employee submits it, then it requires manager approval.</em> Each scenario is one example of a rule, and a good set covers every boundary on both sides.</p>
+</section>
+</section>
+<section id="think-before-you-code" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="think-before-you-code"><span class="header-section-number">6.3</span> Think Before You Code</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think Before You Code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>For the decision table above, list every input value you would test to be sure the table has no gaps or overlaps. How many are there, and why those?</li>
+<li>Suppose a colleague writes R2 as “$75.00 up to and including $500.00.” Which input breaks the table, and what would the application do with it?</li>
+<li>Write one Given–When–Then scenario for the day-60 decision and one for a shared meal.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="working-with-ai" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="working-with-ai"><span class="header-section-number">6.4</span> Working with AI</h2>
+<p>Structured representations are an excellent task for an AI assistant, because the policy text is short, the output format is precise, and the result can be checked mechanically. Suppose you give an assistant EP-7.2 (as reworded) and 7.3 and ask for a decision table with a Unique hit policy. It returns a well-formatted table whose second row reads:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>AI in Practice · Illustrative AI response (constructed for teaching)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 47%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule</th>
+<th style="text-align: left;">Line total</th>
+<th style="text-align: left;">Needs approval</th>
+<th style="text-align: left;">Needs receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">R2</td>
+<td style="text-align: left;">over $75.00 and up to $500.00</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The table is tidy and almost right. However, its R2 includes $500.00, and so does R3. At exactly $500.00, two rows match with different answers, since R2 says no approval and R3 says approval.</p>
+</div>
+</div>
+<p>This is the kind of error people make too. The phrase “up to” carries the inclusive habit of rule 7.4 into a place it does not belong. The difference is that a person who wrote the table can explain the choice, while the assistant produced the most typical phrasing. A checker finds the problem in milliseconds. For this reason, the team checks every table, whoever drafted it.</p>
+<p>The assistant also drafted Given–When–Then scenarios. They were good, and they became the starting point for the six in Under the Hood. However, one was rejected: <em>“Given a meal for 3 attendees, then the limit is $60.”</em> This scenario assumed the opposite of the decision Renée had just made about shared meals.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>CRIT in Action · business-rule translation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<pre class="text"><code>Context: Kestrel Ridge Outfitters (fictional), policy EP-7, word for word:
+7.2 "Expenses of $500.00 or more require manager approval before reimbursement."
+7.3 "Receipts are required for any expense over $75."
+The Controller decided on March 17 that 7.2 applies to each line's total paid.
+Role: Act as a business analyst who writes decision tables for auditors.
+Interview: Before writing the table, ask me one question at a time about any phrase
+with more than one reading. Wait for each answer. Don't resolve one yourself.
+Task: Then write one table with a Unique hit policy. Input: the line's total. Outputs:
+needs approval, needs receipt. For each boundary, say whether the value is included and
+which clause or decision says so.</code></pre>
+<p>The team’s first request gave the rules and the hit policy but asked for no questions, and R2 and R3 overlapped at $500.00. Here the first question should be whether a line of exactly $75.00 needs a receipt. That reading was still open (A4), so the question goes to Renée rather than into the chat. Check whatever comes back with <code class="nobreak">check_table</code>, because a better prompt makes an overlap less likely but does not make it impossible.</p>
+</div>
+</div>
+</section>
+<section id="under-the-hood" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="under-the-hood"><span class="header-section-number">6.5</span> Under the Hood</h2>
+<p>In code, we store the decision table as data, where each row is an interval of the line total with its two outputs. Two functions use it. First, <code class="nobreak">decide</code> returns the outputs for one input and refuses to answer if the table is ambiguous. Second, <code class="nobreak">check_table</code> evaluates the table at every boundary point and reports gaps and overlaps.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch06/decision_table.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="examples/ch06/decision_table.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""EP-7.2 and 7.3 as one decision table (Kestrel Ridge Outfitters,</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">fictional), with a checker.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">Each rule is an interval of the line total and the two outputs it produces. Hit policy:</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">Unique (exactly one rule must match every possible input), as in DMN's default.</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># (rule id, low, low included?, high, high included?, needs approval, needs receipt)</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># A high of None means no upper limit.</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>EP7_TABLE <span class="op">=</span> [</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"R1"</span>, Decimal(<span class="st">"0.00"</span>), <span class="va">True</span>, Decimal(<span class="st">"75.00"</span>), <span class="va">True</span>, <span class="va">False</span>, <span class="va">False</span>),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"R2"</span>, Decimal(<span class="st">"75.00"</span>), <span class="va">False</span>, Decimal(<span class="st">"500.00"</span>), <span class="va">False</span>, <span class="va">False</span>, <span class="va">True</span>),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"R3"</span>, Decimal(<span class="st">"500.00"</span>), <span class="va">True</span>, <span class="va">None</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">True</span>),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>BOUNDARY_POINTS <span class="op">=</span> [</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    Decimal(v)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> (</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">"0.00"</span>,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">"74.99"</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="st">"75.00"</span>,</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        <span class="st">"75.01"</span>,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">"499.99"</span>,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"500.00"</span>,</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"500.01"</span>,</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">"9999.99"</span>,</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> matches(rule: <span class="bu">tuple</span>, total: Decimal) <span class="op">-&gt;</span> <span class="bu">bool</span>:</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    _, low, low_in, high, high_in, _, _ <span class="op">=</span> rule</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    above_low <span class="op">=</span> total <span class="op">&gt;=</span> low <span class="cf">if</span> low_in <span class="cf">else</span> total <span class="op">&gt;</span> low</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    below_high <span class="op">=</span> high <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> (total <span class="op">&lt;=</span> high <span class="cf">if</span> high_in <span class="cf">else</span> total <span class="op">&lt;</span> high)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> above_low <span class="kw">and</span> below_high</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> decide(table: <span class="bu">list</span>[<span class="bu">tuple</span>], total: Decimal) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">bool</span>, <span class="bu">bool</span>]:</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""(needs approval, needs receipt); refuses to guess if the table is ambiguous."""</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    hits <span class="op">=</span> [rule <span class="cf">for</span> rule <span class="kw">in</span> table <span class="cf">if</span> matches(rule, total)]</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(hits) <span class="op">!=</span> <span class="dv">1</span>:</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(hits)<span class="sc">}</span><span class="ss"> rules match </span><span class="sc">{</span>total<span class="sc">}</span><span class="ss">; the table violates the Unique hit policy"</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hits[<span class="dv">0</span>][<span class="dv">5</span>], hits[<span class="dv">0</span>][<span class="dv">6</span>]</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_table(table: <span class="bu">list</span>[<span class="bu">tuple</span>], points: <span class="bu">list</span>[Decimal]) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">str</span>]:</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Every test point matched by no rule (a gap) or by more than one (an overlap)."""</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    problems <span class="op">=</span> []</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> total <span class="kw">in</span> points:</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>        hits <span class="op">=</span> [rule[<span class="dv">0</span>] <span class="cf">for</span> rule <span class="kw">in</span> table <span class="cf">if</span> matches(rule, total)]</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> hits:</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>            problems.append(<span class="ss">f"</span><span class="sc">{</span>total<span class="sc">}</span><span class="ss">: gap, no rule matches"</span>)</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> <span class="bu">len</span>(hits) <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>            problems.append(<span class="ss">f"</span><span class="sc">{</span>total<span class="sc">}</span><span class="ss">: overlap, rules </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(hits)<span class="sc">}</span><span class="ss"> all match"</span>)</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> problems</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Next, we run the check on the team’s table and on the assistant’s draft:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch06/check_tables.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="examples/ch06/check_tables.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Check the team's decision table and an AI draft of it against the boundary points."""</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decision_table <span class="im">import</span> BOUNDARY_POINTS, EP7_TABLE, check_table</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Drafted by an AI assistant from the policy text (see the chapter).</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare R2's upper end.</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>AI_TABLE <span class="op">=</span> [</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"R1"</span>, Decimal(<span class="st">"0.00"</span>), <span class="va">True</span>, Decimal(<span class="st">"75.00"</span>), <span class="va">True</span>, <span class="va">False</span>, <span class="va">False</span>),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"R2"</span>, Decimal(<span class="st">"75.00"</span>), <span class="va">False</span>, Decimal(<span class="st">"500.00"</span>), <span class="va">True</span>, <span class="va">False</span>, <span class="va">True</span>),</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"R3"</span>, Decimal(<span class="st">"500.00"</span>), <span class="va">True</span>, <span class="va">None</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">True</span>),</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, table <span class="kw">in</span> ((<span class="st">"Team table"</span>, EP7_TABLE), (<span class="st">"AI-drafted table"</span>, AI_TABLE)):</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    problems <span class="op">=</span> check_table(table, BOUNDARY_POINTS)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="st">'complete and unambiguous'</span> <span class="cf">if</span> <span class="kw">not</span> problems <span class="cf">else</span> <span class="st">'PROBLEMS FOUND'</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> problem <span class="kw">in</span> problems:</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"  "</span>, problem)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/ch06/check_tables.py"><code>Team table: complete and unambiguous
+AI-drafted table: PROBLEMS FOUND
+   500.00: overlap, rules R2, R3 all match</code></pre>
+<p>The boundary points are not arbitrary. Each limit appears with the values one cent below and above it, plus the extremes. Eight points are enough for a table with two boundaries. However, a table with more rows needs more points, and a real table with several inputs needs combinations of them. This is a reason to keep each table small.</p>
+<p>The meal and deadline rules implement the remaining decisions. Note how A7 and A8 shape the code. Meals are grouped by calendar day, the employee counts once per day, and each additional attendee adds one person’s limit.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch06/meal_rules.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="examples/ch06/meal_rules.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""EP-7.4 and 7.6 after the Chapter 6 decisions (fictional case).</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">A7  the $60 limit applies to each attendee listed on the meal</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">A8  "per day" means the calendar day of the expense date</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">A5  a claim submitted on day 60 is on time</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> defaultdict</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> date</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>MEAL_LIMIT_PER_PERSON <span class="op">=</span> Decimal(<span class="st">"60.00"</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>SUBMISSION_WINDOW_DAYS <span class="op">=</span> <span class="dv">60</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> meal_limit(attendees: <span class="bu">int</span>) <span class="op">-&gt;</span> Decimal:</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> attendees <span class="op">&lt;</span> <span class="dv">1</span>:</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"a meal has at least one attendee"</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> MEAL_LIMIT_PER_PERSON <span class="op">*</span> attendees</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> meals_within_limit(meals: <span class="bu">list</span>[<span class="bu">dict</span>]) <span class="op">-&gt;</span> <span class="bu">dict</span>[date, <span class="bu">bool</span>]:</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""One employee's meals, grouped by calendar day (A8).</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="co">    The day's limit counts the employee once, plus each additional attendee</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="co">    listed on a meal (A7).</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    totals: <span class="bu">dict</span>[date, Decimal] <span class="op">=</span> defaultdict(Decimal)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    guests: <span class="bu">dict</span>[date, <span class="bu">int</span>] <span class="op">=</span> defaultdict(<span class="bu">int</span>)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> meal <span class="kw">in</span> meals:</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>        totals[meal[<span class="st">"date"</span>]] <span class="op">+=</span> meal[<span class="st">"total"</span>]</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>        guests[meal[<span class="st">"date"</span>]] <span class="op">+=</span> meal[<span class="st">"attendees"</span>] <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {day: totals[day] <span class="op">&lt;=</span> meal_limit(<span class="dv">1</span> <span class="op">+</span> guests[day]) <span class="cf">for</span> day <span class="kw">in</span> <span class="bu">sorted</span>(totals)}</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> submitted_in_time(expense_date: date, submitted: date) <span class="op">-&gt;</span> <span class="bu">bool</span>:</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># A5: day 60 included</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (submitted <span class="op">-</span> expense_date).days <span class="op">&lt;=</span> SUBMISSION_WINDOW_DAYS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The acceptance scenarios are kept in a plain-text feature file that Renée can read and approve:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch06/ep7_rules.feature</strong></pre>
+</div>
+<pre class="text" data-filename="examples/ch06/ep7_rules.feature"><code>Feature: Expense policy EP-7 (Kestrel Ridge Outfitters, fictional)
+  Acceptance scenarios approved by Renée Okafor, Controller, on March 22.
+
+  Scenario: A line of exactly $500.00 needs approval and a receipt
+    Given an expense line totaling $500.00
+    When the employee submits it
+    Then it requires manager approval
+    And it requires a receipt
+
+  Scenario: A line of exactly $75.00 needs neither
+    Given an expense line totaling $75.00
+    When the employee submits it
+    Then it does not require manager approval
+    And it does not require a receipt
+
+  Scenario: A claim submitted on day 60 is on time
+    Given an expense dated 2027-01-01
+    When the employee submits it on 2027-03-02
+    Then the claim is on time
+
+  Scenario: A claim submitted on day 61 is late
+    Given an expense dated 2027-01-01
+    When the employee submits it on 2027-03-03
+    Then the claim is late
+
+  Scenario: A shared meal within the per-person limit
+    Given a meal totaling $150.00 for 3 attendees on 2027-03-08
+    When the employee submits it
+    Then the meal is within the limit
+
+  Scenario: A shared meal over the per-person limit
+    Given a meal totaling $185.00 for 3 attendees on 2027-03-08
+    When the employee submits it
+    Then the meal is over the limit</code></pre>
+</div>
+</section>
+<section id="verify-the-solution" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="verify-the-solution"><span class="header-section-number">6.6</span> Verify the Solution</h2>
+<p>Tools such as Cucumber connect each step’s wording to code that performs it. The test below does the same in a few lines. A step matcher maps each sentence pattern to an action or an assertion, and pytest then runs each scenario as a separate test.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch06/test_scenarios.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="examples/ch06/test_scenarios.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Run the Given-When-Then scenarios in ep7_rules.feature against the rules.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">A tiny step matcher stands in for a tool such as Cucumber: each step's</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">wording maps to one action.</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> date</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pytest</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decision_table <span class="im">import</span> EP7_TABLE, decide</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> meal_rules <span class="im">import</span> meals_within_limit, submitted_in_time</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scenarios(path: Path) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">tuple</span>[<span class="bu">str</span>, <span class="bu">list</span>[<span class="bu">str</span>]]]:</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    found <span class="op">=</span> []</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> block <span class="kw">in</span> path.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>).split(<span class="st">"Scenario: "</span>)[<span class="dv">1</span>:]:</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        lines <span class="op">=</span> [line.strip() <span class="cf">for</span> line <span class="kw">in</span> block.strip().splitlines()]</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        found.append((lines[<span class="dv">0</span>], lines[<span class="dv">1</span>:]))</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> found</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run(steps: <span class="bu">list</span>[<span class="bu">str</span>]) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    world: <span class="bu">dict</span> <span class="op">=</span> {}</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> step <span class="kw">in</span> steps:</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> m <span class="op">:=</span> re.fullmatch(<span class="vs">r"Given an expense line totaling </span><span class="ch">\$</span><span class="kw">(</span><span class="pp">[</span><span class="dv">\d</span><span class="pp">.]</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, step):</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>            world[<span class="st">"result"</span>] <span class="op">=</span> decide(EP7_TABLE, Decimal(m[<span class="dv">1</span>]))</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> m <span class="op">:=</span> re.fullmatch(<span class="vs">r"Given an expense dated </span><span class="kw">(</span><span class="dv">\S</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, step):</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>            world[<span class="st">"dated"</span>] <span class="op">=</span> date.fromisoformat(m[<span class="dv">1</span>])</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> m <span class="op">:=</span> re.fullmatch(<span class="vs">r"When the employee submits it on </span><span class="kw">(</span><span class="dv">\S</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, step):</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>            world[<span class="st">"on_time"</span>] <span class="op">=</span> submitted_in_time(</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>                world[<span class="st">"dated"</span>], date.fromisoformat(m[<span class="dv">1</span>])</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>            )</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> m <span class="op">:=</span> re.fullmatch(</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>            <span class="vs">r"Given a meal totaling </span><span class="ch">\$</span><span class="kw">(</span><span class="pp">[</span><span class="dv">\d</span><span class="pp">.]</span><span class="op">+</span><span class="kw">)</span><span class="vs"> for </span><span class="kw">(</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs"> attendees on </span><span class="kw">(</span><span class="dv">\S</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, step</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>        ):</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>            meal <span class="op">=</span> {</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>                <span class="st">"date"</span>: date.fromisoformat(m[<span class="dv">3</span>]),</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>                <span class="st">"total"</span>: Decimal(m[<span class="dv">1</span>]),</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>                <span class="st">"attendees"</span>: <span class="bu">int</span>(m[<span class="dv">2</span>]),</span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>            world[<span class="st">"meal_ok"</span>] <span class="op">=</span> meals_within_limit([meal])[meal[<span class="st">"date"</span>]]</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> step <span class="op">==</span> <span class="st">"When the employee submits it"</span>:</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">pass</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> m <span class="op">:=</span> re.fullmatch(</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>            <span class="vs">r"</span>(?:<span class="vs">Then</span><span class="cf">|</span><span class="vs">And</span>)<span class="vs"> it </span><span class="kw">(</span><span class="vs">does not </span><span class="kw">)</span><span class="op">?</span><span class="vs">requires</span><span class="op">?</span><span class="vs"> manager approval"</span>, step</span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>        ):</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>            <span class="cf">assert</span> world[<span class="st">"result"</span>][<span class="dv">0</span>] <span class="kw">is</span> (m[<span class="dv">1</span>] <span class="kw">is</span> <span class="va">None</span>)</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> m <span class="op">:=</span> re.fullmatch(</span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>            <span class="vs">r"</span>(?:<span class="vs">Then</span><span class="cf">|</span><span class="vs">And</span>)<span class="vs"> it </span><span class="kw">(</span><span class="vs">does not </span><span class="kw">)</span><span class="op">?</span><span class="vs">requires</span><span class="op">?</span><span class="vs"> a receipt"</span>, step</span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>        ):</span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>            <span class="cf">assert</span> world[<span class="st">"result"</span>][<span class="dv">1</span>] <span class="kw">is</span> (m[<span class="dv">1</span>] <span class="kw">is</span> <span class="va">None</span>)</span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> m <span class="op">:=</span> re.fullmatch(<span class="vs">r"Then the claim is </span><span class="kw">(</span><span class="vs">on time</span><span class="cf">|</span><span class="vs">late</span><span class="kw">)</span><span class="vs">"</span>, step):</span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>            <span class="cf">assert</span> world[<span class="st">"on_time"</span>] <span class="kw">is</span> (m[<span class="dv">1</span>] <span class="op">==</span> <span class="st">"on time"</span>)</span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> m <span class="op">:=</span> re.fullmatch(<span class="vs">r"Then the meal is </span><span class="kw">(</span><span class="vs">within</span><span class="cf">|</span><span class="vs">over</span><span class="kw">)</span><span class="vs"> the limit"</span>, step):</span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>            <span class="cf">assert</span> world[<span class="st">"meal_ok"</span>] <span class="kw">is</span> (m[<span class="dv">1</span>] <span class="op">==</span> <span class="st">"within"</span>)</span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">AssertionError</span>(<span class="ss">f"no step definition for: </span><span class="sc">{</span>step<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>SCENARIOS <span class="op">=</span> scenarios(Path(<span class="va">__file__</span>).with_name(<span class="st">"ep7_rules.feature"</span>))</span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a><span class="at">@pytest.mark.parametrize</span>(</span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"name"</span>, <span class="st">"steps"</span>), SCENARIOS, ids<span class="op">=</span>[name <span class="cf">for</span> name, _ <span class="kw">in</span> SCENARIOS]</span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_scenario(name: <span class="bu">str</span>, steps: <span class="bu">list</span>[<span class="bu">str</span>]) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>    run(steps)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-pytest="examples/ch06/test_scenarios.py"><code>......                                                                   [100%]
+6 passed in 0.01s</code></pre>
+<p>The table checker also has tests of its own, including one asserting that the assistant’s table overlaps at exactly $500.00 and nowhere else:</p>
+<pre class="text" data-pytest="examples/ch06/test_decision_table.py"><code>...                                                                      [100%]
+3 passed in 0.01s</code></pre>
+<pre class="text" data-pytest="examples/ch06/test_meal_rules.py"><code>..                                                                       [100%]
+2 passed in 0.01s</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Verify It
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>Established:</em> every EP-7 rule except 7.7 now has a reading approved by the policy owner; the approval and receipt rules form a decision table with no gaps or overlaps at any boundary; six scenarios Renée approved run and pass; and the to-be workflow records an approval per flagged line.</p>
+<p><em>Not established:</em> that the workflow works for the people in it (Chapter 15 observes them); how records persist (Chapter 8); currency (Chapter 11). Furthermore, the boundary points check the table only where the checker looks. A table with many inputs needs a systematic check rather than a hand-picked list.</p>
+</div>
+</div>
+</section>
+<section id="when-things-go-wrong" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="when-things-go-wrong"><span class="header-section-number">6.7</span> When Things Go Wrong</h2>
+<div id="tbl-ch06-failures" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch06-failures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.5: Common failures in modeling rules and workflows
+</figcaption>
+<div aria-describedby="tbl-ch06-failures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 35%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Failure</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Detection</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Overlapping rows</td>
+<td style="text-align: left;">R2 and R3 both include $500.00</td>
+<td style="text-align: left;">Unique hit-policy check at boundaries</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gap</td>
+<td style="text-align: left;">No row covers exactly $75.00</td>
+<td style="text-align: left;">Same check: the point matches no row</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Convention carried over</td>
+<td style="text-align: left;">7.3 treated as inclusive because 7.2 is</td>
+<td style="text-align: left;">Conventions table; boundary scenarios for each rule</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rule hidden in a workflow</td>
+<td style="text-align: left;">“Managers can approve the whole report”</td>
+<td style="text-align: left;">Model the as-is process from observation, not from the policy</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Untestable scenario</td>
+<td style="text-align: left;">“Then the user is satisfied”</td>
+<td style="text-align: left;">Every Then must name an observable outcome</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Workflow without an owner</td>
+<td style="text-align: left;">An activity nobody’s role includes</td>
+<td style="text-align: left;">Every activity sits in a lane</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Business Rule · EP-7.2 and 7.3, side by side (fictional)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A line of <strong>$500.00 or more</strong> needs approval, and the limit is included. A line <strong>over $75.00</strong> needs a receipt, and the limit is not included. The two rules look alike and behave differently at their limits, on purpose. When a rule’s boundary is a decision, record it beside the rule, so that nobody “corrects” it later.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>When AI Gets It Wrong
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>An assistant asked for a decision table writes the most typical phrasing for each row, and typical phrasing carries habits across rules. As a result, the draft’s R2 (“up to $500.00”) overlapped R3 at exactly the value Kestrel Ridge spent a chapter deciding. Never accept a decision table without a gap-and-overlap check at every boundary.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Business Impact
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If the overlapping table had been used by a program that takes the first matching row, a $500.00 line would have gone unapproved, silently repeating the very audit finding the project exists to fix. If the program had taken the last match instead, the error would have been invisible until someone changed the row order.</p>
+</div>
+</div>
+</section>
+<section id="the-business-decision" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="the-business-decision"><span class="header-section-number">6.8</span> The Business Decision</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Stakeholder Decision · Renée Okafor, March 22
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>A4, rule 7.3 stands as written:</strong> a receipt is required only for lines strictly over $75.00. A line of exactly $75.00 needs no receipt. (Renée noted the contrast with 7.2 and kept it: “Receipts are about cost of administration; approvals are about control.”)</li>
+<li><strong>A5, rule 7.6 includes day 60.</strong> A claim submitted 60 days after the expense date is on time; day 61 is late.</li>
+<li><strong>A7, rule 7.4 applies to each attendee listed on a meal.</strong> A client meal that includes alcohol also falls under rule 7.5.</li>
+<li><strong>A8, “per day” means the calendar day of the expense date.</strong></li>
+<li>The six scenarios in <code class="nobreak">ep7_rules.feature</code> are approved as acceptance criteria.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Pilot Checkpoint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Established so far:</strong> every EP-7 rule except currency conversion has a reading approved by the policy owner, in code, a decision table, and executable scenarios. The to-be workflow sends managers only flagged lines and records each approval.</p>
+<p><strong>Not yet established:</strong> a model of the business entities that keeps each rule in one place (Chapter 7); persistent records (Chapter 8); currency (Chapter 11); any user’s experience of the new workflow.</p>
+<p><strong>Recommendation at this stage:</strong> still do not pilot. The rules are settled, but nothing yet records a decision.</p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">6.9</span> Chapter Summary</h2>
+<p>Policies state intent, and business rules are precise, testable statements derived from them. In this chapter we saw that rules that read alike can behave differently. Kestrel Ridge’s policy now deliberately uses inclusive limits for approval and an exclusive limit for receipts, which is a consistency risk that a decision table makes visible. We can check a decision table with DMN’s Unique hit policy mechanically for gaps and overlaps, and that check caught an AI-drafted table that overlapped at exactly $500.00. Workflow models show roles, triggers, activities, and decisions. When we compared the as-is model with the to-be model, we found that Kestrel Ridge’s approvals were being lost in the process as well as in the rules. Value-added and waste analysis turned the comparison into a redesign rather than an automation of today’s habits, and the as-is measures became the baseline the redesign must beat. Finally, Given–When–Then scenarios turn acceptance criteria into sentences a policy owner can approve and a program can run.</p>
+<p><strong>Key takeaways</strong></p>
+<ul>
+<li>Structure the policy before generating code: decision tables for rules, workflow models for responsibilities, scenarios for acceptance.</li>
+<li>Write down the boundary convention of every rule, and never infer one rule’s convention from another’s.</li>
+<li>Check every decision table for gaps and overlaps at every boundary.</li>
+<li>Model the as-is process from observation, because the policy only describes how work should go.</li>
+<li>Improve the process before automating it, because automating waste only makes it faster.</li>
+<li>Every Then step must name an outcome someone can observe.</li>
+</ul>
+<p><strong>Key terms:</strong> activity · approval · as-is process · BPMN · business process improvement · business rule · decision table · DMN · exception · gap · gateway · Given–When–Then · hit policy · limit · overlap · policy · role · scenario · to-be process · trigger · value-added analysis · waste analysis · workflow</p>
+</section>
+<section id="exercises" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">6.10</span> Exercises</h2>
+<p>Attempt every exercise without an AI assistant except those under <em>AI-assisted development</em>. Once you have an answer of your own, you may ask an assistant to challenge it.</p>
+<section id="conceptual-review" class="level3" data-number="6.10.1">
+<h3 data-number="6.10.1" class="anchored" data-anchor-id="conceptual-review"><span class="header-section-number">6.10.1</span> Conceptual review</h3>
+<ol type="1">
+<li>Distinguish a policy from a business rule, using EP-7.1 and EP-7.2.</li>
+<li>What is DMN’s Unique hit policy? Define a gap and an overlap.</li>
+<li>Name four introductory BPMN elements and what each represents.</li>
+<li>What does each step type in Given–When–Then describe?</li>
+<li>What is the difference between automating a process and improving it? Use one step of <a href="#fig-ch06-asis" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>.</li>
+</ol>
+</section>
+<section id="critical-thinking" class="level3" data-number="6.10.2">
+<h3 data-number="6.10.2" class="anchored" data-anchor-id="critical-thinking"><span class="header-section-number">6.10.2</span> Critical thinking</h3>
+<ol type="1">
+<li>Renée kept opposite boundary conventions for 7.2 and 7.3. Argue for and against making them consistent. If you were Sam, would you raise the issue again?</li>
+<li>The to-be workflow does not include Jun’s preview. Was waiting to observe submitters the right choice? What is the risk of designing it now?</li>
+</ol>
+</section>
+<section id="applied-business-exercises" class="level3" data-number="6.10.3">
+<h3 data-number="6.10.3" class="anchored" data-anchor-id="applied-business-exercises"><span class="header-section-number">6.10.3</span> Applied business exercises</h3>
+<ol type="1">
+<li><strong>Fernwood Credit Union (fictional)</strong> waives a loan application fee “for members with balances of $5,000 or more” and charges a reduced fee “for balances over $1,000.” Write the decision table with a Unique hit policy, list your boundary test points, and write four Given–When–Then scenarios.</li>
+<li><strong>Stonebrook College Bookstore (fictional)</strong> accepts returns “within 14 days with a receipt, or within 30 days for store credit.” Draw the as-is or to-be workflow for a return, with lanes for customer, cashier, and manager.</li>
+<li><strong>Fernhill Community College (fictional)</strong> handles transcript requests this way: a student emails a form; a clerk prints it, checks the student’s account for holds in the finance system, retypes the request into the transcript system, and mails the transcript; students email to ask where their transcript is. Draw the as-is map, mark each kind of waste in a table like <a href="#tbl-ch06-waste" class="quarto-xref">Table&nbsp;<span>6.4</span></a>, and draw a to-be map. Which waste would remain if the office only replaced the emailed form with a web form?</li>
+</ol>
+</section>
+<section id="code-reading" class="level3" data-number="6.10.4">
+<h3 data-number="6.10.4" class="anchored" data-anchor-id="code-reading"><span class="header-section-number">6.10.4</span> Code reading</h3>
+<p>In <code class="nobreak">decision_table.py</code>, trace <code class="nobreak">matches</code> for rule R2 and the totals 75.00, 75.01, and 500.00. Then explain how <code class="nobreak">check_table</code> would behave if the R3 row were deleted.</p>
+</section>
+<section id="ai-assisted-development" class="level3" data-number="6.10.5">
+<h3 data-number="6.10.5" class="anchored" data-anchor-id="ai-assisted-development"><span class="header-section-number">6.10.5</span> AI-assisted development</h3>
+<p>Ask an assistant to produce a decision table for the Fernwood rules. Run it through a gap-and-overlap check (adapt <code class="nobreak">check_table</code>). Record what you found and log the suggestion as accepted, modified, or rejected.</p>
+</section>
+<section id="verification" class="level3" data-number="6.10.6">
+<h3 data-number="6.10.6" class="anchored" data-anchor-id="verification"><span class="header-section-number">6.10.6</span> Verification</h3>
+<p>Add two scenarios to <code class="nobreak">ep7_rules.feature</code>: one for a line of $75.01 and one for a day with a $45.00 breakfast and a $20.00 lunch for one person. Extend the step matcher only if needed, and run the scenarios.</p>
+</section>
+<section id="independent-programming" class="level3" data-number="6.10.7">
+<h3 data-number="6.10.7" class="anchored" data-anchor-id="independent-programming"><span class="header-section-number">6.10.7</span> Independent programming</h3>
+<p>Write <code class="nobreak">decide_plainly(total)</code> with ordinary comparisons, returning whether a line needs approval and whether it needs a receipt. Predict both answers for $75.00, $75.01, $499.99, and $500.00. Then check that your function agrees with <code>decide(EP7_TABLE, total)</code> at every value in <code class="nobreak">BOUNDARY_POINTS</code>.</p>
+</section>
+<section id="creative-and-ethical-reasoning" class="level3" data-number="6.10.8">
+<h3 data-number="6.10.8" class="anchored" data-anchor-id="creative-and-ethical-reasoning"><span class="header-section-number">6.10.8</span> Creative and ethical reasoning</h3>
+<ol type="1">
+<li><strong>Creative.</strong> Redesign the approval step for a manager who has no phone signal for two days each week. Keep the rule that every flagged line needs its own recorded decision.</li>
+<li><strong>Ethics.</strong> The to-be workflow gives managers a record of exactly when each approval was made. Who could use that record for a purpose the employees never agreed to, and what would you put in the design to prevent it?</li>
+</ol>
+</section>
+<section id="communication-and-reflection" class="level3" data-number="6.10.9">
+<h3 data-number="6.10.9" class="anchored" data-anchor-id="communication-and-reflection"><span class="header-section-number">6.10.9</span> Communication and reflection</h3>
+<ol type="1">
+<li><strong>Communication.</strong> Explain the difference between rules 7.2 and 7.3 at their limits to a new employee, in two sentences with one example each.</li>
+<li><strong>Reflection.</strong> Did you find the overlap in the assistant’s table before the chapter pointed it out? What did you look at, and what does that suggest about how you read AI output that is neatly formatted?</li>
+</ol>
+</section>
+</section>
+<section id="portfolio-deliverable" class="level2" data-number="6.11">
+<h2 data-number="6.11" class="anchored" data-anchor-id="portfolio-deliverable"><span class="header-section-number">6.11</span> Portfolio Deliverable</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Portfolio Evidence · Chapter 6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Submit:</p>
+<ol type="1">
+<li>The decision table for EP-7.2 and 7.3 with its hit policy, and the output of a gap-and-overlap check.</li>
+<li>A to-be workflow diagram with lanes, at least one gateway, and the start and end events.</li>
+<li>Six Given–When–Then acceptance scenarios covering every boundary in EP-7 except 7.7, with a test run showing that they pass.</li>
+<li>A one-paragraph note on the 7.2/7.3 consistency risk and how your tests guard against it.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="chapter-references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="chapter-references">Chapter References</h2>
+<p>Cucumber. (n.d.). <em>Gherkin reference</em>. Cucumber documentation. Retrieved December 14, 2026, from <a href="https://cucumber.io/docs/gherkin/reference/" class="uri">https://cucumber.io/docs/gherkin/reference/</a></p>
+<p>Dumas, M., La Rosa, M., Mendling, J., &amp; Reijers, H. A. (2018). <em>Fundamentals of business process management</em> (2nd ed.). Springer. <a href="https://doi.org/10.1007/978-3-662-56509-4" class="uri">https://doi.org/10.1007/978-3-662-56509-4</a></p>
+<p>Object Management Group. (2014). <em>Business process model and notation (BPMN), version 2.0.2</em>. Object Management Group. <a href="https://www.omg.org/spec/BPMN/2.0.2/" class="uri">https://www.omg.org/spec/BPMN/2.0.2/</a></p>
+<p>Object Management Group. (2026). <em>Decision model and notation (DMN), version 1.6</em> (Formal/25-12-02). Object Management Group. <a href="https://www.omg.org/spec/DMN/1.6/" class="uri">https://www.omg.org/spec/DMN/1.6/</a></p>
+</section>
+<section id="further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="further-reading">Further Reading</h2>
+<ul>
+<li>Dumas, M., La Rosa, M., Mendling, J., &amp; Reijers, H. A. (2018). <em>Fundamentals of business process management</em> (2nd ed.). Springer. The standard textbook on process identification, modeling, analysis, and redesign.</li>
+<li>Object Management Group. <em>Business Process Model and Notation</em>, version 2.0.2, and <em>Decision Model and Notation</em>, version 1.6. The specifications, free from omg.org.</li>
+<li>Cucumber. <em>Gherkin reference</em>. The full syntax for feature files.</li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-cucumber2026" class="csl-entry" role="listitem">
+Cucumber. (n.d.). <em>Gherkin reference</em>. Cucumber documentation. Retrieved December 14, 2026, from <a href="https://cucumber.io/docs/gherkin/reference/">https://cucumber.io/docs/gherkin/reference/</a>
+</div>
+<div id="ref-dumas2018" class="csl-entry" role="listitem">
+Dumas, M., La Rosa, M., Mendling, J., &amp; Reijers, H. A. (2018). <em>Fundamentals of business process management</em> (2nd ed.). Springer. <a href="https://doi.org/10.1007/978-3-662-56509-4">https://doi.org/10.1007/978-3-662-56509-4</a>
+</div>
+<div id="ref-omg2014" class="csl-entry" role="listitem">
+Object Management Group. (2014). <em>Business process model and notation (<span>BPMN</span>), version 2.0.2</em>. Object Management Group. <a href="https://www.omg.org/spec/BPMN/2.0.2/">https://www.omg.org/spec/BPMN/2.0.2/</a>
+</div>
+<div id="ref-omg2026" class="csl-entry" role="listitem">
+Object Management Group. (2026). <em>Decision model and notation (<span>DMN</span>), version 1.6</em> (Formal/25-12-02). Object Management Group. <a href="https://www.omg.org/spec/DMN/1.6/">https://www.omg.org/spec/DMN/1.6/</a>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/business-app-dev\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/05-requirements.html" class="pagination-link" aria-label="From Business Problems to Requirements">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">From Business Problems to Requirements</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/07-object-modeling.html" class="pagination-link" aria-label="Object-Oriented Business Modeling">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Object-Oriented Business Modeling</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

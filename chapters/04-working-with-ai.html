@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+
+<title>4&nbsp; Working with Artificial Intelligence – Business Application Development in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/05-requirements.html" rel="next">
+<link href="../chapters/03-reading-code.html" rel="prev">
+<link href="../web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../web/web.css">
+<meta property="og:title" content="4&nbsp; Working with Artificial Intelligence – Business Application Development in the Age of AI">
+<meta property="og:description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+<meta property="og:site_name" content="Business Application Development in the Age of AI">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Business Application Development in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/python-for-business/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Python for Business</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-business-development.html">Part I · Foundations of AI-Augmented Development</a></li><li class="breadcrumb-item"><a href="../chapters/04-working-with-ai.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I · Foundations of AI-Augmented Development</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-business-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-development-environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Modern Development Environment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-reading-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Computational Thinking and Reading Code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-working-with-ai.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II · Understanding and Modeling the Business</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">From Business Problems to Requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-rules-and-workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-object-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Object-Oriented Business Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-data-and-persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Business Data and Persistence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III · Building and Managing Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ai-assisted-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AI-Assisted Application Development</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-version-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Version Control and Development Evidence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-architecture-and-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Application Architecture and Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-changing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Managing Changing Requirements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV · Evaluating Business Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-testing-and-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Testing and Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-debugging-and-defect-investigation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Debugging and Defect Investigation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-human-centered-application-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Human-Centered Application Design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-generative-ai-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Applications Powered by Generative AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-security-privacy-responsible-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Security, Privacy, and Responsible AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V · Delivering Business Value</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-deploying-operating-maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Deploying, Operating, and Maintaining Applications</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-business-value-readiness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-communicating-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Capstone: Developing an AI-Augmented Business Application</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-oop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Object-Oriented Programming Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-git.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Git and GitHub Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">SQL and Database Fundamentals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-apis-json.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">APIs, HTTP, and JSON Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">AI Prompting and Context Engineering Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-requirements-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Requirements and Business Rule Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-testing-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Testing and Defect Reporting Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-documentation-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">AI Logs and Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-business-problem" id="toc-the-business-problem" class="nav-link active" data-scroll-target="#the-business-problem"><span class="header-section-number">4.1</span> The Business Problem</a></li>
+  <li><a href="#essential-concepts" id="toc-essential-concepts" class="nav-link" data-scroll-target="#essential-concepts"><span class="header-section-number">4.2</span> Essential Concepts</a>
+  <ul class="collapse">
+  <li><a href="#how-a-language-model-produces-a-response" id="toc-how-a-language-model-produces-a-response" class="nav-link" data-scroll-target="#how-a-language-model-produces-a-response"><span class="header-section-number">4.2.1</span> How a language model produces a response</a></li>
+  <li><a href="#modes-of-assistance" id="toc-modes-of-assistance" class="nav-link" data-scroll-target="#modes-of-assistance"><span class="header-section-number">4.2.2</span> Modes of assistance</a></li>
+  <li><a href="#prompts-and-context" id="toc-prompts-and-context" class="nav-link" data-scroll-target="#prompts-and-context"><span class="header-section-number">4.2.3</span> Prompts and context</a></li>
+  <li><a href="#what-the-context-should-contain" id="toc-what-the-context-should-contain" class="nav-link" data-scroll-target="#what-the-context-should-contain"><span class="header-section-number">4.2.4</span> What the context should contain</a></li>
+  <li><a href="#the-crit-framework-adapted-for-development" id="toc-the-crit-framework-adapted-for-development" class="nav-link" data-scroll-target="#the-crit-framework-adapted-for-development"><span class="header-section-number">4.2.5</span> The CRIT framework, adapted for development</a></li>
+  <li><a href="#when-the-assistants-question-is-a-stakeholder-decision" id="toc-when-the-assistants-question-is-a-stakeholder-decision" class="nav-link" data-scroll-target="#when-the-assistants-question-is-a-stakeholder-decision"><span class="header-section-number">4.2.6</span> When the assistant’s question is a stakeholder decision</a></li>
+  <li><a href="#model-choice-guardrails-and-cost" id="toc-model-choice-guardrails-and-cost" class="nav-link" data-scroll-target="#model-choice-guardrails-and-cost"><span class="header-section-number">4.2.7</span> Model choice, guardrails, and cost</a></li>
+  <li><a href="#human-oversight-and-the-ai-interaction-log" id="toc-human-oversight-and-the-ai-interaction-log" class="nav-link" data-scroll-target="#human-oversight-and-the-ai-interaction-log"><span class="header-section-number">4.2.8</span> Human oversight and the AI interaction log</a></li>
+  </ul></li>
+  <li><a href="#think-before-you-code" id="toc-think-before-you-code" class="nav-link" data-scroll-target="#think-before-you-code"><span class="header-section-number">4.3</span> Think Before You Code</a></li>
+  <li><a href="#working-with-ai" id="toc-working-with-ai" class="nav-link" data-scroll-target="#working-with-ai"><span class="header-section-number">4.4</span> Working with AI</a></li>
+  <li><a href="#under-the-hood" id="toc-under-the-hood" class="nav-link" data-scroll-target="#under-the-hood"><span class="header-section-number">4.5</span> Under the Hood</a></li>
+  <li><a href="#verify-the-solution" id="toc-verify-the-solution" class="nav-link" data-scroll-target="#verify-the-solution"><span class="header-section-number">4.6</span> Verify the Solution</a></li>
+  <li><a href="#when-things-go-wrong" id="toc-when-things-go-wrong" class="nav-link" data-scroll-target="#when-things-go-wrong"><span class="header-section-number">4.7</span> When Things Go Wrong</a></li>
+  <li><a href="#the-business-decision" id="toc-the-business-decision" class="nav-link" data-scroll-target="#the-business-decision"><span class="header-section-number">4.8</span> The Business Decision</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">4.9</span> Chapter Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.10</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#conceptual-review" id="toc-conceptual-review" class="nav-link" data-scroll-target="#conceptual-review"><span class="header-section-number">4.10.1</span> Conceptual review</a></li>
+  <li><a href="#critical-thinking" id="toc-critical-thinking" class="nav-link" data-scroll-target="#critical-thinking"><span class="header-section-number">4.10.2</span> Critical thinking</a></li>
+  <li><a href="#applied-business-exercises" id="toc-applied-business-exercises" class="nav-link" data-scroll-target="#applied-business-exercises"><span class="header-section-number">4.10.3</span> Applied business exercises</a></li>
+  <li><a href="#code-reading" id="toc-code-reading" class="nav-link" data-scroll-target="#code-reading"><span class="header-section-number">4.10.4</span> Code reading</a></li>
+  <li><a href="#ai-assisted-development" id="toc-ai-assisted-development" class="nav-link" data-scroll-target="#ai-assisted-development"><span class="header-section-number">4.10.5</span> AI-assisted development</a></li>
+  <li><a href="#verification" id="toc-verification" class="nav-link" data-scroll-target="#verification"><span class="header-section-number">4.10.6</span> Verification</a></li>
+  <li><a href="#independent-programming" id="toc-independent-programming" class="nav-link" data-scroll-target="#independent-programming"><span class="header-section-number">4.10.7</span> Independent programming</a></li>
+  <li><a href="#creative-and-ethical-reasoning" id="toc-creative-and-ethical-reasoning" class="nav-link" data-scroll-target="#creative-and-ethical-reasoning"><span class="header-section-number">4.10.8</span> Creative and ethical reasoning</a></li>
+  <li><a href="#communication-and-reflection" id="toc-communication-and-reflection" class="nav-link" data-scroll-target="#communication-and-reflection"><span class="header-section-number">4.10.9</span> Communication and reflection</a></li>
+  </ul></li>
+  <li><a href="#portfolio-deliverable" id="toc-portfolio-deliverable" class="nav-link" data-scroll-target="#portfolio-deliverable"><span class="header-section-number">4.11</span> Portfolio Deliverable</a></li>
+  <li><a href="#chapter-references" id="toc-chapter-references" class="nav-link" data-scroll-target="#chapter-references">Chapter References</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-business-development.html">Part I · Foundations of AI-Augmented Development</a></li><li class="breadcrumb-item"><a href="../chapters/04-working-with-ai.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch04" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>On a Tuesday afternoon you and Theo Brandt try the same experiment at Kestrel Ridge Outfitters (the fictional retailer in this book’s case). Each of you opens the same AI coding assistant and types the same request: <em>“Write a Python function that checks whether a meal is within the daily limit.”</em></p>
+<p>Theo’s function compares the amount with <code class="nobreak">60</code> using <code class="nobreak">&lt;</code>. Yours compares it with <code class="nobreak">Decimal("60.00")</code> using <code class="nobreak">&lt;=</code> and takes a second argument for the number of people. However, neither of you mentioned people, <code class="nobreak">Decimal</code>, or which operator to use. Theo laughs: “So which one is right?”</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Business Question
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If the same request to the same tool can produce different code, how should a business decide what to accept from an AI assistant, and how should it record why?</p>
+</div>
+</div>
+<p><strong>Why this chapter matters.</strong> Every later chapter uses AI assistants to write, explain, test, and change code. In order to use them well, we need a working understanding of what they are, which is less mysterious than it seems, and a disciplined way of directing them and judging their output. In this chapter we first explain, at a conceptual level, how generated responses are produced. Next, we compare the ways assistants are offered. Finally, we introduce three tools the rest of the book relies on: an adapted CRIT framework for prompts, project context files, and the AI interaction log.</p>
+<p><strong>Connections.</strong> In Chapter 1 we used an assistant without explaining it, and in Chapter 3 we tested an assistant’s explanation against the code. This chapter explains why both were necessary. If you have used a structured prompt to clean data or draw a chart, CRIT will be familiar. Here, however, the Context grows to include a policy’s exact words and a project’s rules, and the Interview often uncovers a decision that belongs to someone else.</p>
+<p><strong>Learning objectives.</strong> After studying this chapter, you should be able to:</p>
+<ol type="1">
+<li>Explain at a conceptual level how a language model produces a response.</li>
+<li>Compare autocomplete, inline, chat, agent, and natural-language programming modes of AI assistance.</li>
+<li>Distinguish prompt engineering from context engineering, check a request against a ten-item context list, and apply an adapted CRIT framework (Context, Role, Interview, Task) to a development task.</li>
+<li>Recognize when an assistant’s clarifying question is a decision for a stakeholder.</li>
+<li>Record a consequential AI suggestion and the evidence for accepting, modifying, or rejecting it.</li>
+<li>Evaluate model choice, guardrails, and cost.</li>
+</ol>
+<p><strong>Key terms:</strong> agent · AI interaction log · confabulation · context engineering · context window · CRIT · custom instructions · generative AI · human oversight · large language model · natural-language programming · prompt · prompt engineering · sampling · temperature · token</p>
+<section id="the-business-problem" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="the-business-problem"><span class="header-section-number">4.1</span> The Business Problem</h2>
+<p>Theo’s question has a business answer before it has a technical one. The two functions differ in three decisions: whether $60.00 exactly is within the limit, whether the limit applies per person, and how money is represented. Only the third is a technical decision with a clear right answer, since we saw in Chapter 1 why money should be <code class="nobreak">Decimal</code>. The other two are readings of policy EP-7.4, which belongs to Renée Okafor.</p>
+<p>The assistant made those decisions silently, and differently each time, because the request did not settle them. This is the normal behavior of these tools rather than a malfunction. Therefore, a business that uses AI assistants needs three things: developers who understand why outputs vary, a way of giving assistants the context that narrows the variation, and a record of which suggestions were accepted and on what evidence. Kestrel Ridge’s internal auditor will eventually want to know what the code does and also how it came to do it.</p>
+</section>
+<section id="essential-concepts" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="essential-concepts"><span class="header-section-number">4.2</span> Essential Concepts</h2>
+<section id="how-a-language-model-produces-a-response" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="how-a-language-model-produces-a-response"><span class="header-section-number">4.2.1</span> How a language model produces a response</h3>
+<p><strong>Generative AI</strong> produces new content (text, code, images) in response to input. A <strong>large language model</strong> (LLM) is a generative model for text. At a conceptual level, we can describe how it works in three steps:</p>
+<ol type="1">
+<li>The input (your prompt, plus any other context) is split into <strong>tokens</strong>, short pieces of text such as words or fragments of words.</li>
+<li>A neural network, trained on very large amounts of text and code, assigns a probability to every possible next token.</li>
+<li>One token is chosen, appended to the text, and the process repeats until the response is complete.</li>
+</ol>
+<p>Most current models use the Transformer architecture, introduced in 2017 as a network “based solely on attention mechanisms” <span class="citation" data-cites="vaswani2017">(<a href="../references.html#ref-vaswani2017" role="doc-biblioref">Vaswani et al., 2017</a>)</span>. You do not need its mathematics to use these tools well. However, two consequences of step 3 matter for every business that does use them.</p>
+<p>First, the choice of the next token is often <strong>sampled</strong>, which means that it is chosen at random in proportion to its probability. A setting usually called <strong>temperature</strong> controls how adventurous the sampling is. At low temperature the most likely token is nearly always chosen, while at higher temperature less likely tokens are chosen more often. Sampling is the reason the same prompt can produce different code.</p>
+<p>Second, the model produces <em>likely</em> text, and this text has not been <em>checked</em>. Its output is fluent because fluency is what it was trained to produce. Whether a statement is true is a separate question, and the model has no built-in way to answer it. The U.S. National Institute of Standards and Technology calls the resulting risk <strong>confabulation</strong>, which it defines as “the production of confidently stated but erroneous or false content (known colloquially as ‘hallucinations’ or ‘fabrications’) by which users may be misled or deceived” <span class="citation" data-cites="nist2024">(<a href="../references.html#ref-nist2024" role="doc-biblioref">National Institute of Standards and Technology, 2024</a>)</span>.</p>
+<p>We can see both points in a toy model. The program in Under the Hood counts which word follows which in five short sentences and then generates new sentences one word at a time. This is not how an LLM is built. However, it shows us sampling, temperature, and fluent falsehood in a dozen lines.</p>
+</section>
+<section id="modes-of-assistance" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="modes-of-assistance"><span class="header-section-number">4.2.2</span> Modes of assistance</h3>
+<p>AI assistance in a development environment comes in several forms, and in Chapter 2 we listed the ones in Visual Studio Code. They differ mainly in how much they do before you review the result.</p>
+<div id="tbl-ch04-modes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch04-modes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4.1: Modes of AI assistance
+</figcaption>
+<div aria-describedby="tbl-ch04-modes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 32%">
+<col style="width: 22%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mode</th>
+<th style="text-align: left;">What it does</th>
+<th style="text-align: left;">What you review</th>
+<th style="text-align: left;">Typical risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Autocomplete (inline suggestions)</td>
+<td style="text-align: left;">Proposes the next line or block as you type</td>
+<td style="text-align: left;">One suggestion at a time</td>
+<td style="text-align: left;">Accepting a plausible line without reading it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inline chat</td>
+<td style="text-align: left;">Edits a selected region on request</td>
+<td style="text-align: left;">A small diff</td>
+<td style="text-align: left;">A change that is correct locally but breaks a rule elsewhere</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chat</td>
+<td style="text-align: left;">Answers questions; proposes code and explanations</td>
+<td style="text-align: left;">Text and code you copy in</td>
+<td style="text-align: left;">Explanations of code it has not seen</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Agent</td>
+<td style="text-align: left;">Plans and performs multi-step tasks: edits files, runs commands and tests</td>
+<td style="text-align: left;">A sequence of changes and command results</td>
+<td style="text-align: left;">Many changes at once; commands that change the machine</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Natural-language programming</td>
+<td style="text-align: left;">Builds or changes a whole application from a description in everyday language</td>
+<td style="text-align: left;">The running application, and the code if anyone reads it</td>
+<td style="text-align: left;">Code nobody has read; ambiguities in the description settled silently</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>More autonomy means more output per request and thus more to review. When an agent does the work, the review burden does not disappear. Instead, it moves to the end. The last row of the table is the newest. Some environments invite people to build a whole application through chat, as Replit does in its cloud workspace <span class="citation" data-cites="replit2026">(<a href="../references.html#ref-replit2026" role="doc-biblioref">Replit, n.d.</a>)</span>, and the person describing the application may never read its code. We compare this way of working with the others in Chapter 9.</p>
+</section>
+<section id="prompts-and-context" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="prompts-and-context"><span class="header-section-number">4.2.3</span> Prompts and context</h3>
+<p>A <strong>prompt</strong> is the request you give the assistant. GitHub’s documentation for its Copilot assistant notes that “in addition to your prompt, Copilot uses context such as the code in your current file and your conversation history to generate a response” <span class="citation" data-cites="github2026b">(<a href="../references.html#ref-github2026b" role="doc-biblioref">GitHub, n.d.-e</a>)</span>. Everything the model can consider at once (instructions, conversation, file contents, tool results) occupies its <strong>context window</strong>, which “has a fixed size, measured in tokens” <span class="citation" data-cites="github2026d">(<a href="../references.html#ref-github2026d" role="doc-biblioref">GitHub, n.d.-d</a>)</span>. This means that anything outside the context window does not exist for the model.</p>
+<p>Two names describe this work. <strong>Prompt engineering</strong> is writing the request well. <strong>Context engineering</strong> is the wider practice of deciding everything the model sees. Anthropic’s engineers call it “the natural progression of prompt engineering” <span class="citation" data-cites="rajasekaran2025">(<a href="../references.html#ref-rajasekaran2025" role="doc-biblioref">Rajasekaran et al., 2025</a>)</span>. According to them, prompt engineering concerns “writing and organizing LLM instructions,” while context engineering also covers “all the other information that may land there outside of the prompts” <span class="citation" data-cites="rajasekaran2025">(<a href="../references.html#ref-rajasekaran2025" role="doc-biblioref">Rajasekaran et al., 2025</a>)</span>. The difference grows as assistants become agents, because agents gather files and command results into their own context as they work. In a development environment, context includes the prompt, the files you attach or open, and <strong>custom instructions</strong>. These are standing instructions stored in a file that the assistant reads with every request, such as a repository’s project conventions <span class="citation" data-cites="github2026c">(<a href="../references.html#ref-github2026c" role="doc-biblioref">GitHub, n.d.-c</a>)</span>. GitHub’s documentation adds a caution that applies to every assistant: “Due to the non-deterministic nature of AI, Copilot may not always follow your custom instructions in exactly the same way every time they are used” <span class="citation" data-cites="github2026c">(<a href="../references.html#ref-github2026c" role="doc-biblioref">GitHub, n.d.-c</a>)</span>. Therefore, instructions narrow the variation, but they do not remove it.</p>
+<p>Advice on writing prompts is abundant and inconsistent. In a systematic survey of the field, Schulhoff et al. <span class="citation" data-cites="schulhoff2024">(<a href="../references.html#ref-schulhoff2024" role="doc-biblioref">2024</a>)</span> found that prompt engineering “suffers from conflicting terminology and a fragmented ontological understanding of what constitutes an effective prompt.” Vendor guidance is more concrete. For example, GitHub’s list includes starting general and then getting specific, giving examples, breaking complex tasks into simpler tasks, avoiding ambiguity, and providing relevant context. It ends with reviewing output “the same way you would review a colleague’s work” <span class="citation" data-cites="github2026b">(<a href="../references.html#ref-github2026b" role="doc-biblioref">GitHub, n.d.-e</a>)</span>. In this book we use one structure, CRIT, and add verification to it.</p>
+</section>
+<section id="what-the-context-should-contain" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="what-the-context-should-contain"><span class="header-section-number">4.2.4</span> What the context should contain</h3>
+<p>What does an assistant need to know to make a change well? In <a href="#tbl-ch04-context" class="quarto-xref">Table&nbsp;<span>4.2</span></a> we list ten kinds of context, with what each would be for the meal-limit function that we build in Working with AI.</p>
+<div id="tbl-ch04-context" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch04-context-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4.2: Ten kinds of context for a development request
+</figcaption>
+<div aria-describedby="tbl-ch04-context-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 31%">
+<col style="width: 49%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">What to give the assistant</th>
+<th style="text-align: left;">For the meal-limit function (EP-7.4)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Business context</td>
+<td style="text-align: left;">Who uses the result, and what an error costs</td>
+<td style="text-align: left;">Accounts Payable reimburses travel meals; an error overpays or underpays an employee</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Requirements</td>
+<td style="text-align: left;">The rule’s source text, quoted</td>
+<td style="text-align: left;">“Meals while traveling are reimbursed up to $60 per person per day.”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Acceptance criteria</td>
+<td style="text-align: left;">Conditions, in business terms, that mean “done”</td>
+<td style="text-align: left;">One person’s meals totaling exactly $60.00 are reimbursed in full</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Existing code</td>
+<td style="text-align: left;">The code the change touches or must match</td>
+<td style="text-align: left;"><code class="nobreak">expense_rules.py</code>, where the other rules live</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Relevant files</td>
+<td style="text-align: left;">Other files the assistant should read</td>
+<td style="text-align: left;">The rule tests and the project context file</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Technical constraints</td>
+<td style="text-align: left;">Versions, libraries, and limits</td>
+<td style="text-align: left;">Python 3.12; standard library only</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Coding standards</td>
+<td style="text-align: left;">The project’s conventions</td>
+<td style="text-align: left;">Money is <code class="nobreak">Decimal</code>; one function per rule, named after its question</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Expected outputs</td>
+<td style="text-align: left;">The form the answer should take</td>
+<td style="text-align: left;">One function, its tests, and a list of assumptions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Test cases</td>
+<td style="text-align: left;">Inputs and expected values taken from the source</td>
+<td style="text-align: left;">60.00 is within the limit; 60.01 is not</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Security requirements</td>
+<td style="text-align: left;">What must not be shared, run, or installed</td>
+<td style="text-align: left;">No real employee data in prompts; no new packages; list commands before running them</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The table is a check for omissions, and you do not need to fill it in for every request. For example, a one-line rename needs almost none of it, while an agent asked to add a feature needs all of it. Furthermore, more is not automatically better. Good context engineering means “finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome” <span class="citation" data-cites="rajasekaran2025">(<a href="../references.html#ref-rajasekaran2025" role="doc-biblioref">Rajasekaran et al., 2025</a>)</span>. Items that rarely change, such as coding standards and security requirements, belong in the project context file shown in the Under the Hood section. This allows them to arrive with every request without being retyped.</p>
+</section>
+<section id="the-crit-framework-adapted-for-development" class="level3" data-number="4.2.5">
+<h3 data-number="4.2.5" class="anchored" data-anchor-id="the-crit-framework-adapted-for-development"><span class="header-section-number">4.2.5</span> The CRIT framework, adapted for development</h3>
+<p>Geoff Woods’s CRIT framework, developed for business leaders using AI as a thought partner, has four parts: <strong>Context</strong> (“Describe it in vivid detail”), <strong>Role</strong> (“Cast the expert you need”), <strong>Interview</strong> (“One question at a time, up to three”), and <strong>Task</strong> <span class="citation" data-cites="woods2026">(<a href="../references.html#ref-woods2026" role="doc-biblioref">Woods, n.d.</a>)</span>. The third part is its distinctive step. Instead of asking for an answer immediately, the user asks the AI to ask <em>them</em> questions first.</p>
+<p>For application development, we adapt each part.</p>
+<div id="tbl-ch04-crit" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch04-crit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4.3: CRIT adapted for application development
+</figcaption>
+<div aria-describedby="tbl-ch04-crit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 28%">
+<col style="width: 56%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Woods’s intent</th>
+<th style="text-align: left;">Adapted for development</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Context</td>
+<td style="text-align: left;">Describe the situation in depth</td>
+<td style="text-align: left;">The business purpose, the users, the rule’s source text, the project’s conventions, and what must not change</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Role</td>
+<td style="text-align: left;">Cast the expert you need</td>
+<td style="text-align: left;">A reviewer or developer with the relevant expertise, for example “a careful developer of financial applications”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Interview</td>
+<td style="text-align: left;">Let the AI ask up to three questions, one at a time</td>
+<td style="text-align: left;">Ask for one question at a time <em>before</em> any code is written, and sort each as it arrives: technical ones you answer; business ones go to the stakeholder who owns the decision</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Task</td>
+<td style="text-align: left;">State the output wanted</td>
+<td style="text-align: left;">One small task with a testable result, plus the evidence you want back (tests, a list of assumptions)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The key move in our adaptation is in the Interview row. When an assistant asks a good clarifying question, the question is often not technical at all. It is important to take the questions one at a time, because each answer can change the next question, and a list of ten invites ten quick guesses. When a tool cannot hold a conversation, such as an agent working through a task on its own, ask it to stop and list its questions instead of answering them.</p>
+<p>Two cautions apply to the other parts. First, assigning a <strong>Role</strong> sets the point of view and the vocabulary of an answer. However, it does not give the assistant expertise or make the answer accurate. Second, a longer prompt is not a better one. We judge a CRIT exchange by what it produced and what you did with it, that is, which decisions it brought to light, what you checked, and what you rejected.</p>
+</section>
+<section id="when-the-assistants-question-is-a-stakeholder-decision" class="level3" data-number="4.2.6">
+<h3 data-number="4.2.6" class="anchored" data-anchor-id="when-the-assistants-question-is-a-stakeholder-decision"><span class="header-section-number">4.2.6</span> When the assistant’s question is a stakeholder decision</h3>
+<p>Given a CRIT prompt for the meal rule, an assistant might ask: <em>“Should exactly $60.00 count as within the limit? Does the limit apply per person when an employee pays for a shared meal?”</em> These are excellent questions, and the developer must not answer them. They are readings of EP-7.4, and the policy belongs to Renée. Therefore, the right response is to record them as open questions, route them to the policy owner, and implement nothing that depends on them until they are answered. The alternative is to implement the written reading and mark it open, as v0.2 did in Chapter 3.</p>
+<p>For this reason, an assistant’s clarifying question is one of its most valuable outputs. It can surface a business decision that nobody noticed. However, it can also tempt a developer to settle that decision with a quick reply in a chat window, where no one with authority will ever see it.</p>
+</section>
+<section id="model-choice-guardrails-and-cost" class="level3" data-number="4.2.7">
+<h3 data-number="4.2.7" class="anchored" data-anchor-id="model-choice-guardrails-and-cost"><span class="header-section-number">4.2.7</span> Model choice, guardrails, and cost</h3>
+<p>Assistants increasingly let users choose among models. GitHub’s comparison notes that “some models offer lower latency, while others offer fewer hallucinations or better performance on specific tasks,” and that different models consume usage credits at different rates <span class="citation" data-cites="github2026e">(<a href="../references.html#ref-github2026e" role="doc-biblioref">GitHub, n.d.-b</a>)</span>. Since model names and prices change every few months, we treat model choice as a recurring decision with stable criteria:</p>
+<ul>
+<li><strong>Fit to task:</strong> quick completions, deep debugging, and multi-step agent work favor different models.</li>
+<li><strong>Cost:</strong> more capable models usually cost more per request, and agent sessions use many requests.</li>
+<li><strong>Data handling:</strong> what the provider does with your code and prompts, which matters for confidential business data (Chapter 17).</li>
+<li><strong>Evidence:</strong> a model’s reputation is not evidence about its output on <em>your</em> task, so rely on your own tests.</li>
+</ul>
+<p><strong>Guardrails</strong> are the limits a team places on AI use. They state which tools are approved, which data may be pasted into them, which commands an agent may run without approval, and which decisions an AI may never make. The custom instructions file in Under the Hood encodes some of Kestrel Ridge’s guardrails.</p>
+</section>
+<section id="human-oversight-and-the-ai-interaction-log" class="level3" data-number="4.2.8">
+<h3 data-number="4.2.8" class="anchored" data-anchor-id="human-oversight-and-the-ai-interaction-log"><span class="header-section-number">4.2.8</span> Human oversight and the AI interaction log</h3>
+<p>Ben Shneiderman’s human-centered AI framework separates human control from computer automation and argues that high levels of both are possible at once <span class="citation" data-cites="shneiderman2020">(<a href="../references.html#ref-shneiderman2020" role="doc-biblioref">Shneiderman, 2020</a>)</span>. For development, high automation means that the assistant writes much of the code, while high control means that a person decides, on evidence, what is kept. The mechanism for keeping control visible is the <strong>AI interaction log</strong>, which we introduced in Chapter 1. Each entry records:</p>
+<ul>
+<li>the date, and the tool and model when known</li>
+<li>the purpose of the interaction, with the relevant instructions and context</li>
+<li>the consequential suggestion</li>
+<li>whether it was accepted, modified, or rejected</li>
+<li>the evidence for that decision</li>
+</ul>
+<p>The log does not record every keystroke. It records the suggestions that changed a business outcome, or could have changed one.</p>
+</section>
+</section>
+<section id="think-before-you-code" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="think-before-you-code"><span class="header-section-number">4.3</span> Think Before You Code</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think Before You Code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Before you look at the toy model’s output in Under the Hood, predict:</p>
+<ol type="1">
+<li>With sampling turned off (temperature 0), will three runs with different random seeds produce the same sentence? Why?</li>
+<li>With sampling on, could the model produce a sentence that appears nowhere in its five training sentences? Could that sentence be false according to those same sentences?</li>
+<li>Your assistant answers a question about <code class="nobreak">convert_to_usd</code> in Kestrel Ridge’s code. What would you check before trusting the answer?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="working-with-ai" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="working-with-ai"><span class="header-section-number">4.4</span> Working with AI</h2>
+<p>Now, we return to the meal-limit function. A CRIT prompt for it looks like this:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>CRIT in Action · a rule with two readings
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<pre class="text"><code>Context: Kestrel Ridge Outfitters (fictional) reimburses travel meals under policy
+EP-7.4: "Meals while traveling are reimbursed up to $60 per person per day." The project
+uses Python 3.12, money is decimal.Decimal, and each policy rule is one function named
+after its business question. Role: Act as a careful developer of financial applications.
+Interview: Before writing any code, ask me up to three questions, one at a time, about
+anything in the rule's meaning that the policy text does not answer. Do not assume
+answers. Task: After I respond, write the function and pytest tests whose expected
+values come from the policy text. List any assumptions you made.</code></pre>
+</div>
+</div>
+<p>In a typical exchange, the assistant asks first whether $60.00 exactly is within the limit, then whether “per person” means each attendee when one employee pays, and then whether the daily limit is per calendar day or per 24 hours of travel. The first has a usual reading, in which “up to” includes the limit (see Chapter 3). However, the second and third are open questions for Renée. You reply that the function should implement the written reading for one person and mark the per-person question open, and you add both questions to the team’s list for the policy owner.</p>
+<p>Three suggestions from this week illustrate the three outcomes that the log records.</p>
+<div id="tbl-ch04-log" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch04-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4.4: Three AI interaction log entries, one for each decision (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch04-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 16%">
+<col style="width: 8%">
+<col style="width: 29%">
+<col style="width: 13%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Date</th>
+<th style="text-align: left;">Tool/model</th>
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Consequential suggestion</th>
+<th style="text-align: left;">Accepted, modified, or rejected</th>
+<th style="text-align: left;">Supporting evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mar 10</td>
+<td style="text-align: left;">Chat assistant (model as shown)</td>
+<td style="text-align: left;">Meal-limit function</td>
+<td style="text-align: left;">Use <code class="nobreak">&lt;=</code> against <code class="nobreak">Decimal("60.00")</code> for one person</td>
+<td style="text-align: left;">Accepted</td>
+<td style="text-align: left;">“Up to” is inclusive in its usual reading; boundary tests at 60.00 and 60.01 pass</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mar 10</td>
+<td style="text-align: left;">Chat assistant</td>
+<td style="text-align: left;">Meal-limit tests</td>
+<td style="text-align: left;">Expected values computed by calling the function</td>
+<td style="text-align: left;">Modified</td>
+<td style="text-align: left;">Circular oracle (Chapter 1): replaced with values taken from the policy text</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mar 11</td>
+<td style="text-align: left;">Chat assistant</td>
+<td style="text-align: left;">Explain a currency failure</td>
+<td style="text-align: left;">Explanation citing <code class="nobreak">convert_to_usd</code> and <code class="nobreak">get_exchange_rate</code></td>
+<td style="text-align: left;">Rejected</td>
+<td style="text-align: left;"><code class="nobreak">names_check.py</code>: neither function exists in v0.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The third entry is this chapter’s failure case, which we examine in When Things Go Wrong.</p>
+</section>
+<section id="under-the-hood" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="under-the-hood"><span class="header-section-number">4.5</span> Under the Hood</h2>
+<p>The toy model counts which word follows which in a five-sentence corpus and then generates text from a first word.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch04/toy_model.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="examples/ch04/toy_model.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""A toy next-word model: why the same prompt can produce different text.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">This is NOT how a large language model is built. A real model is a neural network that</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">scores every possible next token using patterns learned from enormous amounts of text.</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">The toy keeps one idea: text is produced one piece at a time by choosing among likely</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">continuations, and the choice can be random.</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter, defaultdict</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>CORPUS <span class="op">=</span> <span class="st">"""</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="st">expenses over the limit require approval .</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="st">expenses over the limit require a receipt .</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="st">meals over the limit require approval .</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="st">receipts are required for expenses over the limit .</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="st">expenses under the limit are paid weekly .</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> train(text: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">str</span>, Counter]:</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Count which word follows which."""</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    follows: <span class="bu">dict</span>[<span class="bu">str</span>, Counter] <span class="op">=</span> defaultdict(Counter)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> sentence <span class="kw">in</span> text.strip().splitlines():</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        words <span class="op">=</span> sentence.split()</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> current, nxt <span class="kw">in</span> <span class="bu">zip</span>(words, words[<span class="dv">1</span>:], strict<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>            follows[current][nxt] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> follows</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> next_word_probabilities(</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    model: <span class="bu">dict</span>[<span class="bu">str</span>, Counter], word: <span class="bu">str</span>, temperature: <span class="bu">float</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Probability of each next word. Lower temperature favors the likeliest word."""</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> model[word]</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> temperature <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        best <span class="op">=</span> <span class="bu">max</span>(<span class="bu">sorted</span>(counts), key<span class="op">=</span>counts.<span class="fu">__getitem__</span>)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {w: (<span class="fl">1.0</span> <span class="cf">if</span> w <span class="op">==</span> best <span class="cf">else</span> <span class="fl">0.0</span>) <span class="cf">for</span> w <span class="kw">in</span> <span class="bu">sorted</span>(counts)}</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    weights <span class="op">=</span> {w: counts[w] <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> temperature) <span class="cf">for</span> w <span class="kw">in</span> <span class="bu">sorted</span>(counts)}</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="bu">sum</span>(weights.values())</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {w: weights[w] <span class="op">/</span> total <span class="cf">for</span> w <span class="kw">in</span> weights}</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate(</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    model, first_word: <span class="bu">str</span>, temperature: <span class="bu">float</span>, seed: <span class="bu">int</span>, max_words: <span class="bu">int</span> <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> random.Random(seed)</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    words <span class="op">=</span> [first_word]</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> words[<span class="op">-</span><span class="dv">1</span>] <span class="op">!=</span> <span class="st">"."</span> <span class="kw">and</span> <span class="bu">len</span>(words) <span class="op">&lt;</span> max_words:</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>        probs <span class="op">=</span> next_word_probabilities(model, words[<span class="op">-</span><span class="dv">1</span>], temperature)</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>        words.append(rng.choices(<span class="bu">list</span>(probs), weights<span class="op">=</span><span class="bu">list</span>(probs.values()))[<span class="dv">0</span>])</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">" "</span>.join(words)</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> train(CORPUS)</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Next-word probabilities after 'limit' (temperature 1.0):"</span>)</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> word, p <span class="kw">in</span> next_word_probabilities(model, <span class="st">"limit"</span>, <span class="fl">1.0</span>).items():</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>word<span class="sc">:&lt;8}</span><span class="ss"> </span><span class="sc">{</span>p<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Temperature 0 (always the most likely word), three runs:"</span>)</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> seed <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>):</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"  "</span>, generate(model, <span class="st">"expenses"</span>, temperature<span class="op">=</span><span class="dv">0</span>, seed<span class="op">=</span>seed))</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Temperature 1.0 (sampled), three runs with different random seeds:"</span>)</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> seed <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>):</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"  "</span>, generate(model, <span class="st">"expenses"</span>, temperature<span class="op">=</span><span class="fl">1.0</span>, seed<span class="op">=</span>seed))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Running it prints:</p>
+<pre class="text" data-output="examples/ch04/toy_model.py"><code>Next-word probabilities after 'limit' (temperature 1.0):
+  .        0.20
+  are      0.20
+  require  0.60
+
+Temperature 0 (always the most likely word), three runs:
+   expenses over the limit require approval .
+   expenses over the limit require approval .
+   expenses over the limit require approval .
+
+Temperature 1.0 (sampled), three runs with different random seeds:
+   expenses over the limit are paid weekly .
+   expenses under the limit .
+   expenses over the limit require approval .</code></pre>
+<p>Three things in this output generalize to real models. First, with temperature 0, every run produces the same sentence, because the most likely next word is always chosen. (On a real service, temperature 0 makes replies more alike without making them certain to match; we measure this in Chapter 16.) Second, with sampling on, runs differ, which is the toy version of Theo’s experiment. Third, one sampled sentence, “expenses over the limit are paid weekly,” is fluent, grammatical, and false according to the model’s own training text, which says expenses <em>under</em> the limit are paid weekly. The model stitched together fragments that each looked likely, and nothing in it checked the result against anything. Real models are vastly more capable. However, they produce text the same way, one likely piece at a time.</p>
+<p>We also test the toy’s behavior:</p>
+<pre class="text" data-pytest="examples/ch04/test_toy_model.py"><code>....                                                                     [100%]
+4 passed in 0.01s</code></pre>
+<p>The second tool is a <strong>project context file</strong>, which holds custom instructions that an assistant reads with every request. For example, GitHub Copilot can read repository-wide instructions from <code class="nobreak">.github/copilot-instructions.md</code> <span class="citation" data-cites="github2026f">(<a href="../references.html#ref-github2026f" role="doc-biblioref">GitHub, n.d.-a</a>)</span>. Kestrel Ridge’s version records the project’s conventions and guardrails:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch04/copilot-instructions.md</strong></pre>
+</div>
+<pre class="text" data-filename="examples/ch04/copilot-instructions.md"><code># Project context for AI assistants: Kestrel Ridge expense application (fictional case)
+
+## What this project is
+An internal application that checks employee expense lines against policy EP-7
+and routes them for approval. Users: employees, approving managers, Accounts
+Payable, internal audit.
+
+## Rules that must not be changed without a recorded decision
+- Policy readings are business decisions owned by the Controller (Renée Okafor). Never
+  change a limit or a boundary operator (&gt;, &gt;=, &lt;, &lt;=) to make a test pass. If a reading
+  is unclear, ask; do not guess.
+- Open readings are marked `OPEN:` in comments. Do not resolve them in code.
+
+## Conventions
+- Python 3.12. Money is decimal.Decimal, never float.
+- Each policy rule lives in one function named after its business question.
+- Tests use pytest; expected values come from the policy text, not
+  from running the code.
+
+## When you suggest code
+- Say which policy rule the change affects.
+- List every command you want to run before running it. Never use
+  sudo or --break-system-packages.</code></pre>
+</div>
+<p>The first rule in it (“Never change a limit or a boundary operator to make a test pass”) exists because of a failure that we will see in Chapter 14. The context file gives a team one place to write down the lessons it does not want to learn twice.</p>
+</section>
+<section id="verify-the-solution" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="verify-the-solution"><span class="header-section-number">4.6</span> Verify the Solution</h2>
+<p>Some AI claims can be checked mechanically. For example, when an assistant explains code, every function it names should exist in that code. The script below checks the names from an explanation against application v0.2:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch04/names_check.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="examples/ch04/names_check.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Check an AI explanation against the code it claims to describe.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">Every function an explanation names should exist in the project. A name that does not</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">exist means the explanation was not based on this code, however confident it sounds.</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ast</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>PROJECT_FILE <span class="op">=</span> Path(<span class="st">"../ch03/expense_rules.py"</span>)  <span class="co"># application v0.2</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Function names mentioned in the assistant's explanation (see the chapter).</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>MENTIONED <span class="op">=</span> [</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"requires_approval"</span>,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"convert_to_usd"</span>,</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"get_exchange_rate"</span>,</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"weekly_summary"</span>,</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> defined_functions(path: Path) <span class="op">-&gt;</span> <span class="bu">set</span>[<span class="bu">str</span>]:</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    tree <span class="op">=</span> ast.parse(path.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {node.name <span class="cf">for</span> node <span class="kw">in</span> ast.walk(tree) <span class="cf">if</span> <span class="bu">isinstance</span>(node, ast.FunctionDef)}</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>defined <span class="op">=</span> defined_functions(PROJECT_FILE)</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> MENTIONED:</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;20}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'found'</span> <span class="cf">if</span> name <span class="kw">in</span> defined <span class="cf">else</span> <span class="st">'NOT IN THE CODE'</span><span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/ch04/names_check.py"><code>requires_approval    found
+convert_to_usd       NOT IN THE CODE
+get_exchange_rate    NOT IN THE CODE
+weekly_summary       found</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Verify It
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>Established:</em> two of the four functions the explanation named do not exist in the code it claimed to explain. Therefore, the explanation was not based on that code. The toy model’s tests show that sampling, rather than a malfunction, produces varied output.</p>
+<p><em>Not established:</em> that an explanation whose names all exist is correct. For example, Chapter 3’s explanation of <code class="nobreak">weekly_summary</code> named real functions and still misdescribed the comparison. A name check catches one kind of fabrication, while tracing and tests catch others.</p>
+</div>
+</div>
+</section>
+<section id="when-things-go-wrong" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="when-things-go-wrong"><span class="header-section-number">4.7</span> When Things Go Wrong</h2>
+<p>An assistant was asked in a chat window why a €480 hotel bill did not go to a manager for approval. The project’s files were not attached, and the assistant still produced a detailed answer.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>When AI Gets It Wrong · Illustrative AI response (constructed for teaching)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Assistant:</strong> The problem is in <code class="nobreak">convert_to_usd</code>. It calls <code class="nobreak">get_exchange_rate</code> after <code class="nobreak">requires_approval</code> has already compared the euro amount with the $500 limit, so €480 is compared as if it were $480. Move the conversion before the comparison.</p>
+<p>The explanation is specific, plausible, and confident. However, neither <code class="nobreak">convert_to_usd</code> nor <code class="nobreak">get_exchange_rate</code> exists in v0.2, which has no currency handling at all. The assistant never saw the code, and thus it described what such code <em>usually</em> looks like.</p>
+</div>
+</div>
+<p>The diagnosis may even turn out to describe a real defect someday, and we investigate a currency failure in Chapter 14. However, that does not make it evidence now. An explanation of code the model never saw is a guess about code in general, presented as a fact about yours.</p>
+<div id="tbl-ch04-failures" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch04-failures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4.5: Common failure patterns when working with AI assistants
+</figcaption>
+<div aria-describedby="tbl-ch04-failures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 41%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Failure pattern</th>
+<th style="text-align: left;">Warning sign</th>
+<th style="text-align: left;">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Explanation of unseen code</td>
+<td style="text-align: left;">Names you do not recognize; no line numbers</td>
+<td style="text-align: left;">Do the names exist? Was the file in context?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Silent business decisions</td>
+<td style="text-align: left;">Code that settles a reading the prompt left open</td>
+<td style="text-align: left;">Ask the assistant to list its assumptions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Circular tests</td>
+<td style="text-align: left;">Expected values computed by the code under test</td>
+<td style="text-align: left;">Where did each expected value come from?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Instruction drift</td>
+<td style="text-align: left;">Custom instructions followed in one session but not another</td>
+<td style="text-align: left;">Re-run the tests; never rely on instructions alone</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Overreach by an agent</td>
+<td style="text-align: left;">Many files changed for a small request</td>
+<td style="text-align: left;">Review the diff file by file; reject unrelated changes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Business Impact
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If the team had acted on the fabricated explanation, it would have searched for a conversion function to fix a defect it had not reproduced or, worse, written one. Confident fabrications cost time even when they are caught. They cost far more when they become the record of why a change was made.</p>
+</div>
+</div>
+</section>
+<section id="the-business-decision" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="the-business-decision"><span class="header-section-number">4.8</span> The Business Decision</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Stakeholder Decision
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Two questions surfaced by the assistant’s Interview step go to Renée Okafor, alongside the open questions from Chapter 3:</p>
+<ol type="1">
+<li>EP-7.4: when one employee pays for a shared meal, does the $60 limit apply to each person listed?</li>
+<li>EP-7.4: is “per day” a calendar day?</li>
+</ol>
+<p>Sam Whitfield also asks the team to adopt the project context file and to log every consequential AI suggestion from now on.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Pilot Checkpoint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Established so far:</strong> the application runs on a second machine (Chapter 2) and its rules can be read line by line (Chapter 3). The team has a documented way of directing AI assistants and of recording what it accepts.</p>
+<p><strong>Not yet established:</strong> the policy owner’s answers to the open readings; records; integration; any user’s experience.</p>
+<p><strong>Recommendation at this stage:</strong> still do not pilot. In Chapter 5 we take the open questions to the stakeholders.</p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">4.9</span> Chapter Summary</h2>
+<p>In this chapter we saw that a large language model produces text one likely token at a time, so its output can vary between runs and can be fluent without being true. AI assistance ranges from autocomplete to agents, and more autonomy means that there is more to review. Context engineering (the prompt, the files in view, and custom instructions) narrows what a model produces but does not make it deterministic. It goes beyond prompt engineering, and a ten-item list (business context through security requirements) shows us what a request has left out. An adapted CRIT prompt (Context, Role, Interview, Task) asks the assistant to surface ambiguities before writing code. The developer’s job is then to route the business ones to the people who own them. Finally, every consequential suggestion is accepted, modified, or rejected on evidence, and the AI interaction log records which, and why.</p>
+<p><strong>Key takeaways</strong></p>
+<ul>
+<li>Varied output is the normal behavior of sampled generation rather than a malfunction. Settle what matters in the prompt, and verify the rest.</li>
+<li>Do not treat fluency as evidence. Check names, trace behavior, and run tests.</li>
+<li>Use the Interview step: let the assistant ask questions before it writes code, then route the business questions to the stakeholder who owns them.</li>
+<li>Put conventions and guardrails in a project context file, and still verify.</li>
+<li>Before a consequential request, check its context against the ten items, and supply the smallest set that answers the assistant’s questions in advance.</li>
+<li>Log consequential suggestions with the evidence for each decision.</li>
+</ul>
+<p><strong>Key terms:</strong> agent · AI interaction log · confabulation · context engineering · context window · CRIT · custom instructions · generative AI · human oversight · large language model · natural-language programming · prompt · prompt engineering · sampling · temperature · token</p>
+<p><strong>For reference:</strong> Appendix F gives reusable prompt patterns for the tasks in this book and a checklist of the context to provide, with a weaker request beside each pattern and a way to check the answer.</p>
+</section>
+<section id="exercises" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.10</span> Exercises</h2>
+<p>Attempt every exercise without an AI assistant except those under <em>AI-assisted development</em>. Once you have an answer of your own, you may ask an assistant to challenge it.</p>
+<section id="conceptual-review" class="level3" data-number="4.10.1">
+<h3 data-number="4.10.1" class="anchored" data-anchor-id="conceptual-review"><span class="header-section-number">4.10.1</span> Conceptual review</h3>
+<ol type="1">
+<li>Explain, without mathematics, why the same prompt can produce different code on two runs.</li>
+<li>What is a context window, and what happens to information that is not in it?</li>
+<li>Name the four parts of CRIT and explain how this book’s adaptation changes the Interview step.</li>
+<li>Define confabulation using NIST’s definition, and give an example from this chapter.</li>
+<li>Distinguish prompt engineering from context engineering. Why does the difference matter more for an agent than for autocomplete?</li>
+</ol>
+</section>
+<section id="critical-thinking" class="level3" data-number="4.10.2">
+<h3 data-number="4.10.2" class="anchored" data-anchor-id="critical-thinking"><span class="header-section-number">4.10.2</span> Critical thinking</h3>
+<ol type="1">
+<li>Theo argues that setting the temperature to zero would make the assistant “reliable.” What would it make the output, and what would it not make it?</li>
+<li>An assistant asks, “Should expenses be grouped by report or by line?” Is this a technical question or a business question? Who should answer it, and how should the answer be recorded?</li>
+<li>Your team must choose between a faster, cheaper model and a slower one advertised as more accurate. What evidence would you collect before deciding?</li>
+</ol>
+</section>
+<section id="applied-business-exercises" class="level3" data-number="4.10.3">
+<h3 data-number="4.10.3" class="anchored" data-anchor-id="applied-business-exercises"><span class="header-section-number">4.10.3</span> Applied business exercises</h3>
+<ol type="1">
+<li><strong>Marlowe Street Dental Group (fictional)</strong> waives the cancellation fee “for appointments canceled at least 24 hours in advance.” Write a CRIT prompt for a function implementing the rule. Then list the questions you expect the Interview step to surface and, for each, say who at the practice should answer it.</li>
+<li>Draft a one-page project context file for a project of your own, including at least three guardrails.</li>
+<li><strong>Grade a prompt.</strong> Score the CRIT prompt under Working with AI against <a href="#tbl-ch04-context" class="quarto-xref">Table&nbsp;<span>4.2</span></a>: for each of the ten items, say whether it is present, partly present, or missing. Then grade this prompt from a colleague the same way, and rewrite it for EP-7.6: “Write a Python function that checks whether an expense claim is late. Make it efficient.”</li>
+</ol>
+</section>
+<section id="code-reading" class="level3" data-number="4.10.4">
+<h3 data-number="4.10.4" class="anchored" data-anchor-id="code-reading"><span class="header-section-number">4.10.4</span> Code reading</h3>
+<p>In <code class="nobreak">toy_model.py</code>, explain what <code class="nobreak">next_word_probabilities</code> returns when <code>temperature == 0</code>, and why the function sorts the candidate words before choosing.</p>
+</section>
+<section id="ai-assisted-development" class="level3" data-number="4.10.5">
+<h3 data-number="4.10.5" class="anchored" data-anchor-id="ai-assisted-development"><span class="header-section-number">4.10.5</span> AI-assisted development</h3>
+<p>Give two different assistants (or one assistant twice, in fresh sessions) the same CRIT prompt for EP-7.6 (the 60-day submission window). Compare the code, the questions each asked, and the assumptions each made. Record three AI interaction log entries: one accepted, one modified, and one rejected suggestion.</p>
+</section>
+<section id="verification" class="level3" data-number="4.10.6">
+<h3 data-number="4.10.6" class="anchored" data-anchor-id="verification"><span class="header-section-number">4.10.6</span> Verification</h3>
+<p>Adapt <code class="nobreak">names_check.py</code> to check an explanation of <code class="nobreak">submitted_in_time</code> produced by an assistant that was not given the file. Report which names it invented, if any, and explain why a passing name check is not proof that an explanation is correct.</p>
+</section>
+<section id="independent-programming" class="level3" data-number="4.10.7">
+<h3 data-number="4.10.7" class="anchored" data-anchor-id="independent-programming"><span class="header-section-number">4.10.7</span> Independent programming</h3>
+<p>Write a function <code class="nobreak">meal_excess(total)</code> that returns how much of one person’s meals for a day is over EP-7.4’s $60.00 limit, and 0.00 when none is. Predict its results for $59.99, $60.00, $60.01, and $75.00. Write and test it yourself first. Only then ask an assistant for the same function, and compare the two.</p>
+</section>
+<section id="creative-and-ethical-reasoning" class="level3" data-number="4.10.8">
+<h3 data-number="4.10.8" class="anchored" data-anchor-id="creative-and-ethical-reasoning"><span class="header-section-number">4.10.8</span> Creative and ethical reasoning</h3>
+<ol type="1">
+<li><strong>Creative.</strong> Design a way for a team of three to share what they learn about prompting that takes less than five minutes a week and does not reward long prompts.</li>
+<li><strong>Ethics.</strong> A client asks whether AI wrote the code you are delivering. Your contract does not mention it. What do you say, what does your AI interaction log let you say, and who should decide the company’s answer for next time?</li>
+</ol>
+</section>
+<section id="communication-and-reflection" class="level3" data-number="4.10.9">
+<h3 data-number="4.10.9" class="anchored" data-anchor-id="communication-and-reflection"><span class="header-section-number">4.10.9</span> Communication and reflection</h3>
+<ol type="1">
+<li><strong>Communication.</strong> Explain to Marcus, in no more than four sentences, why an assistant can describe a function that does not exist. Use no technical terms.</li>
+<li><strong>Reflection.</strong> Read one of your own AI conversations from last week. Which of its questions, if it asked any, were really someone else’s to answer?</li>
+</ol>
+</section>
+</section>
+<section id="portfolio-deliverable" class="level2" data-number="4.11">
+<h2 data-number="4.11" class="anchored" data-anchor-id="portfolio-deliverable"><span class="header-section-number">4.11</span> Portfolio Deliverable</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Portfolio Evidence · Chapter 4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Submit three AI interaction log entries from your own work this week, one each <strong>accepted</strong>, <strong>modified</strong>, and <strong>rejected</strong>. Each must include the date, the tool and model if known, the purpose, the consequential suggestion, the decision, and evidence you produced (a test, a trace, a name check, or a stakeholder’s answer). Include the CRIT prompt for at least one of them, and note any question it surfaced that belongs to a stakeholder.</p>
+</div>
+</div>
+</section>
+<section id="chapter-references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="chapter-references">Chapter References</h2>
+<p>GitHub. (n.d.-a). <em>Adding repository custom instructions for GitHub Copilot</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide" class="uri">https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide</a></p>
+<p>GitHub. (n.d.-b). <em>AI model comparison</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/reference/ai-models/model-comparison" class="uri">https://docs.github.com/en/copilot/reference/ai-models/model-comparison</a></p>
+<p>GitHub. (n.d.-c). <em>Custom instructions for GitHub Copilot</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions" class="uri">https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions</a></p>
+<p>GitHub. (n.d.-d). <em>Managing context for GitHub Copilot</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management" class="uri">https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management</a></p>
+<p>GitHub. (n.d.-e). <em>Prompt engineering for GitHub Copilot</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering" class="uri">https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering</a></p>
+<p>National Institute of Standards and Technology. (2024). <em>Artificial intelligence risk management framework: Generative artificial intelligence profile</em> (NIST AI 600-1). U.S. Department of Commerce. <a href="https://doi.org/10.6028/NIST.AI.600-1" class="uri">https://doi.org/10.6028/NIST.AI.600-1</a></p>
+<p>Rajasekaran, P., Dixon, E., Ryan, C., &amp; Hadfield, J. (2025, September 29). <em>Effective context engineering for AI agents</em>. Anthropic. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" class="uri">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></p>
+<p>Replit. (n.d.). <em>How coding with Replit works</em>. Replit Docs. Retrieved December 15, 2026, from <a href="https://docs.replit.com/build/code/working-with-code" class="uri">https://docs.replit.com/build/code/working-with-code</a></p>
+<p>Schulhoff, S., Ilie, M., Balepur, N., Kahadze, K., Liu, A., Si, C., Li, Y., Gupta, A., Han, H., Schulhoff, S., Dulepet, P. S., Vidyadhara, S., Ki, D., Agrawal, S., Pham, C., Kroiz, G., Li, F., Tao, H., Srivastava, A., … Resnik, P. (2024). <em>The prompt report: A systematic survey of prompt engineering techniques</em> (arXiv:2406.06608). arXiv. <a href="https://doi.org/10.48550/arXiv.2406.06608" class="uri">https://doi.org/10.48550/arXiv.2406.06608</a></p>
+<p>Shneiderman, B. (2020). Human-centered artificial intelligence: Reliable, safe &amp; trustworthy. <em>International Journal of Human–Computer Interaction</em>, <em>36</em>(6), 495–504. <a href="https://doi.org/10.1080/10447318.2020.1741118" class="uri">https://doi.org/10.1080/10447318.2020.1741118</a></p>
+<p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &amp; Polosukhin, I. (2017). <em>Attention is all you need</em> (arXiv:1706.03762). arXiv. <a href="https://doi.org/10.48550/arXiv.1706.03762" class="uri">https://doi.org/10.48550/arXiv.1706.03762</a></p>
+<p>Woods, G. (n.d.). <em>The AI-driven leader: The CRIT framework</em>. AI Leadership (book website). Retrieved December 14, 2026, from <a href="https://www.aileadership.com/book" class="uri">https://www.aileadership.com/book</a></p>
+</section>
+<section id="further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="further-reading">Further Reading</h2>
+<ul>
+<li>Huyen, C. (2025). <em>AI engineering</em>. O’Reilly. A practitioner’s guide to building applications on foundation models, relevant again in Chapter 16.</li>
+<li>Mollick, E. (2024). <em>Co-intelligence: Living and working with AI</em>. Portfolio. A general reader’s account of working alongside AI.</li>
+<li>Schulhoff, S., et al.&nbsp;(2024). <em>The prompt report</em>. arXiv:2406.06608. A systematic survey of prompting techniques and their terminology.</li>
+<li>Woods, G. <em>The AI-driven leader</em>. The source of the CRIT framework, written for business leaders.</li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-github2026f" class="csl-entry" role="listitem">
+GitHub. (n.d.-a). <em>Adding repository custom instructions for <span>GitHub Copilot</span></em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide">https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide</a>
+</div>
+<div id="ref-github2026e" class="csl-entry" role="listitem">
+GitHub. (n.d.-b). <em><span>AI</span> model comparison</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/reference/ai-models/model-comparison">https://docs.github.com/en/copilot/reference/ai-models/model-comparison</a>
+</div>
+<div id="ref-github2026c" class="csl-entry" role="listitem">
+GitHub. (n.d.-c). <em>Custom instructions for <span>GitHub Copilot</span></em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions">https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions</a>
+</div>
+<div id="ref-github2026d" class="csl-entry" role="listitem">
+GitHub. (n.d.-d). <em>Managing context for <span>GitHub Copilot</span></em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management">https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management</a>
+</div>
+<div id="ref-github2026b" class="csl-entry" role="listitem">
+GitHub. (n.d.-e). <em>Prompt engineering for <span>GitHub Copilot</span></em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering">https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering</a>
+</div>
+<div id="ref-nist2024" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (2024). <em>Artificial intelligence risk management framework: Generative artificial intelligence profile</em> (NIST AI 600-1). U.S. Department of Commerce. <a href="https://doi.org/10.6028/NIST.AI.600-1">https://doi.org/10.6028/NIST.AI.600-1</a>
+</div>
+<div id="ref-rajasekaran2025" class="csl-entry" role="listitem">
+Rajasekaran, P., Dixon, E., Ryan, C., &amp; Hadfield, J. (2025, September 29). <em>Effective context engineering for <span>AI</span> agents</em>. Anthropic. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a>
+</div>
+<div id="ref-replit2026" class="csl-entry" role="listitem">
+Replit. (n.d.). <em>How coding with <span>Replit</span> works</em>. Replit Docs. Retrieved December 15, 2026, from <a href="https://docs.replit.com/build/code/working-with-code">https://docs.replit.com/build/code/working-with-code</a>
+</div>
+<div id="ref-schulhoff2024" class="csl-entry" role="listitem">
+Schulhoff, S., Ilie, M., Balepur, N., Kahadze, K., Liu, A., Si, C., Li, Y., Gupta, A., Han, H., Schulhoff, S., Dulepet, P. S., Vidyadhara, S., Ki, D., Agrawal, S., Pham, C., Kroiz, G., Li, F., Tao, H., Srivastava, A., … Resnik, P. (2024). <em>The prompt report: A systematic survey of prompt engineering techniques</em> (arXiv:2406.06608). arXiv. <a href="https://doi.org/10.48550/arXiv.2406.06608">https://doi.org/10.48550/arXiv.2406.06608</a>
+</div>
+<div id="ref-shneiderman2020" class="csl-entry" role="listitem">
+Shneiderman, B. (2020). Human-centered artificial intelligence: Reliable, safe &amp; trustworthy. <em>International Journal of Human–Computer Interaction</em>, <em>36</em>(6), 495–504. <a href="https://doi.org/10.1080/10447318.2020.1741118">https://doi.org/10.1080/10447318.2020.1741118</a>
+</div>
+<div id="ref-vaswani2017" class="csl-entry" role="listitem">
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &amp; Polosukhin, I. (2017). <em>Attention is all you need</em> (arXiv:1706.03762). arXiv. <a href="https://doi.org/10.48550/arXiv.1706.03762">https://doi.org/10.48550/arXiv.1706.03762</a>
+</div>
+<div id="ref-woods2026" class="csl-entry" role="listitem">
+Woods, G. (n.d.). <em>The <span>AI</span>-driven leader: The <span>CRIT</span> framework</em>. AI Leadership (book website). Retrieved December 14, 2026, from <a href="https://www.aileadership.com/book">https://www.aileadership.com/book</a>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/business-app-dev\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/03-reading-code.html" class="pagination-link" aria-label="Computational Thinking and Reading Code">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Computational Thinking and Reading Code</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/05-requirements.html" class="pagination-link" aria-label="From Business Problems to Requirements">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">From Business Problems to Requirements</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

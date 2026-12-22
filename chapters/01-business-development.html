@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+
+<title>1&nbsp; Business Application Development in the Age of AI – Business Application Development in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/02-development-environment.html" rel="next">
+<link href="../preface.html" rel="prev">
+<link href="../web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../web/web.css">
+<meta property="og:title" content="1&nbsp; Business Application Development in the Age of AI – Business Application Development in the Age of AI">
+<meta property="og:description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+<meta property="og:site_name" content="Business Application Development in the Age of AI">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Business Application Development in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/python-for-business/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Python for Business</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-business-development.html">Part I · Foundations of AI-Augmented Development</a></li><li class="breadcrumb-item"><a href="../chapters/01-business-development.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I · Foundations of AI-Augmented Development</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-business-development.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-development-environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Modern Development Environment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-reading-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Computational Thinking and Reading Code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-working-with-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II · Understanding and Modeling the Business</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">From Business Problems to Requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-rules-and-workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-object-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Object-Oriented Business Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-data-and-persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Business Data and Persistence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III · Building and Managing Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ai-assisted-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AI-Assisted Application Development</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-version-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Version Control and Development Evidence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-architecture-and-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Application Architecture and Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-changing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Managing Changing Requirements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV · Evaluating Business Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-testing-and-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Testing and Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-debugging-and-defect-investigation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Debugging and Defect Investigation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-human-centered-application-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Human-Centered Application Design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-generative-ai-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Applications Powered by Generative AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-security-privacy-responsible-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Security, Privacy, and Responsible AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V · Delivering Business Value</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-deploying-operating-maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Deploying, Operating, and Maintaining Applications</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-business-value-readiness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-communicating-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Capstone: Developing an AI-Augmented Business Application</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-oop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Object-Oriented Programming Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-git.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Git and GitHub Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">SQL and Database Fundamentals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-apis-json.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">APIs, HTTP, and JSON Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">AI Prompting and Context Engineering Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-requirements-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Requirements and Business Rule Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-testing-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Testing and Defect Reporting Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-documentation-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">AI Logs and Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-business-problem" id="toc-the-business-problem" class="nav-link active" data-scroll-target="#the-business-problem"><span class="header-section-number">1.1</span> The Business Problem</a></li>
+  <li><a href="#essential-concepts" id="toc-essential-concepts" class="nav-link" data-scroll-target="#essential-concepts"><span class="header-section-number">1.2</span> Essential Concepts</a>
+  <ul class="collapse">
+  <li><a href="#generating-a-solution-versus-establishing-that-it-deserves-use" id="toc-generating-a-solution-versus-establishing-that-it-deserves-use" class="nav-link" data-scroll-target="#generating-a-solution-versus-establishing-that-it-deserves-use"><span class="header-section-number">1.2.1</span> Generating a solution versus establishing that it deserves use</a></li>
+  <li><a href="#information-systems-as-socio-technical-systems" id="toc-information-systems-as-socio-technical-systems" class="nav-link" data-scroll-target="#information-systems-as-socio-technical-systems"><span class="header-section-number">1.2.2</span> Information systems as socio-technical systems</a></li>
+  <li><a href="#what-the-evidence-says-about-ai-and-developer-productivity" id="toc-what-the-evidence-says-about-ai-and-developer-productivity" class="nav-link" data-scroll-target="#what-the-evidence-says-about-ai-and-developer-productivity"><span class="header-section-number">1.2.3</span> What the evidence says about AI and developer productivity</a></li>
+  <li><a href="#critical-thinking-creativity-and-communication" id="toc-critical-thinking-creativity-and-communication" class="nav-link" data-scroll-target="#critical-thinking-creativity-and-communication"><span class="header-section-number">1.2.4</span> Critical thinking, creativity, and communication</a></li>
+  <li><a href="#humans-ai-and-accountability" id="toc-humans-ai-and-accountability" class="nav-link" data-scroll-target="#humans-ai-and-accountability"><span class="header-section-number">1.2.5</span> Humans, AI, and accountability</a></li>
+  <li><a href="#developing-with-ai-and-developing-ai-powered-applications" id="toc-developing-with-ai-and-developing-ai-powered-applications" class="nav-link" data-scroll-target="#developing-with-ai-and-developing-ai-powered-applications"><span class="header-section-number">1.2.6</span> Developing with AI and developing AI-powered applications</a></li>
+  <li><a href="#the-pilot-question-and-this-books-method" id="toc-the-pilot-question-and-this-books-method" class="nav-link" data-scroll-target="#the-pilot-question-and-this-books-method"><span class="header-section-number">1.2.7</span> The pilot question and this book’s method</a></li>
+  </ul></li>
+  <li><a href="#think-before-you-code" id="toc-think-before-you-code" class="nav-link" data-scroll-target="#think-before-you-code"><span class="header-section-number">1.3</span> Think Before You Code</a></li>
+  <li><a href="#working-with-ai" id="toc-working-with-ai" class="nav-link" data-scroll-target="#working-with-ai"><span class="header-section-number">1.4</span> Working with AI</a></li>
+  <li><a href="#under-the-hood" id="toc-under-the-hood" class="nav-link" data-scroll-target="#under-the-hood"><span class="header-section-number">1.5</span> Under the Hood</a></li>
+  <li><a href="#verify-the-solution" id="toc-verify-the-solution" class="nav-link" data-scroll-target="#verify-the-solution"><span class="header-section-number">1.6</span> Verify the Solution</a></li>
+  <li><a href="#when-things-go-wrong" id="toc-when-things-go-wrong" class="nav-link" data-scroll-target="#when-things-go-wrong"><span class="header-section-number">1.7</span> When Things Go Wrong</a></li>
+  <li><a href="#the-business-decision" id="toc-the-business-decision" class="nav-link" data-scroll-target="#the-business-decision"><span class="header-section-number">1.8</span> The Business Decision</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">1.9</span> Chapter Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.10</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#conceptual-review" id="toc-conceptual-review" class="nav-link" data-scroll-target="#conceptual-review"><span class="header-section-number">1.10.1</span> Conceptual review</a></li>
+  <li><a href="#critical-thinking" id="toc-critical-thinking" class="nav-link" data-scroll-target="#critical-thinking"><span class="header-section-number">1.10.2</span> Critical thinking</a></li>
+  <li><a href="#applied-business-exercises" id="toc-applied-business-exercises" class="nav-link" data-scroll-target="#applied-business-exercises"><span class="header-section-number">1.10.3</span> Applied business exercises</a></li>
+  <li><a href="#code-reading" id="toc-code-reading" class="nav-link" data-scroll-target="#code-reading"><span class="header-section-number">1.10.4</span> Code reading</a></li>
+  <li><a href="#ai-assisted-development" id="toc-ai-assisted-development" class="nav-link" data-scroll-target="#ai-assisted-development"><span class="header-section-number">1.10.5</span> AI-assisted development</a></li>
+  <li><a href="#verification" id="toc-verification" class="nav-link" data-scroll-target="#verification"><span class="header-section-number">1.10.6</span> Verification</a></li>
+  <li><a href="#independent-programming" id="toc-independent-programming" class="nav-link" data-scroll-target="#independent-programming"><span class="header-section-number">1.10.7</span> Independent programming</a></li>
+  <li><a href="#creative-and-ethical-reasoning" id="toc-creative-and-ethical-reasoning" class="nav-link" data-scroll-target="#creative-and-ethical-reasoning"><span class="header-section-number">1.10.8</span> Creative and ethical reasoning</a></li>
+  <li><a href="#communication-and-reflection" id="toc-communication-and-reflection" class="nav-link" data-scroll-target="#communication-and-reflection"><span class="header-section-number">1.10.9</span> Communication and reflection</a></li>
+  </ul></li>
+  <li><a href="#portfolio-deliverable" id="toc-portfolio-deliverable" class="nav-link" data-scroll-target="#portfolio-deliverable"><span class="header-section-number">1.11</span> Portfolio Deliverable</a></li>
+  <li><a href="#chapter-references" id="toc-chapter-references" class="nav-link" data-scroll-target="#chapter-references">Chapter References</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-business-development.html">Part I · Foundations of AI-Augmented Development</a></li><li class="breadcrumb-item"><a href="../chapters/01-business-development.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch01" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>On a Monday morning in March, Theo Brandt shared his screen with the leadership team of Kestrel Ridge Outfitters (a fictional outdoor-equipment retailer and distributor that serves as this book’s continuing case). Theo is a sales operations analyst rather than a software developer. Over the weekend, working with an AI coding assistant, he had built a small application. An employee types in an expense, and the application reports whether the expense needs a manager’s approval and saves the record to a file that Accounts Payable can import. First, he entered a $612 hotel bill, and the screen said <em>Manager approval required</em>. Then he entered a $48 lunch: <em>No approval required</em>.</p>
+<p>“It works,” Theo said. “Can we roll it out to everyone next Monday?”</p>
+<p>No one in the room doubted that the application ran. However, Renée Okafor, the controller, asked a different question: “How do we know it does what our policy says?” Sam Whitfield, the IT business partner, added another: “And if it does, will people use it, and will it fix the problem we actually have?” Neither question can be answered by watching the application run, and both must be answered before Kestrel Ridge lets real money flow through it.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Business Question
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Should Kestrel Ridge pilot this application, and what evidence supports that recommendation?</p>
+</div>
+</div>
+<p><strong>Why this chapter matters.</strong> AI coding assistants have made a first working version of a business application cheap to produce. When something becomes cheap to produce, the scarce skill moves elsewhere. In this chapter we argue that the central skill of business application development is shifting from producing code toward establishing, with evidence that other people can inspect, whether an application deserves to be used. This does not mean that programming becomes less important. A developer who cannot read the code an assistant writes cannot tell whether it is right. However, writing code becomes one means among several, and the end is a defensible decision about a business problem.</p>
+<p><strong>Connections.</strong> This chapter assumes no earlier one. A first course in Python helps, and so does practice in checking an analysis before trusting it, which is the subject of this book’s companion, <em>Python for Business in the Age of AI</em>. Neither book requires the other, since we review the Python used here in Chapter 3 and Appendix A.</p>
+<p><strong>Learning objectives.</strong> After studying this chapter, you should be able to:</p>
+<ol type="1">
+<li>Distinguish generating a working application from establishing that it deserves to be used.</li>
+<li>Explain why an information system includes people, processes, and information as well as technology.</li>
+<li>Evaluate a claim about AI and developer productivity by examining who was studied, on what tasks, and with what limitations.</li>
+<li>Distinguish developing <em>with</em> AI from developing AI-<em>powered</em> applications, and identify when a deterministic rule is preferable to a generated answer.</li>
+<li>Identify a business-policy decision that code cannot settle and that only an authorized stakeholder can make.</li>
+<li>Predict an application’s results at a boundary before running it, and state where the expected results come from.</li>
+<li>Describe this book’s development methodology and its change routine, and how each stage contributes evidence to a pilot decision.</li>
+</ol>
+<p><strong>Key terms:</strong> AI-powered application · boundary (inclusive, exclusive) · business policy decision · business rule · change routine · computational thinking · critical thinking · deterministic · developing with AI · evidence · pilot · socio-technical system · technical implementation decision · test oracle · verification</p>
+<section id="the-business-problem" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="the-business-problem"><span class="header-section-number">1.1</span> The Business Problem</h2>
+<p>Kestrel Ridge employs about 420 people across nine retail stores, a distribution center, a field sales team of 35, and a headquarters staff. Its expense process has not kept pace with its growth. Today an employee fills in a spreadsheet template, photographs the receipts, and emails both to a manager. Next, the manager replies “approved” (or does not reply at all), and the employee forwards the thread to Accounts Payable. There, Marcus Lindqvist, the Accounts Payable lead, re-keys each line into the accounting system. By the company’s own estimates, Kestrel Ridge processes about 600 expense reports a month, Marcus’s team spends roughly two days a week re-keying them, and the median employee waits 17 days to be reimbursed. Furthermore, Elena Vargas’s internal audit team sampled 120 reports last year and found 14 that contained expense lines over $500 with no recorded manager approval. (All figures in the case are fictional.)</p>
+<p>From these facts, we see a business problem that is larger than any single piece of software. Several people have a stake in how it is solved, and they do not want the same things.</p>
+<div id="tbl-ch01-stakeholders" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-stakeholders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.1: Stakeholders in Kestrel Ridge’s expense process
+</figcaption>
+<div aria-describedby="tbl-ch01-stakeholders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 29%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stakeholder (fictional)</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">What they need from a solution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Renée Okafor</td>
+<td style="text-align: left;">Controller; owns the expense policy</td>
+<td style="text-align: left;">Compliance with policy, and fewer audit findings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Marcus Lindqvist</td>
+<td style="text-align: left;">Accounts Payable lead</td>
+<td style="text-align: left;">Clean data, and no re-keying</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Aisha Rahman</td>
+<td style="text-align: left;">Regional sales manager; approves expenses</td>
+<td style="text-align: left;">To see only what needs her, and to approve quickly</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jun Park</td>
+<td style="text-align: left;">Field sales representative</td>
+<td style="text-align: left;">Fast reimbursement, and to know in advance what needs approval</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Elena Vargas</td>
+<td style="text-align: left;">Internal audit manager</td>
+<td style="text-align: left;">A record of every approval: who, when, and under which rule</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sam Whitfield</td>
+<td style="text-align: left;">IT business partner</td>
+<td style="text-align: left;">A recommendation to defend to leadership</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Theo’s application addresses one slice of this problem, which is deciding whether an expense needs approval. That decision is governed by the company’s written expense policy.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Business Rule · Policy EP-7.2 (fictional)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“Expenses over $500 require manager approval before reimbursement.”</p>
+</div>
+</div>
+<p>The rule looks simple. However, the stakes of getting it wrong run in two directions. An application that fails to require approval when the policy does is <em>more permissive</em> than the policy. As a result, spending goes unapproved, and the audit finding repeats. An application that requires approval when the policy does not is <em>stricter</em> than the policy. In this case, managers review expenses they need not see, reimbursements slow down, and the problem the application was meant to solve gets worse. Either error can hide behind an application that appears to work.</p>
+</section>
+<section id="essential-concepts" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="essential-concepts"><span class="header-section-number">1.2</span> Essential Concepts</h2>
+<section id="generating-a-solution-versus-establishing-that-it-deserves-use" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="generating-a-solution-versus-establishing-that-it-deserves-use"><span class="header-section-number">1.2.1</span> Generating a solution versus establishing that it deserves use</h3>
+<p>Organizations have always looked for cheaper ways to produce the information systems they depend on. Porter and Millar <span class="citation" data-cites="porter1985">(<a href="../references.html#ref-porter1985" role="doc-biblioref">1985</a>)</span> observed that “dramatic reductions in the cost of obtaining, processing, and transmitting information are changing the way we do business.” Their observation was made about information itself, but a similar pattern has run through the tools for building applications. Each generation has lowered the cost of producing software and moved some of that work closer to the people who understand the business. AI coding assistants continue the pattern. For example, Theo, who is not a developer, produced a running application in a weekend.</p>
+<p>However, what the assistant could not produce was knowledge of whether the application was right. It could not know what Kestrel Ridge’s policy means at its edges, whether the saved file would import cleanly, whether managers would trust the approvals, or whether the process as a whole would improve. That knowledge has to be established, and establishing it is work. We need to ask the right people the right questions, predict what correct behavior looks like, test the application against those predictions, and record what was found so that someone else can check it. We organize this book around that work. Our premise is that the ability to develop business applications is no longer defined solely by the ability to write code. It is defined by the ability to understand business problems, direct technology, evaluate solutions, verify outcomes, and defend decisions.</p>
+</section>
+<section id="information-systems-as-socio-technical-systems" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="information-systems-as-socio-technical-systems"><span class="header-section-number">1.2.2</span> Information systems as socio-technical systems</h3>
+<p>Theo’s application is a piece of technology. Kestrel Ridge’s expense <em>system</em>, on the other hand, is more than that. It includes the people who submit, approve, pay, and audit expenses, and the processes by which they do so. It also includes the information they exchange, such as receipts, amounts, and the policy itself, and the organizational purposes the whole arrangement serves. Information systems research has long examined system problems and failures from this socio-technical perspective <span class="citation" data-cites="bostrom1977">(<a href="../references.html#ref-bostrom1977" role="doc-biblioref">Bostrom &amp; Heinen, 1977</a>)</span>, in which outcomes depend on how the social and technical parts of a system work together rather than on either part alone.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-ch01-sociotechnical" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch01-sociotechnical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-fig-alt="Diagram with 'Expense reimbursement outcomes' at the center, connected to four boxes: People (submitters, approvers, Accounts Payable, auditors); Processes (submit, approve, pay, audit); Technology (the application, accounting system, email); Information (receipts, amounts, policy EP-7, approval records)." data-label="fig-ch01-sociotechnical">flowchart TB
+  O(("Expense reimbursement&lt;br/&gt;outcomes"))
+  P["People&lt;br/&gt;submitters · approvers ·&lt;br/&gt;Accounts Payable · auditors"] --- O
+  R["Processes&lt;br/&gt;submit · approve · pay · audit"] --- O
+  T["Technology&lt;br/&gt;the application · accounting&lt;br/&gt;system · email"] --- O
+  I["Information&lt;br/&gt;receipts · amounts ·&lt;br/&gt;policy EP-7 · approval records"] --- O
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch01-sociotechnical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: The expense reimbursement system as a socio-technical system. The application is one component; outcomes depend on how all four interact.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>This means that an application can be technically correct and still fail. Suppose Theo’s application applied the policy perfectly but sent managers so many approval requests that they began approving without looking. The technology would be working while the system was not. Therefore, when we evaluate an application in this book, we evaluate it within the system it would join.</p>
+</section>
+<section id="what-the-evidence-says-about-ai-and-developer-productivity" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="what-the-evidence-says-about-ai-and-developer-productivity"><span class="header-section-number">1.2.3</span> What the evidence says about AI and developer productivity</h3>
+<p>Claims about how much AI speeds up software development are everywhere, and they vary widely. A business application developer should be able to read such claims the way an analyst reads any finding. We ask who was studied, doing what, with which tools, when, and with what limitations. In <a href="#tbl-ch01-productivity" class="quarto-xref">Table&nbsp;<span>1.2</span></a> we summarize four studies that illustrate why those questions matter.</p>
+<div id="tbl-ch01-productivity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-productivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.2: Four studies of AI-assisted programming, and what each can and cannot show
+</figcaption>
+<div aria-describedby="tbl-ch01-productivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Study</th>
+<th style="text-align: left;">Who and what</th>
+<th style="text-align: left;">Main finding</th>
+<th style="text-align: left;">Limits the authors note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="citation" data-cites="peng2023">Peng et al. (<a href="../references.html#ref-peng2023" role="doc-biblioref">2023</a>)</span></td>
+<td style="text-align: left;">95 professional programmers recruited through a freelancing platform (45 with GitHub Copilot, 50 without); one standardized task: implement an HTTP server in JavaScript</td>
+<td style="text-align: left;">The AI-assisted group finished 55.8% faster (95% confidence interval 21–89%)</td>
+<td style="text-align: left;">One standardized task rather than collaborative work on large projects; code quality not examined</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="citation" data-cites="becker2025">Becker et al. (<a href="../references.html#ref-becker2025" role="doc-biblioref">2025</a>)</span></td>
+<td style="text-align: left;">16 experienced open-source developers; 246 real tasks on large, mature projects; early-2025 tools; a randomized controlled trial</td>
+<td style="text-align: left;">Allowing AI <em>increased</em> completion time by 19%. Developers had forecast a 24% reduction, and afterward still estimated a 20% reduction</td>
+<td style="text-align: left;">A snapshot of one setting and one period</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="citation" data-cites="metr2026">Becker et al. (<a href="../references.html#ref-metr2026" role="doc-biblioref">2026</a>)</span></td>
+<td style="text-align: left;">Follow-up by the same research group from August 2025: 57 developers, more than 800 tasks</td>
+<td style="text-align: left;">Point estimates now favored AI (about 18% less time for returning developers, 4% for new ones), with confidence intervals that include a slowdown</td>
+<td style="text-align: left;">The authors judged the signal unreliable: many developers declined to work, or skipped tasks, without AI, which biases the estimate</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="citation" data-cites="prather2024">Prather et al. (<a href="../references.html#ref-prather2024" role="doc-biblioref">2024</a>)</span></td>
+<td style="text-align: left;">21 lab sessions with novice programmers using generative AI tools, studied by observation, interview, and eye tracking</td>
+<td style="text-align: left;">A divide between students whom AI accelerated and students it set back; struggling students often “finished with an illusion of competence”</td>
+<td style="text-align: left;">A small, qualitative study of one population</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>What can we learn from these four studies? Three lessons follow, and we return to them throughout this book. First, results depend on context. A 55.8% speedup on a self-contained task and a 19% slowdown on mature projects are not contradictory. They describe different work, people, and tools, and neither number transfers to a new setting without argument. Second, speed is not correctness. A study that measures how fast a task was completed, as <span class="citation" data-cites="peng2023">Peng et al. (<a href="../references.html#ref-peng2023" role="doc-biblioref">2023</a>)</span> note about their own work, says nothing about the quality of what was produced. Third, people’s sense of how much AI helped them can be wrong. Experienced developers in <span class="citation" data-cites="becker2025">Becker et al. (<a href="../references.html#ref-becker2025" role="doc-biblioref">2025</a>)</span> believed they had been faster when they had been measurably slower, and struggling novices in <span class="citation" data-cites="prather2024">Prather et al. (<a href="../references.html#ref-prather2024" role="doc-biblioref">2024</a>)</span> believed they had done better than they had. Career researchers draw the same line in general, since people’s judgments of what they can do are “not synonymous with objectively assessed skills” <span class="citation" data-cites="lent1994">(<a href="../references.html#ref-lent1994" role="doc-biblioref">Lent et al., 1994, p. 83</a>)</span>. If even a careful professional’s impression of AI’s help is unreliable, then decisions about AI-assisted work need evidence that does not depend on impressions. This is the reason we insist on predictions, tests, and records in this book.</p>
+</section>
+<section id="critical-thinking-creativity-and-communication" class="level3" data-number="1.2.4">
+<h3 data-number="1.2.4" class="anchored" data-anchor-id="critical-thinking-creativity-and-communication"><span class="header-section-number">1.2.4</span> Critical thinking, creativity, and communication</h3>
+<p>Three competencies run through every chapter. The first is <strong>critical thinking</strong>. A panel of 46 experts convened for the American Philosophical Association described it as “purposeful, self-regulatory judgment which results in interpretation, analysis, evaluation, and inference, as well as explanation of the evidential, conceptual, methodological, criteriological, or contextual considerations upon which that judgment is based” <span class="citation" data-cites="facione1990">(<a href="../references.html#ref-facione1990" role="doc-biblioref">Facione, 1990</a>, Table 1)</span>. The panel identified six core skills: interpretation, analysis, evaluation, inference, explanation, and self-regulation <span class="citation" data-cites="facione1990">(<a href="../references.html#ref-facione1990" role="doc-biblioref">Facione, 1990</a>)</span>. Each has a direct counterpart in application development. For example, we interpret a policy sentence, analyze what a rule depends on, and evaluate whether a test’s expected result is trustworthy. We also infer what a failing test means, explain a recommendation, and check our own conclusion before defending it. All of these are critical thinking applied to software.</p>
+<p>The second competency is <strong>creativity</strong>, which means generating alternatives, reframing problems, and combining business and technical ideas. An AI assistant can generate many alternatives quickly. However, recognizing that a problem framed as “automate approvals” might be better framed as “let employees see before submitting what will need approval” remains a human contribution. The third is <strong>communication</strong>, which means interviewing stakeholders, instructing AI systems precisely, explaining application behavior, and defending recommendations to people who will never read the code.</p>
+<p>Two kinds of disciplined thinking support all three. <strong>Computational thinking</strong>, in Wing’s words, “involves solving problems, designing systems, and understanding human behavior, by drawing on the concepts fundamental to computer science” <span class="citation" data-cites="wing2006">(<a href="../references.html#ref-wing2006" role="doc-biblioref">Wing, 2006, p. 33</a>)</span>. It allows a developer to turn “expenses over $500” into a comparison and to see that the comparison has an edge. <strong>Systems thinking</strong> allows the same developer to see that the comparison sits inside a process involving people with competing needs. We treat the intersection of these capacities as a form of thought leadership in socio-technical work, by which we mean the ability to reason about people, processes, information, and technology together and to bring others along. This framing is our own synthesis rather than an established theory.</p>
+</section>
+<section id="humans-ai-and-accountability" class="level3" data-number="1.2.5">
+<h3 data-number="1.2.5" class="anchored" data-anchor-id="humans-ai-and-accountability"><span class="header-section-number">1.2.5</span> Humans, AI, and accountability</h3>
+<p>Mollick’s <span class="citation" data-cites="mollick2024">(<a href="../references.html#ref-mollick2024" role="doc-biblioref">2024</a>)</span> title, <em>Co-Intelligence</em>, names the stance we take toward AI in this book. We treat it as a capable working partner rather than as an oracle or a replacement. Shneiderman’s framework for human-centered AI makes a related point. It treats human control and computer automation as separate dimensions, so that a well-designed system can offer high levels of both rather than trading one for the other <span class="citation" data-cites="shneiderman2020">(<a href="../references.html#ref-shneiderman2020" role="doc-biblioref">Shneiderman, 2020</a>)</span>. Thus, an AI assistant can automate much of the production of an application while the developer keeps firm control of what the application must do and whether it does it.</p>
+<div id="tbl-ch01-responsibility" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-responsibility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.3: Division of work between an AI assistant and a developer
+</figcaption>
+<div aria-describedby="tbl-ch01-responsibility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">AI can assist with</th>
+<th style="text-align: left;">The developer remains responsible for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Generating and modifying code</td>
+<td style="text-align: left;">Understanding the business problem</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Suggesting requirements and designs</td>
+<td style="text-align: left;">Establishing legitimate requirements and confirming policies with stakeholders</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Generating test cases</td>
+<td style="text-align: left;">Determining the expected behavior that tests check against</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Explaining unfamiliar code</td>
+<td style="text-align: left;">Understanding the consequential technical decisions in that code</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Identifying possible defects</td>
+<td style="text-align: left;">Verifying the correctness of generated code</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Drafting documentation</td>
+<td style="text-align: left;">Protecting organizational information, and evaluating business and ethical implications</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluating alternatives</td>
+<td style="text-align: left;">Communicating and defending recommendations, and accepting accountability for the result</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The responsibilities in the right-hand column cannot be delegated, because accountability cannot be delegated. If Theo’s application lets a $520 expense through without approval, the audit finding will not name the assistant.</p>
+</section>
+<section id="developing-with-ai-and-developing-ai-powered-applications" class="level3" data-number="1.2.6">
+<h3 data-number="1.2.6" class="anchored" data-anchor-id="developing-with-ai-and-developing-ai-powered-applications"><span class="header-section-number">1.2.6</span> Developing with AI and developing AI-powered applications</h3>
+<p>Two different activities are often called “AI development.” We keep them apart throughout this book in order to prevent confusion.</p>
+<div id="tbl-ch01-two-meanings" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-two-meanings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.4: Two meanings of “AI development”
+</figcaption>
+<div aria-describedby="tbl-ch01-two-meanings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 24%">
+<col style="width: 53%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Developing <em>with</em> AI</th>
+<th style="text-align: left;">Developing AI-<em>powered</em> applications</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Where the AI is</td>
+<td style="text-align: left;">In the developer’s tools</td>
+<td style="text-align: left;">Inside the application, used at run time</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Example at Kestrel Ridge</td>
+<td style="text-align: left;">Theo’s assistant writes the approval check</td>
+<td style="text-align: left;">The application generates a sentence explaining each approval decision to the employee (Chapter 16)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Does the finished application contain AI?</td>
+<td style="text-align: left;">Not necessarily</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Additional challenges</td>
+<td style="text-align: left;">Verifying what the assistant produced</td>
+<td style="text-align: left;">Nondeterministic output, unsupported or invented claims, privacy, prompt injection, cost and latency, appropriate reliance, and fallback behavior when the AI service is unavailable</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Theo’s application was developed with AI but contains none, and this is appropriate. Rule EP-7.2 should be implemented as a <strong>deterministic</strong> business rule, which is one that gives the same answer every time for the same input, because an approval decision must be consistent, explainable, and auditable. If we asked a language model whether a $612 hotel bill needs approval, we would introduce variability where the business needs none. Later in the book, Kestrel Ridge will add an AI-generated explanation of each decision. However, the decision itself will still be made by the deterministic rule, and the AI will explain a result that has already been verified.</p>
+</section>
+<section id="the-pilot-question-and-this-books-method" class="level3" data-number="1.2.7">
+<h3 data-number="1.2.7" class="anchored" data-anchor-id="the-pilot-question-and-this-books-method"><span class="header-section-number">1.2.7</span> The pilot question and this book’s method</h3>
+<p>Every chapter contributes to one question: <em>should this organization pilot this application, and what evidence supports that recommendation?</em> A <strong>pilot</strong> is a limited, monitored use of an application by real users, with success measures and conditions for stopping, before wider adoption. In order to answer the question well, we need evidence of several kinds, about requirements, application behavior, verification, users, security and privacy, ethics, feasibility, and value. We gather it through a recurring method, shown in <a href="#fig-ch01-method" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-ch01-method" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch01-method-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-fig-alt="Seven stages in a vertical sequence: Understand, Specify, Direct, Inspect, Verify, Refine, Defend. Dashed arrows lead from Verify back to Specify and from Refine back to Understand, showing iteration." data-label="fig-ch01-method">flowchart TB
+  U[Understand] --&gt; S[Specify] --&gt; D[Direct] --&gt; I[Inspect] --&gt; V[Verify] --&gt; R[Refine] --&gt; F[Defend]
+  V -. "a requirement was incomplete" .-&gt; S
+  R -. "an assumption was wrong" .-&gt; U
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch01-method-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: The book’s development method. Arrows back show that findings in later stages can reopen earlier ones. This method is an instructional synthesis, not an industry standard.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div id="tbl-ch01-method" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-method-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.5: Stages of the method and the evidence each produces
+</figcaption>
+<div aria-describedby="tbl-ch01-method-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 41%">
+<col style="width: 41%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stage</th>
+<th style="text-align: left;">Primary responsibility</th>
+<th style="text-align: left;">Evidence produced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Understand</td>
+<td style="text-align: left;">Investigate the business problem</td>
+<td style="text-align: left;">Problem statement and stakeholder findings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Specify</td>
+<td style="text-align: left;">Establish requirements and expected behavior</td>
+<td style="text-align: left;">Business rules and acceptance criteria</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Direct</td>
+<td style="text-align: left;">Guide AI-assisted implementation</td>
+<td style="text-align: left;">Development prompts and design decisions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inspect</td>
+<td style="text-align: left;">Examine generated code and application behavior</td>
+<td style="text-align: left;">Code explanations and responsibility models</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Verify</td>
+<td style="text-align: left;">Independently establish whether requirements are satisfied</td>
+<td style="text-align: left;">Test results and verification records</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Refine</td>
+<td style="text-align: left;">Repair defects and improve the solution</td>
+<td style="text-align: left;">Revisions, regression tests, and version history</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Defend</td>
+<td style="text-align: left;">Communicate findings and recommendations</td>
+<td style="text-align: left;">Decision records and a pilot recommendation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The method is iterative. For example, verification may reveal that a requirement was incomplete, or observing users may show that a stakeholder’s assumption was wrong. Within each pass, every change to the application, however small, follows a shorter <strong>change routine</strong>: <strong>Understand → Specify → Plan → Direct → Inspect → Test → Evaluate → Document → Commit</strong> (<a href="#tbl-ch01-routine" class="quarto-xref">Table&nbsp;<span>1.6</span></a>).</p>
+<div id="tbl-ch01-routine" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-routine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.6: The change routine, repeated for every change
+</figcaption>
+<div aria-describedby="tbl-ch01-routine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 83%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">What the developer does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Understand</td>
+<td style="text-align: left;">Restate the business problem the change serves, and who decides what is correct</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Specify</td>
+<td style="text-align: left;">State the expected behavior and acceptance criteria, and predict the correct result for chosen inputs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plan</td>
+<td style="text-align: left;">Break the change into small steps and decide what to ask an assistant to do</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct</td>
+<td style="text-align: left;">Ask the assistant (or yourself) for one limited change</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Inspect</td>
+<td style="text-align: left;">Read the result and explain every line that affects a business decision</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Test</td>
+<td style="text-align: left;">Run the automated checks (a linter and the tests) and investigate every failure</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluate</td>
+<td style="text-align: left;">Compare the result with the business requirement, not only with the tests</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Document</td>
+<td style="text-align: left;">Record the decisions, prompts, and evidence that someone else would need</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Commit</td>
+<td style="text-align: left;">Save the change in version control with a message that says what changed and why</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>At the smallest scale, a single function or a single AI answer, the same discipline becomes a <strong>verification practice</strong>: <strong>Specify → Predict → Write or Generate → Inspect → Execute → Verify → Explain → Record</strong>. The order matters more than the labels. We make the prediction before the code runs, and we take the check from a source other than the code. You will repeat this practice in every chapter, whether you or an assistant wrote the line.</p>
+<p>Test and Evaluate together are the method’s Verify stage at the scale of one change, and we work through every step with real output in Chapter 9. The routine’s most important act happens inside Specify. Before running code or accepting an AI-generated test, the developer <em>predicts</em>, which means stating what the correct result should be and where that expectation comes from. The source of that knowledge is called the <strong>test oracle</strong>. For a business rule, a legitimate oracle is the policy as confirmed by the person authorized to decide it, a trusted record, or a calculation the developer can defend. The code itself is never a legitimate oracle for its own correctness. <strong>Verification</strong> is the act of establishing, with evidence, whether the application meets its stated requirements, and <strong>evidence</strong> means a record that someone else can inspect.</p>
+</section>
+</section>
+<section id="think-before-you-code" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="think-before-you-code"><span class="header-section-number">1.3</span> Think Before You Code</h2>
+<p>Let us return to rule EP-7.2: “Expenses over $500 require manager approval before reimbursement.” Before we look at any code, we need to read the sentence the way a developer must, as an instruction precise enough to execute. As we will see, it is not that precise.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think Before You Code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Work through these questions before reading on.</p>
+<ol type="1">
+<li>Is an expense of exactly $500.00 “over $500”? Would most readers agree?</li>
+<li>Does the rule apply to each expense line, or to the total of a report?</li>
+<li>Is the amount measured before or after tax and tip?</li>
+<li>How is an expense paid in euros compared with a limit stated in dollars?</li>
+<li>Who at Kestrel Ridge can answer these questions with authority?</li>
+</ol>
+<p>Then predict. For each amount, write <em>Yes</em> or <em>No</em> for whether approval is required under each reading of the sentence.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 44%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Amount</th>
+<th style="text-align: left;">Reading A: “over” means more than $500.00</th>
+<th style="text-align: left;">Reading B: “over” means $500.00 or more</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">$499.99</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">$500.00</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">$500.01</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>We chose the three amounts deliberately. A <strong>boundary</strong> is the value at which a rule’s outcome changes, and defects cluster there. When we test one cent below, at, and one cent above the limit, we learn whether the boundary is <strong>inclusive</strong> (the limit itself is included, as in “$500 or more”) or <strong>exclusive</strong> (it is not, as in “more than $500”). The two readings agree everywhere except at exactly $500.00, and this is precisely why the difference is easy to miss.</p>
+<p>The other questions matter as much. “Per line or per report” changes whether three $200 hotel nights need approval. “Before or after tax” changes the outcome for a $480 dinner with a tip. These are <strong>business policy decisions</strong>, which are decisions about what the organization wants that only an authorized stakeholder can make. They differ from <strong>technical implementation decisions</strong>, such as how to store an amount, which a developer can make without changing what the business wants.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Stakeholder Decision
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When Sam asked Marcus how Accounts Payable treats a bill of exactly $500.00, Marcus said, “Renée always says five hundred and up goes to the manager.” The written policy says “over $500.” Thus, the written policy and the practice disagree, and neither Marcus, Theo, Sam, nor an AI assistant can resolve the disagreement. Only Renée, who owns the policy, can. We follow that conversation in Chapter 5. For now, the correct status of the question is <em>open</em>.</p>
+</div>
+</div>
+<p>A <strong>business rule record</strong> keeps such questions visible. Below is a completed example for a different rule in the same policy, EP-7.6, “Claims must be submitted within 60 days of the expense date.”</p>
+<div id="tbl-ch01-rule-record" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-rule-record-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.7: A completed business rule record (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch01-rule-record-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 25%">
+<col style="width: 13%">
+<col style="width: 15%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule ID</th>
+<th style="text-align: left;">Rule description</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Exceptions</th>
+<th style="text-align: left;">Open questions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">EP-7.6</td>
+<td style="text-align: left;">A claim must be submitted within 60 days of the expense date</td>
+<td style="text-align: left;">Policy EP-7 (rev. 2023), §7.6</td>
+<td style="text-align: left;">None stated</td>
+<td style="text-align: left;">Does a claim submitted on day 60 count as within 60 days? Is day 1 the expense date or the day after? Who may grant an extension?</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="working-with-ai" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="working-with-ai"><span class="header-section-number">1.4</span> Working with AI</h2>
+<p>Theo gave his assistant one sentence:</p>
+<pre class="text"><code>Write a Python function that checks whether an expense needs manager
+approval. Our limit is $500.</code></pre>
+<p>The assistant returned a working function, which we show later in this chapter. In doing so, it silently made at least three business decisions. It decided that exactly $500 needs approval, that the amount is a single number with no tax or currency to consider, and that the amount can be stored as a binary floating-point value. The assistant did not make these decisions out of carelessness. The prompt gave it nothing to decide them with. Therefore, it guessed, and its guesses arrived looking exactly like knowledge.</p>
+<p>A better prompt supplies context, sets expectations for how the assistant should behave, and invites it to ask before it assumes. We develop this structure in Chapter 4 as the CRIT framework (Context, Role, Interview, Task), and the version below previews it.</p>
+<pre class="text"><code>Context: Kestrel Ridge Outfitters (a fictional company) has this expense policy, word
+for word: "Expenses over $500 require manager approval before reimbursement." Amounts
+are U.S. dollars and cents. Role: Act as a careful developer who never guesses at
+business policy. Interview: Before writing any code, ask me one question at a time,
+until no answer would change the result. Task: Then write one Python function that
+decides whether an expense needs approval, and nothing else.</code></pre>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>AI in Practice · Illustrative AI response (constructed for teaching)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The conversation that follows the prompt above might go like this:</p>
+<blockquote class="blockquote">
+<p><strong>Assistant:</strong> Should an expense of exactly $500.00 require approval? “Over” usually means strictly greater than, but some organizations use it loosely.</p>
+<p><strong>You:</strong> That isn’t mine to decide. I’ll ask the Controller. What else?</p>
+<p><strong>Assistant:</strong> Does the limit apply to each expense line or to a report’s total?</p>
+<p><strong>You:</strong> Also the Controller’s decision. Next?</p>
+<p><strong>Assistant:</strong> Should the amount include tax and tip?</p>
+</blockquote>
+<p>This response is illustrative and was written for this book; actual assistants vary. Notice what the better prompt accomplished. It did not make the assistant know the answers. Instead, it made the assistant <em>surface the questions</em>, each of which is a business policy decision that belongs to Renée.</p>
+</div>
+</div>
+<p>An assistant’s clarifying question is often the most valuable thing it produces, because it can identify a decision that only a stakeholder can make. The developer’s job is to recognize such a question and route it to the right person rather than answer it on the business’s behalf.</p>
+<p>Developers accept, modify, or reject AI suggestions, and in each case they should be able to say why. The following three examples from Theo’s project, constructed for this book, illustrate the difference:</p>
+<ul>
+<li><strong>Accept.</strong> The assistant suggested storing amounts with Python’s <code class="nobreak">Decimal</code> type rather than <code class="nobreak">float</code>. We give the evidence for accepting in the Under the Hood section below, where we see that <code class="nobreak">float</code> arithmetic cannot represent most cent amounts exactly.</li>
+<li><strong>Modify.</strong> The assistant named its function <code class="nobreak">check(x)</code>. A name that says what is decided, <code class="nobreak">requires_approval_over_limit(amount)</code>, makes the business rule visible in the code. Therefore, the suggestion is kept with a better name.</li>
+<li><strong>Reject.</strong> Asked about the $500.00 case, the assistant suggested, “Use <code class="nobreak">&gt;=</code> to be safe; requiring approval is the more conservative choice.” However, requiring more approvals has real costs, which are managers’ time and slower reimbursement. Choosing between those costs and the risk of unapproved spending is a policy decision, so the suggestion is rejected until Renée decides.</li>
+</ul>
+<p>We record consequential suggestions like these in an <strong>AI interaction log</strong>. Below is a completed entry for the rejected suggestion.</p>
+<div id="tbl-ch01-ai-log" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-ai-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.8: A completed AI interaction log entry (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch01-ai-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 18%">
+<col style="width: 10%">
+<col style="width: 19%">
+<col style="width: 13%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Date</th>
+<th style="text-align: left;">Tool/model</th>
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Consequential suggestion</th>
+<th style="text-align: left;">Accepted, modified, or rejected</th>
+<th style="text-align: left;">Supporting evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mar 4</td>
+<td style="text-align: left;">Coding assistant (chat mode; model as shown in the tool)</td>
+<td style="text-align: left;">Implement EP-7.2 approval check</td>
+<td style="text-align: left;">“Use <code class="nobreak">&gt;=</code> to be safe” for exactly $500.00</td>
+<td style="text-align: left;">Rejected</td>
+<td style="text-align: left;">EP-7.2 says “over $500”; practice reported by Accounts Payable says “$500 and up.” A policy decision for the policy owner (open question A1)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="under-the-hood" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="under-the-hood"><span class="header-section-number">1.5</span> Under the Hood</h2>
+<p>Kestrel Ridge cannot yet say which reading of EP-7.2 is correct, but a developer can make the disagreement precise. In the following listing, we implement both readings side by side. We use Python 3.12, the version used for every Python example in this book.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch01/approval_rule.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="examples/ch01/approval_rule.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Kestrel Ridge Outfitters (fictional): expense approval rule, version 0.1.</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">Policy EP-7.2 says: "Expenses over $500 require manager approval before reimbursement."</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">The two functions below are two readings of that sentence. Only the policy owner can say</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">which reading is correct; this file exists to show exactly where the readings disagree.</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>APPROVAL_LIMIT <span class="op">=</span> Decimal(<span class="st">"500.00"</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> requires_approval_over_limit(amount: Decimal) <span class="op">-&gt;</span> <span class="bu">bool</span>:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Reading A: "over $500" means strictly more than $500.00."""</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> amount <span class="op">&gt;</span> APPROVAL_LIMIT</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> requires_approval_at_or_over_limit(amount: Decimal) <span class="op">-&gt;</span> <span class="bu">bool</span>:</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Reading B: "$500 and up" means $500.00 or more."""</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> amount <span class="op">&gt;=</span> APPROVAL_LIMIT</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'Amount'</span><span class="sc">:&gt;8}</span><span class="ss">  </span><span class="sc">{</span><span class="st">'Reading A (&gt;)'</span><span class="sc">:&gt;13}</span><span class="ss">  </span><span class="sc">{</span><span class="st">'Reading B (&gt;=)'</span><span class="sc">:&gt;14}</span><span class="ss">"</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> text <span class="kw">in</span> (<span class="st">"499.99"</span>, <span class="st">"500.00"</span>, <span class="st">"500.01"</span>):</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        amount <span class="op">=</span> Decimal(text)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        reading_a <span class="op">=</span> requires_approval_over_limit(amount)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>        reading_b <span class="op">=</span> requires_approval_at_or_over_limit(amount)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>amount<span class="sc">:&gt;8}</span><span class="ss">  </span><span class="sc">{</span>reading_a<span class="sc">!s:&gt;13}</span><span class="ss">  </span><span class="sc">{</span>reading_b<span class="sc">!s:&gt;14}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Two lines carry all the business significance: <code>return amount &gt; APPROVAL_LIMIT</code> and <code>return amount &gt;= APPROVAL_LIMIT</code>. They differ by one character, and that character encodes a policy decision. Everything else in the file is scaffolding. One of the central skills of this book is learning to find the consequential lines in code you did not write, and to ignore what is incidental. We develop it in depth in Chapter 3. Running the file prints:</p>
+<pre class="text" data-output="examples/ch01/approval_rule.py"><code>  Amount  Reading A (&gt;)  Reading B (&gt;=)
+  499.99          False           False
+  500.00          False            True
+  500.01           True            True</code></pre>
+<p>Compare this output with your prediction table. We see that the two readings disagree at exactly one of the three amounts.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Under the Hood · why money is a Decimal
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Most programming languages, Python included, store numbers like <code class="nobreak">0.10</code> in binary floating point, which cannot represent most decimal fractions exactly. The errors are tiny. However, a tiny error can decide a business rule that compares an amount with a limit. Python’s <code class="nobreak">Decimal</code> type, created from a <em>string</em> such as <code class="nobreak">Decimal("0.10")</code>, represents cents exactly. (Creating it from a float, as in <code class="nobreak">Decimal(0.10)</code>, copies the float’s error.)</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch01/money_demo.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="examples/ch01/money_demo.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Why the book stores money as Decimal: three receipts that should total $0.60."""</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>as_floats <span class="op">=</span> <span class="fl">0.10</span> <span class="op">+</span> <span class="fl">0.20</span> <span class="op">+</span> <span class="fl">0.30</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>as_decimals <span class="op">=</span> Decimal(<span class="st">"0.10"</span>) <span class="op">+</span> Decimal(<span class="st">"0.20"</span>) <span class="op">+</span> Decimal(<span class="st">"0.30"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(as_floats)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(as_floats <span class="op">==</span> <span class="fl">0.60</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(as_decimals)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(as_decimals <span class="op">==</span> Decimal(<span class="st">"0.60"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/ch01/money_demo.py"><code>0.6000000000000001
+False
+0.60
+True</code></pre>
+</div>
+</div>
+</section>
+<section id="verify-the-solution" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="verify-the-solution"><span class="header-section-number">1.6</span> Verify the Solution</h2>
+<p>A test is evidence only if its expected result comes from somewhere other than the code under test. In the following tests, the expected values come from each written reading of the policy. Reading A says $500.00 does not need approval, and Reading B says it does. The sentence is therefore the oracle, and we check the program against it.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch01/test_approval_rule.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="examples/ch01/test_approval_rule.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Boundary tests for both readings of EP-7.2.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">The expected values come from each written reading of the policy, not from</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">running the code. That is what makes these tests evidence: the oracle is the</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">sentence, not the program.</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pytest</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> approval_rule <span class="im">import</span> (</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    requires_approval_at_or_over_limit,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    requires_approval_over_limit,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="at">@pytest.mark.parametrize</span>(</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"amount"</span>, <span class="st">"expected"</span>),</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    [(<span class="st">"499.99"</span>, <span class="va">False</span>), (<span class="st">"500.00"</span>, <span class="va">False</span>), (<span class="st">"500.01"</span>, <span class="va">True</span>)],</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_reading_a_strictly_over_the_limit(amount: <span class="bu">str</span>, expected: <span class="bu">bool</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> requires_approval_over_limit(Decimal(amount)) <span class="kw">is</span> expected</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="at">@pytest.mark.parametrize</span>(</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"amount"</span>, <span class="st">"expected"</span>),</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    [(<span class="st">"499.99"</span>, <span class="va">False</span>), (<span class="st">"500.00"</span>, <span class="va">True</span>), (<span class="st">"500.01"</span>, <span class="va">True</span>)],</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_reading_b_at_or_over_the_limit(amount: <span class="bu">str</span>, expected: <span class="bu">bool</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> requires_approval_at_or_over_limit(Decimal(amount)) <span class="kw">is</span> expected</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="at">@pytest.mark.parametrize</span>(<span class="st">"amount"</span>, [<span class="st">"0.01"</span>, <span class="st">"499.99"</span>, <span class="st">"500.01"</span>, <span class="st">"9999.99"</span>])</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_the_readings_agree_away_from_the_limit(amount: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> Decimal(amount)</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> requires_approval_over_limit(value) <span class="op">==</span> requires_approval_at_or_over_limit(</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>        value</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Three things make the file readable on a first pass. First, the testing tool pytest, which we install in Chapter 2, searches “for <code class="nobreak">test_*.py</code> or <code class="nobreak">*_test.py</code> files” and collects their “test prefixed test functions” <span class="citation" data-cites="pytest2026e">(<a href="../references.html#ref-pytest2026e" role="doc-biblioref"><span class="nocase">pytest developers</span>, n.d.-a</a>)</span>. Second, each test checks its result with <code class="nobreak">assert</code>, which fails the test when its condition is false (Appendix A). Third, “The builtin <code class="nobreak">pytest.mark.parametrize</code> decorator enables parametrization of arguments for a test function” <span class="citation" data-cites="pytest2026">(<a href="../references.html#ref-pytest2026" role="doc-biblioref"><span class="nocase">pytest developers</span>, n.d.-b</a>)</span>. This means that each <code class="nobreak">@pytest.mark.parametrize</code> line runs the function below it once for each set of values. As a result, three functions make ten tests, with three amounts for each reading and four amounts where the readings should agree.</p>
+<p>Running the tests produces:</p>
+<pre class="text" data-pytest="examples/ch01/test_approval_rule.py"><code>..........                                                               [100%]
+10 passed in 0.01s</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Verify It
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>State precisely what these ten passing tests establish and what they do not.</p>
+<p><em>Established:</em> each function implements its reading correctly at the boundary and agrees with the other reading at four amounts away from it.</p>
+<p><em>Not established:</em> which reading Kestrel Ridge’s policy intends; how the rule should treat a report’s total, tax, tip, or a foreign currency; what happens with invalid input such as a negative amount; and whether the application around these functions saves records correctly. A finite set of passing tests cannot prove an application correct. It can only show that the application behaved as expected on the inputs we tried.</p>
+</div>
+</div>
+</section>
+<section id="when-things-go-wrong" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="when-things-go-wrong"><span class="header-section-number">1.7</span> When Things Go Wrong</h2>
+<p>Theo’s actual prototype, the code his assistant wrote from his one-sentence prompt, looks like this:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch01/prototype.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="examples/ch01/prototype.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Theo Brandt's weekend prototype (fictional, constructed teaching example).</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">An AI assistant wrote this from the prompt "Write a Python function that checks whether</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">an expense needs manager approval. Our limit is $500." Nobody asked what "limit" means.</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> needs_approval(amount: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">bool</span>:</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> amount <span class="op">&gt;=</span> <span class="dv">500</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Asked to “write tests for <code class="nobreak">needs_approval</code>,” the assistant produced these:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch01/test_prototype_generated.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="examples/ch01/test_prototype_generated.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Tests the assistant generated when asked to "write tests for needs_approval"</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">(constructed teaching example). Every expected value was read off the code itself.</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> prototype <span class="im">import</span> needs_approval</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_large_expense_needs_approval() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> needs_approval(<span class="fl">750.0</span>) <span class="kw">is</span> <span class="va">True</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_small_expense_does_not_need_approval() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> needs_approval(<span class="fl">120.0</span>) <span class="kw">is</span> <span class="va">False</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_expense_at_limit_needs_approval() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> needs_approval(<span class="fl">500.0</span>) <span class="kw">is</span> <span class="va">True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-pytest="examples/ch01/test_prototype_generated.py"><code>...                                                                      [100%]
+3 passed in 0.01s</code></pre>
+<p>Every test passes, and yet the passing tests establish almost nothing. To see why, we look at where the expected values came from. The test at $500.00 asserts <code class="nobreak">True</code> because the code says <code class="nobreak">&gt;=</code>. In other words, the assistant read the expected result off the implementation. Since the code and its tests share the same assumption, they will agree with each other whether or not the assumption is right. If Renée decides that $500.00 does <em>not</em> need approval, the code and the tests will be wrong together, and the row of green checkmarks will conceal it.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>When AI Gets It Wrong
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>AI-generated code and AI-generated tests can share the same incorrect assumption. A test whose expected result was derived from the code cannot detect that the code is wrong. Therefore, before trusting any test, ask where its expected value came from. If the answer is “the code,” it is not yet evidence.</p>
+</div>
+</div>
+<p>The prototype has a second problem that is harder to notice, which is that it accepts a <code class="nobreak">float</code>. Suppose an employee enters a hotel bill as three charges and the application keeps a running total as each is entered:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch01/float_total_demo.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="examples/ch01/float_total_demo.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""One hotel bill, three charges that total exactly $500.00 (fictional).</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">The app adds each charge to a running total as the employee enters it.</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> prototype <span class="im">import</span> needs_approval</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>charges <span class="op">=</span> [<span class="st">"100.07"</span>, <span class="st">"157.98"</span>, <span class="st">"241.95"</span>]</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>float_total <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>decimal_total <span class="op">=</span> Decimal(<span class="st">"0.00"</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> charge <span class="kw">in</span> charges:</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    float_total <span class="op">+=</span> <span class="bu">float</span>(charge)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    decimal_total <span class="op">+=</span> Decimal(charge)</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"float total:   </span><span class="sc">{</span>float_total<span class="sc">!r}</span><span class="ss">"</span>)</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Decimal total: </span><span class="sc">{</span>decimal_total<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"prototype (float):    needs approval = </span><span class="sc">{</span>needs_approval(float_total)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"same rule (Decimal):  needs approval = </span><span class="sc">{</span>decimal_total <span class="op">&gt;=</span> Decimal(<span class="st">'500.00'</span>)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/ch01/float_total_demo.py"><code>float total:   499.99999999999994
+Decimal total: 500.00
+prototype (float):    needs approval = False
+same rule (Decimal):  needs approval = True</code></pre>
+<p>The three charges total exactly $500.00, and under the prototype’s own <code class="nobreak">&gt;=</code> reading, the bill needs approval. However, the floating-point total falls a fraction of a cent short of 500, so the prototype waves it through. This is a defect in the <em>permissive</em> direction, and it occurs at the one amount where the policy is already ambiguous. Furthermore, no test in the assistant’s generated suite would catch it, because none of them adds amounts.</p>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Business Impact
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Each defect has a direction. An application stricter than the policy costs managers’ time and delays reimbursement, which works against the problem Kestrel Ridge set out to solve. An application more permissive than the policy lets unapproved spending through, which is exactly what Elena Vargas’s audit found in 14 of 120 reports. Thus, a recommendation about the application must say which direction each known defect runs and whom it affects.</p>
+</div>
+</div>
+</section>
+<section id="the-business-decision" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="the-business-decision"><span class="header-section-number">1.8</span> The Business Decision</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Pilot Checkpoint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Established so far:</strong> the prototype runs. It implements one reading of EP-7.2 (<code class="nobreak">&gt;=</code>), with floating-point amounts that can misjudge totals at the limit. Its generated tests are circular.</p>
+<p><strong>Not yet established:</strong> which reading the policy intends; whether the other EP-7 rules are implemented; whether records save and retrieve correctly; whether employees and managers can and will use the application; whether it protects employee information; and whether it would reduce the 17-day reimbursement time or the re-keying work.</p>
+<p><strong>Recommendation at this stage:</strong> do not pilot yet. The next step is a conversation with Renée rather than more code.</p>
+</div>
+</div>
+<p>Before the pilot question can be answered, we need the evidence listed in <a href="#tbl-ch01-evidence" class="quarto-xref">Table&nbsp;<span>1.9</span></a>, which we gather over the rest of the book.</p>
+<div id="tbl-ch01-evidence" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-evidence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.9: Evidence the pilot decision requires
+</figcaption>
+<div aria-describedby="tbl-ch01-evidence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 84%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Evidence needed</th>
+<th style="text-align: left;">Chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Confirmed requirements and business rules</td>
+<td style="text-align: left;">5–6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Code that a developer can read and explain</td>
+<td style="text-align: left;">3, 7, 9, 11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Records that persist correctly</td>
+<td style="text-align: left;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A history of versions that shows which rule applied when</td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Behavior that survives changes in requirements</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Independent tests with legitimate oracles</td>
+<td style="text-align: left;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Defects investigated and repaired with evidence</td>
+<td style="text-align: left;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Observations of real users</td>
+<td style="text-align: left;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Generated explanations checked against records</td>
+<td style="text-align: left;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Privacy, security, and ethical review</td>
+<td style="text-align: left;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A release that runs, can be restored, and is watched</td>
+<td style="text-align: left;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Business value, risks, and readiness</td>
+<td style="text-align: left;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A defended recommendation</td>
+<td style="text-align: left;">20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Manager’s Perspective
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What should Sam tell Kestrel Ridge’s leadership on Monday? Something like this: <em>“Theo’s prototype shows that the idea is feasible, and it was built quickly. Before it handles real money, three policy questions need answers from Renée, and we need evidence that it applies the policy correctly, saves records reliably, and works for the people who will use it. We will bring the first evidence in two weeks.”</em> This message neither dismisses the prototype nor oversells it. It says what is known, what is not, and what happens next.</p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">1.9</span> Chapter Summary</h2>
+<p>AI coding assistants have made producing a working business application fast and inexpensive. However, they have not made it any easier to know whether that application deserves to be used. Kestrel Ridge’s prototype ran on its first demonstration, yet it embedded an unconfirmed policy decision, stored money in a type that misjudges totals, and came with tests that could not fail for the right reasons. From the research on AI-assisted programming, we see large differences across people, tasks, and settings, and we see that people’s impressions of AI’s help are unreliable. Together these facts explain the approach of this book. Developers work within socio-technical systems, exercise critical thinking, creativity, and communication, and keep accountability for what AI helps them build. They follow a method that produces evidence at every stage, and they always predict expected results from a legitimate oracle before trusting what the code does.</p>
+<p><strong>Key takeaways</strong></p>
+<ul>
+<li>A running application is only the beginning of an evaluation.</li>
+<li>An information system includes people, processes, and information, and technology alone cannot make it succeed.</li>
+<li>Findings about AI productivity depend on who, what task, which tools, and when. Speed does not establish correctness, and impressions do not count as evidence.</li>
+<li>Ambiguities in business rules are business policy decisions. Route them to the stakeholder with authority, and do not let code or an AI assistant decide them silently.</li>
+<li>A test is evidence only when its expected result comes from a legitimate oracle, never from the code under test.</li>
+<li>Every change follows the change routine. Its Test step shows that the checks pass, while its Evaluate step asks whether the business requirement is met. These are different questions.</li>
+</ul>
+<p><strong>Key terms:</strong> AI-powered application · boundary · business policy decision · business rule · change routine · computational thinking · critical thinking · deterministic · developing with AI · evidence · pilot · socio-technical system · technical implementation decision · test oracle · verification</p>
+<p><strong>For reference:</strong> In Appendix I we give templates for the AI interaction log and the other records the book keeps: decision records, a README, handoff instructions, usability notes, a pilot recommendation, and a risk register.</p>
+</section>
+<section id="exercises" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.10</span> Exercises</h2>
+<p>Attempt every exercise without an AI assistant except those under <em>AI-assisted development</em>. Once you have an answer of your own, you may ask an assistant to challenge it.</p>
+<section id="conceptual-review" class="level3" data-number="1.10.1">
+<h3 data-number="1.10.1" class="anchored" data-anchor-id="conceptual-review"><span class="header-section-number">1.10.1</span> Conceptual review</h3>
+<ol type="1">
+<li>Explain the difference between generating a working application and establishing that it deserves to be used. Give one example of evidence that supports the second but not the first.</li>
+<li>Describe Kestrel Ridge’s expense process as a socio-technical system. Name one way the application could work correctly while the system fails.</li>
+<li>Distinguish developing <em>with</em> AI from developing AI-<em>powered</em> applications. Which describes Theo’s prototype, and why?</li>
+<li>What is a test oracle? Name two legitimate oracles for rule EP-7.2 and one illegitimate one.</li>
+<li>Distinguish a business policy decision from a technical implementation decision, and classify each of the following: (a) whether tips count toward the $500 limit; (b) whether to store amounts as <code class="nobreak">Decimal</code>;
+<ol start="3" type="a">
+<li>whether a director’s expenses need a different limit.</li>
+</ol></li>
+<li>Why does this book require a prediction before running code or accepting an AI-generated test?</li>
+<li>Theo’s prototype ran, and its tests passed. Name the steps of the change routine (<a href="#tbl-ch01-routine" class="quarto-xref">Table&nbsp;<span>1.6</span></a>) that his work skipped, and for each, one thing that skipping it let through.</li>
+</ol>
+</section>
+<section id="critical-thinking" class="level3" data-number="1.10.2">
+<h3 data-number="1.10.2" class="anchored" data-anchor-id="critical-thinking"><span class="header-section-number">1.10.2</span> Critical thinking</h3>
+<ol type="1">
+<li>A vendor’s brochure claims that its AI assistant “makes developers 55% faster.” Using <a href="#tbl-ch01-productivity" class="quarto-xref">Table&nbsp;<span>1.2</span></a>, write three questions you would ask before accepting that claim for Kestrel Ridge.</li>
+<li>In <span class="citation" data-cites="becker2025">Becker et al. (<a href="../references.html#ref-becker2025" role="doc-biblioref">2025</a>)</span>, developers believed AI had made them faster when it had made them slower. What does that finding imply about how a team should decide whether an AI tool is helping it?</li>
+<li>The assistant’s suggestion to “use <code class="nobreak">&gt;=</code> to be safe” assumed that requiring more approvals is the safe choice. For whom is it safe, and for whom is it costly?</li>
+<li>Theo argues, “Let’s pilot now and fix problems as we find them.” Make the strongest case for his position, then evaluate it against the evidence in this chapter.</li>
+</ol>
+</section>
+<section id="applied-business-exercises" class="level3" data-number="1.10.3">
+<h3 data-number="1.10.3" class="anchored" data-anchor-id="applied-business-exercises"><span class="header-section-number">1.10.3</span> Applied business exercises</h3>
+<p>Each of the following rules comes from a different fictional organization. For each rule: (a) identify the boundary and whether the wording makes it inclusive or exclusive; (b) list at least two business policy questions the wording leaves open, and name who should answer them; (c) build a prediction table with values just below, at, and just above the boundary.</p>
+<ol type="1">
+<li><strong>Customer returns.</strong> Harbor &amp; Vine Home Goods: “Items may be returned within 30 days of purchase.”</li>
+<li><strong>Retail promotions.</strong> Summit Coffee Roasters: “Orders over $75 ship free.”</li>
+<li><strong>Scholarship eligibility.</strong> Tri-County Community Foundation: “Applicants must have a GPA of at least 3.0.”</li>
+</ol>
+</section>
+<section id="code-reading" class="level3" data-number="1.10.4">
+<h3 data-number="1.10.4" class="anchored" data-anchor-id="code-reading"><span class="header-section-number">1.10.4</span> Code reading</h3>
+<p>Read the following rule, written by an assistant for a fictional equipment rental company. Without running it, predict its result for a rental of 7, 14, and 15 days, then state in one sentence of plain business language what rule it implements.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch01/exercise_needs_deposit.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="examples/ch01/exercise_needs_deposit.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Code-reading exercise: an assistant's rule for a fictional equipment rental firm."""</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> needs_deposit(rental_days: <span class="bu">int</span>) <span class="op">-&gt;</span> <span class="bu">bool</span>:</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">not</span> rental_days <span class="op">&lt;=</span> <span class="dv">14</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="ai-assisted-development" class="level3" data-number="1.10.5">
+<h3 data-number="1.10.5" class="anchored" data-anchor-id="ai-assisted-development"><span class="header-section-number">1.10.5</span> AI-assisted development</h3>
+<p>Using any AI coding assistant, write a prompt in the structure shown under Working with AI (context, role, interview, task) for the Harbor &amp; Vine returns rule. Record every clarifying question the assistant asks. Classify each as a business policy decision or a technical implementation decision. Then write one AI interaction log entry for a suggestion you accepted, modified, or rejected, including the evidence for your decision.</p>
+</section>
+<section id="verification" class="level3" data-number="1.10.6">
+<h3 data-number="1.10.6" class="anchored" data-anchor-id="verification"><span class="header-section-number">1.10.6</span> Verification</h3>
+<p>Write pytest tests for Summit Coffee Roasters’ free-shipping rule under the reading that “over $75” means strictly more than $75.00. Your tests must include the boundary values. In a comment above the tests, state the oracle for your expected values. Then explain in two or three sentences why tests generated by asking an assistant to “write tests for this function” would not be equivalent evidence.</p>
+</section>
+<section id="independent-programming" class="level3" data-number="1.10.7">
+<h3 data-number="1.10.7" class="anchored" data-anchor-id="independent-programming"><span class="header-section-number">1.10.7</span> Independent programming</h3>
+<p>Write Summit Coffee Roasters’ rule yourself as a function <code class="nobreak">ships_free(order_total)</code>, under the reading in the Verification exercise. Predict its result at $74.99, $75.00, and $75.01 first, and then run your own tests against it.</p>
+</section>
+<section id="creative-and-ethical-reasoning" class="level3" data-number="1.10.8">
+<h3 data-number="1.10.8" class="anchored" data-anchor-id="creative-and-ethical-reasoning"><span class="header-section-number">1.10.8</span> Creative and ethical reasoning</h3>
+<ol type="1">
+<li><strong>Creative.</strong> Propose three ways to fix Kestrel Ridge’s audit finding, at least one of which involves no new software. For each, say what evidence would show that it worked.</li>
+<li><strong>Ethics.</strong> Theo tested the prototype with a real colleague’s expense report because it was handy. List who could be affected, and write the rule you would want a team to follow.</li>
+</ol>
+</section>
+<section id="communication-and-reflection" class="level3" data-number="1.10.9">
+<h3 data-number="1.10.9" class="anchored" data-anchor-id="communication-and-reflection"><span class="header-section-number">1.10.9</span> Communication and reflection</h3>
+<ol type="1">
+<li><strong>Communication.</strong> Renée has two minutes between meetings. Write what you would say to explain why a working prototype is not ready, without criticizing Theo.</li>
+<li><strong>Reflection.</strong> Describe one time you accepted an answer from an AI tool without checking it. What would the check have cost, and what would an error have cost?</li>
+</ol>
+</section>
+</section>
+<section id="portfolio-deliverable" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="portfolio-deliverable"><span class="header-section-number">1.11</span> Portfolio Deliverable</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Portfolio Evidence · Chapter 1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Submit four items:</p>
+<ol type="1">
+<li>A business rule record for EP-7.2, in the format of <a href="#tbl-ch01-rule-record" class="quarto-xref">Table&nbsp;<span>1.7</span></a>, with every open question you can identify. Leave the $500.00 question open: it has not been decided.</li>
+<li>Your completed prediction table from Think Before You Code, with a sentence stating the oracle for each column.</li>
+<li>One AI interaction log entry, in the format of <a href="#tbl-ch01-ai-log" class="quarto-xref">Table&nbsp;<span>1.8</span></a>, from the AI-assisted development exercise.</li>
+<li>One paragraph, written for Sam Whitfield, stating what is established about Theo’s prototype, what is not, and what should happen next.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="chapter-references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="chapter-references">Chapter References</h2>
+<p>Becker, J., Rush, N., Barnes, E., &amp; Rein, D. (2025). <em>Measuring the impact of early-2025 AI on experienced open-source developer productivity</em>. <a href="https://doi.org/10.48550/arXiv.2507.09089" class="uri">https://doi.org/10.48550/arXiv.2507.09089</a></p>
+<p>Becker, J., Rush, N., Cunningham, T., Rein, D., &amp; Mahamud, K. (2026, February 24). <em>We are changing our developer productivity experiment design</em>. METR. <a href="https://metr.org/blog/2026-02-24-uplift-update/" class="uri">https://metr.org/blog/2026-02-24-uplift-update/</a></p>
+<p>Bostrom, R. P., &amp; Heinen, J. S. (1977). MIS problems and failures: A socio-technical perspective. Part I: The causes. <em>MIS Quarterly</em>, <em>1</em>(3), 17–32. <a href="https://doi.org/10.2307/248710" class="uri">https://doi.org/10.2307/248710</a></p>
+<p>Facione, P. A. (1990). <em>Critical thinking: A statement of expert consensus for purposes of educational assessment and instruction. Research findings and recommendations</em> (ERIC Document Reproduction Service No.&nbsp;ED315423). American Philosophical Association. <a href="https://eric.ed.gov/?id=ED315423" class="uri">https://eric.ed.gov/?id=ED315423</a></p>
+<p>Lent, R. W., Brown, S. D., &amp; Hackett, G. (1994). Toward a unifying social cognitive theory of career and academic interest, choice, and performance. <em>Journal of Vocational Behavior</em>, <em>45</em>(1), 79–122. <a href="https://doi.org/10.1006/jvbe.1994.1027" class="uri">https://doi.org/10.1006/jvbe.1994.1027</a></p>
+<p>Mollick, E. (2024). <em>Co-intelligence: Living and working with AI</em>. Portfolio.</p>
+<p>Peng, S., Kalliamvakou, E., Cihon, P., &amp; Demirer, M. (2023). <em>The impact of AI on developer productivity: Evidence from GitHub Copilot</em>. <a href="https://doi.org/10.48550/arXiv.2302.06590" class="uri">https://doi.org/10.48550/arXiv.2302.06590</a></p>
+<p>Porter, M. E., &amp; Millar, V. E. (1985). How information gives you competitive advantage. <em>Harvard Business Review</em>. <a href="https://hbr.org/1985/07/how-information-gives-you-competitive-advantage" class="uri">https://hbr.org/1985/07/how-information-gives-you-competitive-advantage</a></p>
+<p>Prather, J., Reeves, B., Leinonen, J., MacNeil, S., Randrianasolo, A. S., Becker, B., Kimmel, B., Wright, J., &amp; Briggs, B. (2024). The widening gap: The benefits and harms of generative AI for novice programmers. <em>Proceedings of the 2024 ACM Conference on International Computing Education Research, Volume 1</em>, 469–486. <a href="https://doi.org/10.1145/3632620.3671116" class="uri">https://doi.org/10.1145/3632620.3671116</a></p>
+<p><span class="nocase">pytest developers</span>. (n.d.-a). <em>Good integration practices</em>. pytest documentation. Retrieved December 16, 2026, from <a href="https://docs.pytest.org/en/stable/explanation/goodpractices.html" class="uri">https://docs.pytest.org/en/stable/explanation/goodpractices.html</a></p>
+<p><span class="nocase">pytest developers</span>. (n.d.-b). <em>How to parametrize fixtures and test functions</em>. pytest documentation. Retrieved December 14, 2026, from <a href="https://docs.pytest.org/en/stable/how-to/parametrize.html" class="uri">https://docs.pytest.org/en/stable/how-to/parametrize.html</a></p>
+<p>Shneiderman, B. (2020). Human-centered artificial intelligence: Reliable, safe &amp; trustworthy. <em>International Journal of Human–Computer Interaction</em>, <em>36</em>(6), 495–504. <a href="https://doi.org/10.1080/10447318.2020.1741118" class="uri">https://doi.org/10.1080/10447318.2020.1741118</a></p>
+<p>Wing, J. M. (2006). Computational thinking. <em>Communications of the ACM</em>, <em>49</em>(3), 33–35. <a href="https://doi.org/10.1145/1118178.1118215" class="uri">https://doi.org/10.1145/1118178.1118215</a></p>
+</section>
+<section id="further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="further-reading">Further Reading</h2>
+<ul>
+<li>Mollick, E. (2024). <em>Co-intelligence: Living and working with AI</em>. A practitioner’s account of working alongside generative AI.</li>
+<li>Shneiderman, B. (2022). <em>Human-centered AI</em>. Oxford University Press. The book-length development of the framework cited in this chapter. https://doi.org/10.1093/oso/9780192845290.001.0001</li>
+<li>Wing, J. M. (2006). Computational thinking. A three-page argument that remains the standard starting point.</li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-becker2025" class="csl-entry" role="listitem">
+Becker, J., Rush, N., Barnes, E., &amp; Rein, D. (2025). <em>Measuring the impact of early-2025 <span>AI</span> on experienced open-source developer productivity</em>. <a href="https://doi.org/10.48550/arXiv.2507.09089">https://doi.org/10.48550/arXiv.2507.09089</a>
+</div>
+<div id="ref-metr2026" class="csl-entry" role="listitem">
+Becker, J., Rush, N., Cunningham, T., Rein, D., &amp; Mahamud, K. (2026, February 24). <em>We are changing our developer productivity experiment design</em>. METR. <a href="https://metr.org/blog/2026-02-24-uplift-update/">https://metr.org/blog/2026-02-24-uplift-update/</a>
+</div>
+<div id="ref-bostrom1977" class="csl-entry" role="listitem">
+Bostrom, R. P., &amp; Heinen, J. S. (1977). <span>MIS</span> problems and failures: A socio-technical perspective. Part <span>I</span>: The causes. <em>MIS Quarterly</em>, <em>1</em>(3), 17–32. <a href="https://doi.org/10.2307/248710">https://doi.org/10.2307/248710</a>
+</div>
+<div id="ref-facione1990" class="csl-entry" role="listitem">
+Facione, P. A. (1990). <em>Critical thinking: A statement of expert consensus for purposes of educational assessment and instruction. Research findings and recommendations</em> (ERIC Document Reproduction Service No. ED315423). American Philosophical Association. <a href="https://eric.ed.gov/?id=ED315423">https://eric.ed.gov/?id=ED315423</a>
+</div>
+<div id="ref-lent1994" class="csl-entry" role="listitem">
+Lent, R. W., Brown, S. D., &amp; Hackett, G. (1994). Toward a unifying social cognitive theory of career and academic interest, choice, and performance. <em>Journal of Vocational Behavior</em>, <em>45</em>(1), 79–122. <a href="https://doi.org/10.1006/jvbe.1994.1027">https://doi.org/10.1006/jvbe.1994.1027</a>
+</div>
+<div id="ref-mollick2024" class="csl-entry" role="listitem">
+Mollick, E. (2024). <em>Co-intelligence: Living and working with <span>AI</span></em>. Portfolio.
+</div>
+<div id="ref-peng2023" class="csl-entry" role="listitem">
+Peng, S., Kalliamvakou, E., Cihon, P., &amp; Demirer, M. (2023). <em>The impact of <span>AI</span> on developer productivity: Evidence from <span>GitHub Copilot</span></em>. <a href="https://doi.org/10.48550/arXiv.2302.06590">https://doi.org/10.48550/arXiv.2302.06590</a>
+</div>
+<div id="ref-porter1985" class="csl-entry" role="listitem">
+Porter, M. E., &amp; Millar, V. E. (1985). How information gives you competitive advantage. <em>Harvard Business Review</em>. <a href="https://hbr.org/1985/07/how-information-gives-you-competitive-advantage">https://hbr.org/1985/07/how-information-gives-you-competitive-advantage</a>
+</div>
+<div id="ref-prather2024" class="csl-entry" role="listitem">
+Prather, J., Reeves, B., Leinonen, J., MacNeil, S., Randrianasolo, A. S., Becker, B., Kimmel, B., Wright, J., &amp; Briggs, B. (2024). The widening gap: The benefits and harms of generative <span>AI</span> for novice programmers. <em>Proceedings of the 2024 <span>ACM</span> Conference on International Computing Education Research, Volume 1</em>, 469–486. <a href="https://doi.org/10.1145/3632620.3671116">https://doi.org/10.1145/3632620.3671116</a>
+</div>
+<div id="ref-pytest2026e" class="csl-entry" role="listitem">
+<span class="nocase">pytest developers</span>. (n.d.-a). <em>Good integration practices</em>. pytest documentation. Retrieved December 16, 2026, from <a href="https://docs.pytest.org/en/stable/explanation/goodpractices.html">https://docs.pytest.org/en/stable/explanation/goodpractices.html</a>
+</div>
+<div id="ref-pytest2026" class="csl-entry" role="listitem">
+<span class="nocase">pytest developers</span>. (n.d.-b). <em>How to parametrize fixtures and test functions</em>. pytest documentation. Retrieved December 14, 2026, from <a href="https://docs.pytest.org/en/stable/how-to/parametrize.html">https://docs.pytest.org/en/stable/how-to/parametrize.html</a>
+</div>
+<div id="ref-shneiderman2020" class="csl-entry" role="listitem">
+Shneiderman, B. (2020). Human-centered artificial intelligence: Reliable, safe &amp; trustworthy. <em>International Journal of Human–Computer Interaction</em>, <em>36</em>(6), 495–504. <a href="https://doi.org/10.1080/10447318.2020.1741118">https://doi.org/10.1080/10447318.2020.1741118</a>
+</div>
+<div id="ref-wing2006" class="csl-entry" role="listitem">
+Wing, J. M. (2006). Computational thinking. <em>Communications of the ACM</em>, <em>49</em>(3), 33–35. <a href="https://doi.org/10.1145/1118178.1118215">https://doi.org/10.1145/1118178.1118215</a>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/business-app-dev\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../preface.html" class="pagination-link" aria-label="Preface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/02-development-environment.html" class="pagination-link" aria-label="The Modern Development Environment">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Modern Development Environment</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+
+<title>Appendix C — Git and GitHub Reference – Business Application Development in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appendices/d-sql.html" rel="next">
+<link href="../appendices/b-oop.html" rel="prev">
+<link href="../web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../web/web.css">
+<meta property="og:title" content="Appendix C — Git and GitHub Reference – Business Application Development in the Age of AI">
+<meta property="og:description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+<meta property="og:site_name" content="Business Application Development in the Age of AI">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Business Application Development in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/python-for-business/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Python for Business</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/a-python.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendices/c-git.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Git and GitHub Reference</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I · Foundations of AI-Augmented Development</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-business-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-development-environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Modern Development Environment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-reading-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Computational Thinking and Reading Code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-working-with-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II · Understanding and Modeling the Business</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">From Business Problems to Requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-rules-and-workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-object-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Object-Oriented Business Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-data-and-persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Business Data and Persistence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III · Building and Managing Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ai-assisted-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AI-Assisted Application Development</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-version-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Version Control and Development Evidence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-architecture-and-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Application Architecture and Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-changing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Managing Changing Requirements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV · Evaluating Business Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-testing-and-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Testing and Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-debugging-and-defect-investigation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Debugging and Defect Investigation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-human-centered-application-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Human-Centered Application Design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-generative-ai-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Applications Powered by Generative AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-security-privacy-responsible-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Security, Privacy, and Responsible AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V · Delivering Business Value</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-deploying-operating-maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Deploying, Operating, and Maintaining Applications</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-business-value-readiness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-communicating-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Capstone: Developing an AI-Augmented Business Application</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-oop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Object-Oriented Programming Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-git.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Git and GitHub Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">SQL and Database Fundamentals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-apis-json.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">APIs, HTTP, and JSON Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">AI Prompting and Context Engineering Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-requirements-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Requirements and Business Rule Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-testing-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Testing and Defect Reporting Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-documentation-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">AI Logs and Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-appc-commands" id="toc-sec-appc-commands" class="nav-link active" data-scroll-target="#sec-appc-commands"><span class="header-section-number">C.1</span> The Commands at a Glance</a></li>
+  <li><a href="#sec-appc-start" id="toc-sec-appc-start" class="nav-link" data-scroll-target="#sec-appc-start"><span class="header-section-number">C.2</span> Starting a Repository and Recording Work</a></li>
+  <li><a href="#sec-appc-undo" id="toc-sec-appc-undo" class="nav-link" data-scroll-target="#sec-appc-undo"><span class="header-section-number">C.3</span> Comparing, Undoing, and Reading History</a></li>
+  <li><a href="#sec-appc-branches" id="toc-sec-appc-branches" class="nav-link" data-scroll-target="#sec-appc-branches"><span class="header-section-number">C.4</span> Branches and Merging</a></li>
+  <li><a href="#sec-appc-remotes" id="toc-sec-appc-remotes" class="nav-link" data-scroll-target="#sec-appc-remotes"><span class="header-section-number">C.5</span> Working with a Remote</a></li>
+  <li><a href="#sec-appc-trouble" id="toc-sec-appc-trouble" class="nav-link" data-scroll-target="#sec-appc-trouble"><span class="header-section-number">C.6</span> When Git Refuses: Troubleshooting</a></li>
+  <li><a href="#sec-appc-messages" id="toc-sec-appc-messages" class="nav-link" data-scroll-target="#sec-appc-messages"><span class="header-section-number">C.7</span> Writing and Reading Commit Messages</a></li>
+  <li><a href="#sec-appc-readme" id="toc-sec-appc-readme" class="nav-link" data-scroll-target="#sec-appc-readme"><span class="header-section-number">C.8</span> README Files in Markdown</a></li>
+  <li><a href="#sec-appc-github" id="toc-sec-appc-github" class="nav-link" data-scroll-target="#sec-appc-github"><span class="header-section-number">C.9</span> GitHub at a Glance</a></li>
+  <li><a href="#appendix-references" id="toc-appendix-references" class="nav-link" data-scroll-target="#appendix-references">Appendix References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/a-python.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendices/c-git.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Git and GitHub Reference</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-appc" class="quarto-section-identifier">Appendix C — Git and GitHub Reference</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This appendix is a reference for the Git commands the book uses and the GitHub features around them. Chapter 10 teaches version control through the screening report’s history. In this appendix we first list the sixteen everyday commands and run each one in a practice repository. Then we cover what goes wrong, how to write and read a history, and where GitHub fits. To find a command, start with <a href="#tbl-appc-commands" class="quarto-xref">Table&nbsp;<span>C.1</span></a>, then go to the section that runs it.</p>
+<p>The sessions below are real. Each is a program in <code class="nobreak">examples/appc</code> that runs Git in a temporary folder. It prints every command as typed, then everything Git printed. Kofi Asante and Theo Brandt of Kestrel Ridge Outfitters (the book’s fictional case) share a practice repository that holds the expense policy’s limits. The programs fix each commit’s author and time, so the commit IDs come out the same on every run.</p>
+<p>A Git setting makes the GitHub address read from a local folder: “Any URL that starts with this value will be rewritten to start, instead, with <code class="nobreak">&lt;base&gt;</code>” <span class="citation" data-cites="gitscm2026e">(<a href="../references.html#ref-gitscm2026e" role="doc-biblioref">Git, n.d.-b</a>)</span>. Therefore, the remote sessions need no network or account. Where GitHub’s address would appear, the output shows that folder as <code>&lt;temporary folder&gt;/github</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Implementation note · date-sensitive (checked December 16, 2026)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The output was produced with Git 2.43.0; Git’s online reference described version 2.56.0 when it was checked <span class="citation" data-cites="gitscm2026f">(<a href="../references.html#ref-gitscm2026f" role="doc-biblioref">Git, n.d.-a</a>)</span>. Messages and hints can be worded differently in other versions. <code>git --version</code> shows yours.</p>
+</div>
+</div>
+<section id="sec-appc-commands" class="level2" data-number="C.1">
+<h2 data-number="C.1" class="anchored" data-anchor-id="sec-appc-commands"><span class="header-section-number">C.1</span> The Commands at a Glance</h2>
+<p>Git works with three places on your computer, which Chapter 10 describes (<a href="../chapters/10-version-control.html#tbl-ch10-states" class="quarto-xref">Table&nbsp;<span>10.1</span></a>):</p>
+<ul>
+<li>the working directory, where you edit files</li>
+<li>the staging area, which Git calls the <em>index</em>, holding the changes chosen for the next commit</li>
+<li>the repository’s history</li>
+</ul>
+<p>A <strong>remote</strong> is a fourth place. It is a copy of the repository somewhere else, such as GitHub, that a team shares.</p>
+<p><a href="#tbl-appc-commands" class="quarto-xref">Table&nbsp;<span>C.1</span></a> gives each command the description Git’s own reference gives it <span class="citation" data-cites="gitscm2026f">(<a href="../references.html#ref-gitscm2026f" role="doc-biblioref">Git, n.d.-a</a>)</span>. Those descriptions use Git’s terms. The <em>index</em> is the staging area. A <em>ref</em> is a name that points to a commit, such as a branch name; “A branch in Git is simply a lightweight movable pointer to one of these commits” <span class="citation" data-cites="chacon2014">(<a href="../references.html#ref-chacon2014" role="doc-biblioref">Chacon &amp; Straub, 2014</a>)</span>.</p>
+<div id="tbl-appc-commands" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-appc-commands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.1: Everyday Git commands, with Git’s own one-line descriptions
+</figcaption>
+<div aria-describedby="tbl-appc-commands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 58%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Git’s description</th>
+<th style="text-align: left;">Run in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>git init</code></td>
+<td style="text-align: left;">“Create an empty Git repository or reinitialize an existing one”</td>
+<td style="text-align: left;"><a href="#sec-appc-start" class="quarto-xref"><span>Section C.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git status</code></td>
+<td style="text-align: left;">“Show the working tree status”</td>
+<td style="text-align: left;"><a href="#sec-appc-start" class="quarto-xref"><span>Section C.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git add</code></td>
+<td style="text-align: left;">“Add file contents to the index”</td>
+<td style="text-align: left;"><a href="#sec-appc-start" class="quarto-xref"><span>Section C.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git commit</code></td>
+<td style="text-align: left;">“Record changes to the repository”</td>
+<td style="text-align: left;"><a href="#sec-appc-start" class="quarto-xref"><span>Section C.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git log</code></td>
+<td style="text-align: left;">“Show commit logs”</td>
+<td style="text-align: left;"><a href="#sec-appc-start" class="quarto-xref"><span>Section C.2</span></a>, <a href="#sec-appc-undo" class="quarto-xref"><span>Section C.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git diff</code></td>
+<td style="text-align: left;">“Show changes between commits, commit and working tree, etc”</td>
+<td style="text-align: left;"><a href="#sec-appc-undo" class="quarto-xref"><span>Section C.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git restore</code></td>
+<td style="text-align: left;">“Restore working tree files”</td>
+<td style="text-align: left;"><a href="#sec-appc-undo" class="quarto-xref"><span>Section C.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git revert</code></td>
+<td style="text-align: left;">“Revert some existing commits”</td>
+<td style="text-align: left;"><a href="#sec-appc-undo" class="quarto-xref"><span>Section C.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git show</code></td>
+<td style="text-align: left;">“Show various types of objects”</td>
+<td style="text-align: left;"><a href="#sec-appc-undo" class="quarto-xref"><span>Section C.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git branch</code></td>
+<td style="text-align: left;">“List, create, or delete branches”</td>
+<td style="text-align: left;"><a href="#sec-appc-branches" class="quarto-xref"><span>Section C.4</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git switch</code></td>
+<td style="text-align: left;">“Switch branches”</td>
+<td style="text-align: left;"><a href="#sec-appc-branches" class="quarto-xref"><span>Section C.4</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git merge</code></td>
+<td style="text-align: left;">“Join two or more development histories together”</td>
+<td style="text-align: left;"><a href="#sec-appc-branches" class="quarto-xref"><span>Section C.4</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git remote</code></td>
+<td style="text-align: left;">“Manage set of tracked repositories”</td>
+<td style="text-align: left;"><a href="#sec-appc-remotes" class="quarto-xref"><span>Section C.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git push</code></td>
+<td style="text-align: left;">“Update remote refs along with associated objects”</td>
+<td style="text-align: left;"><a href="#sec-appc-remotes" class="quarto-xref"><span>Section C.5</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git clone</code></td>
+<td style="text-align: left;">“Clone a repository into a new directory”</td>
+<td style="text-align: left;"><a href="#sec-appc-remotes" class="quarto-xref"><span>Section C.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git fetch</code></td>
+<td style="text-align: left;">“Download objects and refs from another repository”</td>
+<td style="text-align: left;"><a href="#sec-appc-remotes" class="quarto-xref"><span>Section C.5</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git pull</code></td>
+<td style="text-align: left;">“Fetch from and integrate with another repository or a local branch”</td>
+<td style="text-align: left;"><a href="#sec-appc-remotes" class="quarto-xref"><span>Section C.5</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><code>git show</code> is not one of the sixteen, but it is the quickest way to look at one commit, so it is included.</p>
+</section>
+<section id="sec-appc-start" class="level2" data-number="C.2">
+<h2 data-number="C.2" class="anchored" data-anchor-id="sec-appc-start"><span class="header-section-number">C.2</span> Starting a Repository and Recording Work</h2>
+<p>Kofi has a folder, <code class="nobreak">practice</code>, with four files:</p>
+<ul>
+<li><code class="nobreak">limits.csv</code>, the policy’s two limits</li>
+<li><code class="nobreak">README.md</code></li>
+<li><code class="nobreak">.env</code>, which stands in for a file holding a key</li>
+<li><code class="nobreak">.gitignore</code>, whose one line is <code class="nobreak">.env</code></li>
+</ul>
+<pre class="text" data-output="examples/appc/start.py"><code>$ git init
+Initialized empty Git repository in &lt;temporary folder&gt;/practice/.git/
+$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+    .gitignore
+    README.md
+    limits.csv
+
+nothing added to commit but untracked files present (use "git add" to track)
+$ git add .gitignore README.md limits.csv
+$ git status --short
+A  .gitignore
+A  README.md
+A  limits.csv
+$ git commit -m "Add the policy limits and a README"
+[main (root-commit) c518bf4] Add the policy limits and a README
+ 3 files changed, 7 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 limits.csv
+$ git log
+commit c518bf4443887864d186aedc97c9abdfd37b48d2
+Author: Kofi Asante &lt;kofi.asante@kestrelridge.example&gt;
+Date:   Mon May 3 09:00:00 2027 -0600
+
+    Add the policy limits and a README</code></pre>
+<ul>
+<li><strong><code>git init</code></strong> makes the folder a repository. Git keeps the history in the <code class="nobreak">.git</code> folder it names.</li>
+<li><strong><code>git status</code></strong> lists three untracked files. <code class="nobreak">.env</code> is not among them because <code class="nobreak">.gitignore</code> names it: files that must never be tracked are listed in a <code class="nobreak">.gitignore</code> file, “a file listing patterns to match them” <span class="citation" data-cites="chacon2014">(<a href="../references.html#ref-chacon2014" role="doc-biblioref">Chacon &amp; Straub, 2014</a>)</span>. A file holding a real key belongs there before the first commit. Chapter 10 shows why deleting one later is not enough.</li>
+<li><strong><code>git add</code></strong> stages the files it names. <code>git status --short</code> then gives one line per file. An <code class="nobreak">A</code> in the first column marks a new file staged for the next commit; <a href="#sec-appc-undo" class="quarto-xref"><span>Section C.3</span></a> shows the second column.</li>
+<li><strong><code>git commit -m</code></strong> records what is staged, with the message given. <code class="nobreak">(root-commit)</code> marks the repository’s first commit, and <code class="nobreak">c518bf4</code> is the start of its commit ID.</li>
+<li><strong><code>git log</code></strong> shows the full ID, the author, the time, and the message. The name and email come from Git’s settings, set here by the program. Chapter 10 explains why they prove less than they seem.</li>
+</ul>
+</section>
+<section id="sec-appc-undo" class="level2" data-number="C.3">
+<h2 data-number="C.3" class="anchored" data-anchor-id="sec-appc-undo"><span class="header-section-number">C.3</span> Comparing, Undoing, and Reading History</h2>
+<p>Kofi mistypes the receipt limit as 7.50 and checks before committing. Later, Theo raises the limit to 100.00 and commits the change without approval. Kofi undoes it, and the log shows who did what.</p>
+<pre class="text" data-output="examples/appc/compare_and_undo.py"><code>$ git diff
+diff --git a/limits.csv b/limits.csv
+index f04ff1e..42685ab 100644
+--- a/limits.csv
++++ b/limits.csv
+@@ -1,3 +1,3 @@
+ rule,limit,boundary
+ EP-7.2 approval,500.00,or more
+-EP-7.3 receipt,75.00,over
++EP-7.3 receipt,7.50,over
+$ git restore limits.csv
+$ git status --short
+$ git add limits.csv
+$ git restore --staged limits.csv
+$ git status --short
+ M limits.csv
+$ git commit -q -am "Raise the receipt limit to 100.00"
+$ git revert --no-edit HEAD
+[main 1e3c910] Revert "Raise the receipt limit to 100.00"
+ Date: Mon May 3 14:05:00 2027 -0600
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log "--format=%h %ad %an: %s" --date=short
+1e3c910 2027-05-03 Kofi Asante: Revert "Raise the receipt limit to 100.00"
+29c7739 2027-05-03 Theo Brandt: Raise the receipt limit to 100.00
+c518bf4 2027-05-03 Kofi Asante: Add the policy limits and a README
+$ git log --oneline -S100.00
+1e3c910 Revert "Raise the receipt limit to 100.00"
+29c7739 Raise the receipt limit to 100.00
+$ git show --stat
+commit 1e3c9109d3cfaef16af973e30cf64fea464e1592
+Author: Kofi Asante &lt;kofi.asante@kestrelridge.example&gt;
+Date:   Mon May 3 14:05:00 2027 -0600
+
+    Revert "Raise the receipt limit to 100.00"
+
+    This reverts commit 29c77399eb6ab255807739c0d8b3872a45f2bec9.
+
+ limits.csv | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)</code></pre>
+<ul>
+<li><strong><code>git diff</code></strong> shows the edit that is not staged yet. The line beginning with <code class="nobreak">-</code> was removed and the line beginning with <code class="nobreak">+</code> was added; unmarked lines are context (Chapter 10, Diffs).</li>
+<li><strong><code>git restore limits.csv</code></strong> puts the file back as it was. <code>git restore</code> replaces paths “in the working tree with some contents from a restore source” <span class="citation" data-cites="gitscm2026c">(<a href="../references.html#ref-gitscm2026c" role="doc-biblioref">Git, n.d.-g</a>)</span>, so the edit is gone and <code>git status --short</code> prints nothing. Nothing in the history records an edit that was never committed.</li>
+<li><strong><code>git restore --staged</code></strong> takes a change out of the staging area but keeps it in the file. The status line is now <code class="nobreak">M</code>: an <code class="nobreak">M</code> in the second column means modified but not staged.</li>
+<li><strong><code>git revert</code></strong> is “used to record some new commits to reverse the effect of some earlier commits” <span class="citation" data-cites="gitscm2026a">(<a href="../references.html#ref-gitscm2026a" role="doc-biblioref">Git, n.d.-h</a>)</span>. The new commit’s message names the commit it reverses, as <code>git show</code> displays. Both commits stay in the history, which is what an auditor needs: the unapproved change, who made it, and when it was undone.</li>
+<li><strong><code>git log --format</code></strong> chooses what each line shows. Here that is the short ID (<code class="nobreak">%h</code>), the date (<code class="nobreak">%ad</code>, made short by <code class="nobreak">--date=short</code>), the author’s name (<code class="nobreak">%an</code>), and the message’s first line (<code class="nobreak">%s</code>).</li>
+<li><strong><code>git log -S</code></strong> finds commits by what they changed. It looks “for differences that change the number of occurrences of the specified <code class="nobreak">&lt;string&gt;</code> (i.e.&nbsp;addition/deletion) in a file” <span class="citation" data-cites="gitscm2026j">(<a href="../references.html#ref-gitscm2026j" role="doc-biblioref">Git, n.d.-c</a>)</span>. <code class="nobreak">-S100.00</code> finds Theo’s commit, which added the text, and Kofi’s, which removed it.</li>
+<li><strong><code>git show</code></strong> displays one commit, the latest unless another is named. <code class="nobreak">--stat</code> lists the files it changed instead of the whole diff.</li>
+</ul>
+</section>
+<section id="sec-appc-branches" class="level2" data-number="C.4">
+<h2 data-number="C.4" class="anchored" data-anchor-id="sec-appc-branches"><span class="header-section-number">C.4</span> Branches and Merging</h2>
+<p>Kofi works on two branches, one after the other:</p>
+<ul>
+<li>On <code class="nobreak">readme-links</code>, Kofi edits the README while <code class="nobreak">main</code> stays as it was.</li>
+<li>On <code class="nobreak">meal-limit</code>, Kofi adds the meal limit (EP-7.4). Meanwhile Kofi commits a change to the README on <code class="nobreak">main</code>.</li>
+</ul>
+<pre class="text" data-output="examples/appc/branches.py"><code>$ git switch -c readme-links
+Switched to a new branch 'readme-links'
+$ git commit -q -am "Name the policy in the README"
+$ git switch main
+Switched to branch 'main'
+$ git merge readme-links
+Updating c518bf4..c7787ad
+Fast-forward
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+$ git branch -d readme-links
+Deleted branch readme-links (was c7787ad).
+$ git switch -c meal-limit
+Switched to a new branch 'meal-limit'
+$ git commit -q -am "Add the meal limit (EP-7.4)"
+$ git switch main
+Switched to branch 'main'
+$ git commit -q -am "Shorten the README note"
+$ git branch
+* main
+  meal-limit
+$ git merge --no-edit meal-limit
+Merge made by the 'ort' strategy.
+ limits.csv | 1 +
+ 1 file changed, 1 insertion(+)
+$ git log --oneline --graph
+*   5185d6d Merge branch 'meal-limit'
+|\
+| * fc09469 Add the meal limit (EP-7.4)
+* | e9e607b Shorten the README note
+|/
+* c7787ad Name the policy in the README
+* c518bf4 Add the policy limits and a README</code></pre>
+<ul>
+<li><strong><code>git switch -c</code></strong> creates a branch and switches to it; <code>git switch main</code> goes back.</li>
+<li><strong>The first merge is a fast-forward.</strong> <code class="nobreak">main</code> had not moved since the branch began: “Often the current branch head is an ancestor of the named commit” <span class="citation" data-cites="gitscm2026h">(<a href="../references.html#ref-gitscm2026h" role="doc-biblioref">Git, n.d.-d</a>)</span>. Git moves <code class="nobreak">main</code> forward to the branch’s commit and makes no new commit.</li>
+<li><strong><code>git branch -d</code></strong> deletes the merged branch’s name. Its commit is still part of <code class="nobreak">main</code>’s history.</li>
+<li><strong>The second merge can’t fast-forward,</strong> because both branches moved. Git combines them in a new merge commit, which has two parents, as Chapter 10 explains. The line <code>Merge made by the 'ort' strategy.</code> names the method Git used.</li>
+<li><strong>Reading the graph.</strong> <code class="nobreak">--graph</code> draws “a text-based graphical representation of the commit history on the left hand side of the output” <span class="citation" data-cites="gitscm2026j">(<a href="../references.html#ref-gitscm2026j" role="doc-biblioref">Git, n.d.-c</a>)</span>. Each <code class="nobreak">*</code> is a commit, newest at the top, and the lines join each commit to its parents. The merge commit, <code class="nobreak">5185d6d</code>, has two lines below it: one to <code class="nobreak">fc09469</code> on the branch and one to <code class="nobreak">e9e607b</code> on <code class="nobreak">main</code>.</li>
+</ul>
+</section>
+<section id="sec-appc-remotes" class="level2" data-number="C.5">
+<h2 data-number="C.5" class="anchored" data-anchor-id="sec-appc-remotes"><span class="header-section-number">C.5</span> Working with a Remote</h2>
+<p>Kofi publishes the repository. Theo clones it, commits, and pushes. Kofi then brings Theo’s commit in.</p>
+<pre class="text" data-output="examples/appc/remotes.py"><code>$ git remote add origin https://github.com/ORGANIZATION/practice.git
+$ git remote
+origin
+$ git config --get remote.origin.url
+https://github.com/ORGANIZATION/practice.git
+$ git push -u origin main
+To &lt;temporary folder&gt;/github/practice.git
+ * [new branch]      main -&gt; main
+branch 'main' set up to track 'origin/main'.
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+$ git clone https://github.com/ORGANIZATION/practice.git
+Cloning into 'practice'...
+done.
+$ git commit -q -am "Say who owns the limits"
+$ git push
+To &lt;temporary folder&gt;/github/practice.git
+   c518bf4..825df1f  main -&gt; main
+$ git fetch
+From &lt;temporary folder&gt;/github/practice
+   c518bf4..825df1f  main       -&gt; origin/main
+$ git status
+On branch main
+Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+
+nothing to commit, working tree clean
+$ git pull
+Updating c518bf4..825df1f
+Fast-forward
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+$ git log --oneline
+825df1f Say who owns the limits
+c518bf4 Add the policy limits and a README</code></pre>
+<ul>
+<li><strong><code>git remote add origin</code> and an address</strong> give the remote a name. <code class="nobreak">origin</code> is “the default name Git gives to the server you cloned from” <span class="citation" data-cites="chacon2014">(<a href="../references.html#ref-chacon2014" role="doc-biblioref">Chacon &amp; Straub, 2014</a>)</span>. <code>git config --get remote.origin.url</code> shows the address as typed.</li>
+<li><strong><code>git push -u origin main</code></strong> sends <code class="nobreak">main</code> and its commits to the remote. <code class="nobreak">-u</code> makes <code class="nobreak">origin/main</code> the upstream of <code class="nobreak">main</code>, as Git’s last line says, so later commands can leave the names out.</li>
+<li><strong><code>git clone</code></strong> copies the whole repository into a new folder named after it. That means the history too: “Every version of every file for the history of the project is pulled down by default when you run <code>git clone</code>” <span class="citation" data-cites="chacon2014">(<a href="../references.html#ref-chacon2014" role="doc-biblioref">Chacon &amp; Straub, 2014</a>)</span>. Theo’s clone already has its upstream set, so a plain <code>git push</code> works.</li>
+<li><strong>The push line <code>c518bf4..825df1f  main -&gt; main</code></strong> says that the remote’s <code class="nobreak">main</code> moved from Kofi’s commit to Theo’s.</li>
+<li><strong><code>git fetch</code></strong> “only downloads the data to your local repository” <span class="citation" data-cites="chacon2014">(<a href="../references.html#ref-chacon2014" role="doc-biblioref">Chacon &amp; Straub, 2014</a>)</span>. Kofi’s <code class="nobreak">main</code> does not move, and <code>git status</code> reports it is behind <code class="nobreak">origin/main</code> by one commit.</li>
+<li><strong><code>git pull</code></strong> fetches and then integrates: “First, git pull runs git fetch with the same arguments (excluding merge options) to fetch remote branch(es),” then “it integrates that branch into the current branch” <span class="citation" data-cites="gitscm2026g">(<a href="../references.html#ref-gitscm2026g" role="doc-biblioref">Git, n.d.-e</a>)</span>. Here the integration was a fast-forward.</li>
+</ul>
+</section>
+<section id="sec-appc-trouble" class="level2" data-number="C.6">
+<h2 data-number="C.6" class="anchored" data-anchor-id="sec-appc-trouble"><span class="header-section-number">C.6</span> When Git Refuses: Troubleshooting</h2>
+<p>Theo and Kofi each reword the receipt rule’s boundary, and Theo pushes first.</p>
+<pre class="text" data-output="examples/appc/conflict.py"><code>$ git commit -q -am "Say the receipt boundary is strict (A4)"
+$ git push
+To &lt;temporary folder&gt;/github/practice.git
+ ! [rejected]        main -&gt; main (fetch first)
+error: failed to push some refs to '&lt;temporary folder&gt;/github/practice.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+$ git pull
+From &lt;temporary folder&gt;/github/practice
+   c518bf4..be0a2f5  main       -&gt; origin/main
+hint: You have divergent branches and need to specify how to reconcile them.
+hint: You can do so by running one of the following commands sometime before
+hint: your next pull:
+hint:
+hint:   git config pull.rebase false  # merge
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint:
+hint: You can replace "git config" with "git config --global" to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+fatal: Need to specify how to reconcile divergent branches.
+$ git pull --no-rebase
+Auto-merging limits.csv
+CONFLICT (content): Merge conflict in limits.csv
+Automatic merge failed; fix conflicts and then commit the result.
+$ cat limits.csv
+rule,limit,boundary
+EP-7.2 approval,500.00,or more
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+EP-7.3 receipt,75.00,strictly over
+=======
+EP-7.3 receipt,75.00,over (not at)
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; be0a2f5d448a35abc854827b76215aa3d1c25851
+$ git add limits.csv
+$ git commit -q -m "Merge the receipt wording (A4)"
+$ git push -q
+$ git log --oneline --graph
+*   ff8d446 Merge the receipt wording (A4)
+|\
+| * be0a2f5 Spell out the receipt rule
+* | 54af07d Say the receipt boundary is strict (A4)
+|/
+* c518bf4 Add the policy limits and a README</code></pre>
+<p><strong>The rejected push.</strong> Git refuses Kofi’s push, <code>(fetch first)</code>. A push normally has to be a fast-forward: an update from commit A to commit B “is called a fast-forward update if and only if B is a descendant of A” <span class="citation" data-cites="gitscm2026i">(<a href="../references.html#ref-gitscm2026i" role="doc-biblioref">Git, n.d.-f</a>)</span>. Kofi’s commit is not a descendant of Theo’s. If Git moved the remote’s <code class="nobreak">main</code> to it, Theo’s commit would be left out of <code class="nobreak">main</code>’s history. As a result, Git refuses, and its hint says to pull first.</p>
+<p><strong>The pull that needs a choice.</strong> Both sides now have a commit the other lacks. Git 2.43.0 stops a plain <code>git pull</code> here and asks how to combine them. This book merges, as Chapter 10 does: <code>git pull --no-rebase</code>, which the hint lists as <code>pull.rebase false  # merge</code>. The book does not use the other two choices.</p>
+<p><strong>The conflict.</strong> Both commits changed the same line, so Git cannot choose between them. Git keeps the changes that do not overlap; those “are incorporated in the final result verbatim” <span class="citation" data-cites="gitscm2026h">(<a href="../references.html#ref-gitscm2026h" role="doc-biblioref">Git, n.d.-d</a>)</span>. It marks the line that does: “The area where a pair of conflicting changes happened is marked with markers <code class="nobreak">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code class="nobreak">=======</code>, and <code class="nobreak">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. The part before the <code class="nobreak">=======</code> is typically your side, and the part afterwards is typically their side” <span class="citation" data-cites="gitscm2026h">(<a href="../references.html#ref-gitscm2026h" role="doc-biblioref">Git, n.d.-d</a>)</span>. Here <code class="nobreak">HEAD</code> is Kofi’s side, and the full ID names Theo’s commit.</p>
+<p>Resolving a conflict is a decision about meaning rather than a text edit. Neither line is wrong, and decision A4 settles what both meant, which is that a receipt is needed strictly over $75.00. Kofi writes one line that says so, <code>strictly over (75.00 needs none)</code>. Then:</p>
+<ul>
+<li><code>git add</code> stages the resolved file.</li>
+<li><code>git commit</code> finishes the merge.</li>
+<li>The push succeeds, because Kofi’s merge commit descends from Theo’s commit.</li>
+</ul>
+<p>Chapter 10 shows a conflict in code, where keeping only one side made the other side’s test fail.</p>
+<div id="tbl-appc-trouble" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-appc-trouble-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.2: Common messages and situations, and what to do
+</figcaption>
+<div aria-describedby="tbl-appc-trouble-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 29%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Message or situation</th>
+<th style="text-align: left;">What it means</th>
+<th style="text-align: left;">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>! [rejected] … (fetch first)</code></td>
+<td style="text-align: left;">The remote has commits you don’t</td>
+<td style="text-align: left;">Pull, resolve any conflict, push again</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Need to specify how to reconcile divergent branches</code></td>
+<td style="text-align: left;">Both sides have new commits</td>
+<td style="text-align: left;"><code>git pull --no-rebase</code> merges them</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>CONFLICT (content): Merge conflict in …</code></td>
+<td style="text-align: left;">Both sides changed the same lines</td>
+<td style="text-align: left;">Edit the file with whoever owns the rule, then <code>git add</code> and <code>git commit</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Your branch is behind 'origin/main'</code></td>
+<td style="text-align: left;">You fetched commits you haven’t brought in</td>
+<td style="text-align: left;"><code>git pull</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Changes not staged for commit</code></td>
+<td style="text-align: left;">You edited a tracked file but haven’t staged it</td>
+<td style="text-align: left;"><code>git add</code> it, or <code>git restore</code> it to discard the edit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A shared commit was wrong</td>
+<td style="text-align: left;">Others already have it</td>
+<td style="text-align: left;"><code>git revert</code> it (<a href="#sec-appc-undo" class="quarto-xref"><span>Section C.3</span></a>); don’t rewrite shared history</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A secret was committed</td>
+<td style="text-align: left;">Anyone with the history can read it</td>
+<td style="text-align: left;">Revoke or rotate the secret first <span class="citation" data-cites="github2026k">(<a href="../references.html#ref-github2026k" role="doc-biblioref">GitHub, n.d.-h</a>)</span>; see Chapter 10, Secrets</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-appc-messages" class="level2" data-number="C.7">
+<h2 data-number="C.7" class="anchored" data-anchor-id="sec-appc-messages"><span class="header-section-number">C.7</span> Writing and Reading Commit Messages</h2>
+<p>A commit message is a note to a future reader, often an auditor (Chapter 10). The messages in this appendix show the difference:</p>
+<ul>
+<li>“Raise the receipt limit to 100.00” says what changed, but not why or who approved it.</li>
+<li>“Say the receipt boundary is strict (A4)” names the decision the change carries out.</li>
+</ul>
+<p>Good messages say <em>why</em>, and name the requirement or decision involved. Some teams adopt a formal convention such as Conventional Commits, “a lightweight convention on top of commit messages” <span class="citation" data-cites="conventional2026">(<a href="../references.html#ref-conventional2026" role="doc-biblioref">Conventional Commits, n.d.</a>)</span>.</p>
+<p>To read a history, ask four questions of <code>git log</code>:</p>
+<ol type="1">
+<li><strong>What changed?</strong> <code>git show</code> displays a commit’s changes, and <code>git log -S</code> finds the commits that touched a value.</li>
+<li><strong>Who and when?</strong> <code class="nobreak">--format</code> gives the author and date, which are recorded but self-reported (Chapter 10, “What history proves, and what it does not”).</li>
+<li><strong>Why?</strong> The message, if it names a requirement or decision.</li>
+<li><strong>Was it undone?</strong> A revert names the commit it reverses.</li>
+</ol>
+</section>
+<section id="sec-appc-readme" class="level2" data-number="C.8">
+<h2 data-number="C.8" class="anchored" data-anchor-id="sec-appc-readme"><span class="header-section-number">C.8</span> README Files in Markdown</h2>
+<p>A README is added “to communicate important information about your project” <span class="citation" data-cites="github2026j">(<a href="../references.html#ref-github2026j" role="doc-biblioref">GitHub, n.d.-c</a>)</span>. It is usually written in Markdown, “a plain text format for writing structured documents.” GitHub Flavored Markdown “is the dialect of Markdown that is currently supported for user content on GitHub.com” <span class="citation" data-cites="gfm2019">(<a href="../references.html#ref-gfm2019" role="doc-biblioref">GitHub, 2019</a>)</span>. Two rules cover most of a README. To make a heading, “add one to six # symbols before your heading text.” Backticks mark code: “The text within the backticks will not be formatted” <span class="citation" data-cites="github2026ad">(<a href="../references.html#ref-github2026ad" role="doc-biblioref">GitHub, n.d.-d</a>)</span>. The practice repository’s README could read:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Practice repository (Kestrel Ridge Outfitters, fictional)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>Policy limits for practicing Git commands. **Not** the expense application.</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Files</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`limits.csv`</span>: the approval, receipt, and meal limits (EP-7.2, EP-7.3, EP-7.4)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`.gitignore`</span>: keeps <span class="in">`.env`</span>, which holds a key, out of the history</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## Who decides</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>Renée Okafor, the Controller, owns the policy. Ask before changing a limit, and name</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>the decision in the commit message.</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>For Git's commands, see <span class="co">[</span><span class="ot">Git's reference</span><span class="co">](https://git-scm.com/docs)</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The example also uses a list, bold text, and a link. GitHub’s page on basic writing and formatting syntax is the reference for those and the rest <span class="citation" data-cites="github2026ad">(<a href="../references.html#ref-github2026ad" role="doc-biblioref">GitHub, n.d.-d</a>)</span>. Chapter 10 shows the screening report’s README, and Appendix I gives a README template.</p>
+</section>
+<section id="sec-appc-github" class="level2" data-number="C.9">
+<h2 data-number="C.9" class="anchored" data-anchor-id="sec-appc-github"><span class="header-section-number">C.9</span> GitHub at a Glance</h2>
+<p>Git runs on your computer, while GitHub hosts repositories and adds tools for teams (Chapter 10). <a href="#tbl-appc-github" class="quarto-xref">Table&nbsp;<span>C.3</span></a> lists the tasks this book uses it for.</p>
+<div id="tbl-appc-github" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-appc-github-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.3: GitHub features this book uses
+</figcaption>
+<div aria-describedby="tbl-appc-github-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 61%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">GitHub feature</th>
+<th style="text-align: left;">Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Share a repository with the team</td>
+<td style="text-align: left;">A repository on GitHub, added as a remote (<a href="#sec-appc-remotes" class="quarto-xref"><span>Section C.5</span></a>)</td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Propose a change and have it reviewed</td>
+<td style="text-align: left;">A pull request, in GitHub flow, “a lightweight, branch-based workflow” <span class="citation" data-cites="github2026h">(<a href="../references.html#ref-github2026h" role="doc-biblioref">GitHub, n.d.-f</a>)</span></td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Resolve a pull request’s conflict</td>
+<td style="text-align: left;">Merging stays blocked until it is resolved <span class="citation" data-cites="github2026ae">(<a href="../references.html#ref-github2026ae" role="doc-biblioref">GitHub, n.d.-g</a>)</span></td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Contribute without write access</td>
+<td style="text-align: left;">A fork, “a separate repository with its own settings and collaboration space” <span class="citation" data-cites="github2026x">(<a href="../references.html#ref-github2026x" role="doc-biblioref">GitHub, n.d.-e</a>)</span></td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Track tasks and defects</td>
+<td style="text-align: left;">Issues, “to track ideas, feedback, tasks, or bugs” <span class="citation" data-cites="github2026n">(<a href="../references.html#ref-github2026n" role="doc-biblioref">GitHub, n.d.-a</a>)</span>, with labels, milestones, assignees, and Projects</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Protect <code class="nobreak">main</code></td>
+<td style="text-align: left;">Branch protection, such as required reviews and status checks; on the free plan, public repositories only <span class="citation" data-cites="github2026an">(<a href="../references.html#ref-github2026an" role="doc-biblioref">GitHub, n.d.-b</a>)</span></td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Run the tests on every push</td>
+<td style="text-align: left;">A GitHub Actions workflow, in <code class="nobreak">.github/workflows</code> <span class="citation" data-cites="github2026al">(<a href="../references.html#ref-github2026al" role="doc-biblioref">GitHub, n.d.-i</a>)</span></td>
+<td style="text-align: left;">12</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="appendix-references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="appendix-references">Appendix References</h2>
+<p>Chacon, S., &amp; Straub, B. (2014). <em>Pro Git</em> (2nd ed.). Apress. <a href="https://git-scm.com/book/en/v2" class="uri">https://git-scm.com/book/en/v2</a></p>
+<p>Conventional Commits. (n.d.). <em>Conventional Commits 1.0.0</em>. conventionalcommits.org. Retrieved December 14, 2026, from <a href="https://www.conventionalcommits.org/en/v1.0.0/" class="uri">https://www.conventionalcommits.org/en/v1.0.0/</a></p>
+<p>Git. (n.d.-a). <em>Git documentation</em>. Git reference manual. Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git" class="uri">https://git-scm.com/docs/git</a></p>
+<p>Git. (n.d.-b). <em>Git-config documentation</em>. Git reference manual. Retrieved December 15, 2026, from <a href="https://git-scm.com/docs/git-config" class="uri">https://git-scm.com/docs/git-config</a></p>
+<p>Git. (n.d.-c). <em>Git-log documentation</em>. Git reference manual. Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-log" class="uri">https://git-scm.com/docs/git-log</a></p>
+<p>Git. (n.d.-d). <em>Git-merge documentation</em>. Git reference manual. Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-merge" class="uri">https://git-scm.com/docs/git-merge</a></p>
+<p>Git. (n.d.-e). <em>Git-pull documentation</em>. Git reference manual. Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-pull" class="uri">https://git-scm.com/docs/git-pull</a></p>
+<p>Git. (n.d.-f). <em>Git-push documentation</em>. Git reference manual. Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-push" class="uri">https://git-scm.com/docs/git-push</a></p>
+<p>Git. (n.d.-g). <em>Git-restore documentation</em>. Git reference manual. Retrieved December 14, 2026, from <a href="https://git-scm.com/docs/git-restore" class="uri">https://git-scm.com/docs/git-restore</a></p>
+<p>Git. (n.d.-h). <em>Git-revert documentation</em>. Git reference manual. Retrieved December 14, 2026, from <a href="https://git-scm.com/docs/git-revert" class="uri">https://git-scm.com/docs/git-revert</a></p>
+<p>GitHub. (n.d.-a). <em>About issues</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues" class="uri">https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues</a></p>
+<p>GitHub. (n.d.-b). <em>About protected branches</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" class="uri">https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches</a></p>
+<p>GitHub. (n.d.-c). <em>About the repository README file</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" class="uri">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes</a></p>
+<p>GitHub. (n.d.-d). <em>Basic writing and formatting syntax</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" class="uri">https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax</a></p>
+<p>GitHub. (n.d.-e). <em>Forks</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/reference/forks" class="uri">https://docs.github.com/en/pull-requests/reference/forks</a></p>
+<p>GitHub. (n.d.-f). <em>GitHub flow</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/get-started/using-github/github-flow" class="uri">https://docs.github.com/en/get-started/using-github/github-flow</a></p>
+<p>GitHub. (n.d.-g). <em>Merge conflicts</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/reference/merge-conflicts" class="uri">https://docs.github.com/en/pull-requests/reference/merge-conflicts</a></p>
+<p>GitHub. (n.d.-h). <em>Removing sensitive data from a repository</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" class="uri">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a></p>
+<p>GitHub. (n.d.-i). <em>Understanding GitHub Actions</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/actions/get-started/understand-github-actions" class="uri">https://docs.github.com/en/actions/get-started/understand-github-actions</a></p>
+<p>GitHub. (2019). <em>GitHub flavored Markdown spec</em> (Versions 0.29-gfm). <a href="https://github.github.com/gfm/" class="uri">https://github.github.com/gfm/</a></p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-chacon2014" class="csl-entry" role="listitem">
+Chacon, S., &amp; Straub, B. (2014). <em>Pro <span>Git</span></em> (2nd ed.). Apress. <a href="https://git-scm.com/book/en/v2">https://git-scm.com/book/en/v2</a>
+</div>
+<div id="ref-conventional2026" class="csl-entry" role="listitem">
+Conventional Commits. (n.d.). <em>Conventional <span>Commits</span> 1.0.0</em>. conventionalcommits.org. Retrieved December 14, 2026, from <a href="https://www.conventionalcommits.org/en/v1.0.0/">https://www.conventionalcommits.org/en/v1.0.0/</a>
+</div>
+<div id="ref-gitscm2026f" class="csl-entry" role="listitem">
+Git. (n.d.-a). <em>Git documentation</em>. Git reference manual. Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git">https://git-scm.com/docs/git</a>
+</div>
+<div id="ref-gitscm2026e" class="csl-entry" role="listitem">
+Git. (n.d.-b). <em>Git-config documentation</em>. Git reference manual. Retrieved December 15, 2026, from <a href="https://git-scm.com/docs/git-config">https://git-scm.com/docs/git-config</a>
+</div>
+<div id="ref-gitscm2026j" class="csl-entry" role="listitem">
+Git. (n.d.-c). <em>Git-log documentation</em>. Git reference manual. Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-log">https://git-scm.com/docs/git-log</a>
+</div>
+<div id="ref-gitscm2026h" class="csl-entry" role="listitem">
+Git. (n.d.-d). <em>Git-merge documentation</em>. Git reference manual. Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-merge">https://git-scm.com/docs/git-merge</a>
+</div>
+<div id="ref-gitscm2026g" class="csl-entry" role="listitem">
+Git. (n.d.-e). <em>Git-pull documentation</em>. Git reference manual. Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-pull">https://git-scm.com/docs/git-pull</a>
+</div>
+<div id="ref-gitscm2026i" class="csl-entry" role="listitem">
+Git. (n.d.-f). <em>Git-push documentation</em>. Git reference manual. Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-push">https://git-scm.com/docs/git-push</a>
+</div>
+<div id="ref-gitscm2026c" class="csl-entry" role="listitem">
+Git. (n.d.-g). <em>Git-restore documentation</em>. Git reference manual. Retrieved December 14, 2026, from <a href="https://git-scm.com/docs/git-restore">https://git-scm.com/docs/git-restore</a>
+</div>
+<div id="ref-gitscm2026a" class="csl-entry" role="listitem">
+Git. (n.d.-h). <em>Git-revert documentation</em>. Git reference manual. Retrieved December 14, 2026, from <a href="https://git-scm.com/docs/git-revert">https://git-scm.com/docs/git-revert</a>
+</div>
+<div id="ref-github2026n" class="csl-entry" role="listitem">
+GitHub. (n.d.-a). <em>About issues</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues">https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues</a>
+</div>
+<div id="ref-github2026an" class="csl-entry" role="listitem">
+GitHub. (n.d.-b). <em>About protected branches</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches</a>
+</div>
+<div id="ref-github2026j" class="csl-entry" role="listitem">
+GitHub. (n.d.-c). <em>About the repository <span>README</span> file</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes</a>
+</div>
+<div id="ref-github2026ad" class="csl-entry" role="listitem">
+GitHub. (n.d.-d). <em>Basic writing and formatting syntax</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax</a>
+</div>
+<div id="ref-github2026x" class="csl-entry" role="listitem">
+GitHub. (n.d.-e). <em>Forks</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/reference/forks">https://docs.github.com/en/pull-requests/reference/forks</a>
+</div>
+<div id="ref-github2026h" class="csl-entry" role="listitem">
+GitHub. (n.d.-f). <em><span>GitHub</span> flow</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/get-started/using-github/github-flow">https://docs.github.com/en/get-started/using-github/github-flow</a>
+</div>
+<div id="ref-github2026ae" class="csl-entry" role="listitem">
+GitHub. (n.d.-g). <em>Merge conflicts</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/reference/merge-conflicts">https://docs.github.com/en/pull-requests/reference/merge-conflicts</a>
+</div>
+<div id="ref-github2026k" class="csl-entry" role="listitem">
+GitHub. (n.d.-h). <em>Removing sensitive data from a repository</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a>
+</div>
+<div id="ref-github2026al" class="csl-entry" role="listitem">
+GitHub. (n.d.-i). <em>Understanding <span>GitHub</span> <span>Actions</span></em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/actions/get-started/understand-github-actions">https://docs.github.com/en/actions/get-started/understand-github-actions</a>
+</div>
+<div id="ref-gfm2019" class="csl-entry" role="listitem">
+GitHub. (2019). <em><span>GitHub</span> flavored <span>Markdown</span> spec</em> (Versions 0.29-gfm). <a href="https://github.github.com/gfm/">https://github.github.com/gfm/</a>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/business-app-dev\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../appendices/b-oop.html" class="pagination-link" aria-label="Object-Oriented Programming Reference">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Object-Oriented Programming Reference</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appendices/d-sql.html" class="pagination-link" aria-label="SQL and Database Fundamentals">
+        <span class="nav-page-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">SQL and Database Fundamentals</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

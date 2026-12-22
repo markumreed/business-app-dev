@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+
+<title>20&nbsp; Communicating and Defending Recommendations – Business Application Development in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/21-capstone.html" rel="next">
+<link href="../chapters/19-business-value-readiness.html" rel="prev">
+<link href="../web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../web/web.css">
+<meta property="og:title" content="20&nbsp; Communicating and Defending Recommendations – Business Application Development in the Age of AI">
+<meta property="og:description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+<meta property="og:image" content="https://markumreed.github.io/business-app-dev/examples/ch20/figures/options.png">
+<meta property="og:site_name" content="Business Application Development in the Age of AI">
+<meta property="og:image:alt" content="Horizontal ranges for four options with a vertical line at zero, titled Only keeping it, with the export, gains in most trials. Keep building, with the export: from minus 21 to plus 28 thousand dollars, median 4,000. v1.7 as it is, no export: from minus 56 to minus 15 thousand, median minus 35,000. Buy Product P: from minus 86 to minus 45 thousand, median minus 66,000. Change nothing: a single point at zero, median 0.">
+<meta property="og:image:height" content="520">
+<meta property="og:image:width" content="1300">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Business Application Development in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/python-for-business/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Python for Business</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/18-deploying-operating-maintaining.html">Part V · Delivering Business Value</a></li><li class="breadcrumb-item"><a href="../chapters/20-communicating-recommendations.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I · Foundations of AI-Augmented Development</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-business-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-development-environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Modern Development Environment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-reading-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Computational Thinking and Reading Code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-working-with-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II · Understanding and Modeling the Business</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">From Business Problems to Requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-rules-and-workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-object-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Object-Oriented Business Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-data-and-persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Business Data and Persistence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III · Building and Managing Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ai-assisted-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AI-Assisted Application Development</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-version-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Version Control and Development Evidence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-architecture-and-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Application Architecture and Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-changing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Managing Changing Requirements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV · Evaluating Business Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-testing-and-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Testing and Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-debugging-and-defect-investigation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Debugging and Defect Investigation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-human-centered-application-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Human-Centered Application Design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-generative-ai-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Applications Powered by Generative AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-security-privacy-responsible-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Security, Privacy, and Responsible AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V · Delivering Business Value</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-deploying-operating-maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Deploying, Operating, and Maintaining Applications</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-business-value-readiness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-communicating-recommendations.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Capstone: Developing an AI-Augmented Business Application</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-oop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Object-Oriented Programming Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-git.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Git and GitHub Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">SQL and Database Fundamentals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-apis-json.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">APIs, HTTP, and JSON Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">AI Prompting and Context Engineering Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-requirements-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Requirements and Business Rule Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-testing-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Testing and Defect Reporting Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-documentation-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">AI Logs and Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-business-problem" id="toc-the-business-problem" class="nav-link active" data-scroll-target="#the-business-problem"><span class="header-section-number">20.1</span> The Business Problem</a></li>
+  <li><a href="#essential-concepts" id="toc-essential-concepts" class="nav-link" data-scroll-target="#essential-concepts"><span class="header-section-number">20.2</span> Essential Concepts</a>
+  <ul class="collapse">
+  <li><a href="#knowing-the-audience" id="toc-knowing-the-audience" class="nav-link" data-scroll-target="#knowing-the-audience"><span class="header-section-number">20.2.1</span> Knowing the audience</a></li>
+  <li><a href="#leading-with-the-decision" id="toc-leading-with-the-decision" class="nav-link" data-scroll-target="#leading-with-the-decision"><span class="header-section-number">20.2.2</span> Leading with the decision</a></li>
+  <li><a href="#claims-evidence-and-warrants" id="toc-claims-evidence-and-warrants" class="nav-link" data-scroll-target="#claims-evidence-and-warrants"><span class="header-section-number">20.2.3</span> Claims, evidence, and warrants</a></li>
+  <li><a href="#uncertainty-and-failures-reported-accurately" id="toc-uncertainty-and-failures-reported-accurately" class="nav-link" data-scroll-target="#uncertainty-and-failures-reported-accurately"><span class="header-section-number">20.2.4</span> Uncertainty and failures, reported accurately</a></li>
+  <li><a href="#charts-and-dashboards" id="toc-charts-and-dashboards" class="nav-link" data-scroll-target="#charts-and-dashboards"><span class="header-section-number">20.2.5</span> Charts and dashboards</a></li>
+  <li><a href="#documents-that-outlast-the-meeting" id="toc-documents-that-outlast-the-meeting" class="nav-link" data-scroll-target="#documents-that-outlast-the-meeting"><span class="header-section-number">20.2.6</span> Documents that outlast the meeting</a></li>
+  <li><a href="#demonstrations" id="toc-demonstrations" class="nav-link" data-scroll-target="#demonstrations"><span class="header-section-number">20.2.7</span> Demonstrations</a></li>
+  </ul></li>
+  <li><a href="#think-before-you-code" id="toc-think-before-you-code" class="nav-link" data-scroll-target="#think-before-you-code"><span class="header-section-number">20.3</span> Think Before You Code</a></li>
+  <li><a href="#working-with-ai" id="toc-working-with-ai" class="nav-link" data-scroll-target="#working-with-ai"><span class="header-section-number">20.4</span> Working with AI</a></li>
+  <li><a href="#under-the-hood" id="toc-under-the-hood" class="nav-link" data-scroll-target="#under-the-hood"><span class="header-section-number">20.5</span> Under the Hood</a></li>
+  <li><a href="#verify-the-solution" id="toc-verify-the-solution" class="nav-link" data-scroll-target="#verify-the-solution"><span class="header-section-number">20.6</span> Verify the Solution</a></li>
+  <li><a href="#when-things-go-wrong" id="toc-when-things-go-wrong" class="nav-link" data-scroll-target="#when-things-go-wrong"><span class="header-section-number">20.7</span> When Things Go Wrong</a></li>
+  <li><a href="#the-business-decision" id="toc-the-business-decision" class="nav-link" data-scroll-target="#the-business-decision"><span class="header-section-number">20.8</span> The Business Decision</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">20.9</span> Chapter Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">20.10</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#conceptual-review" id="toc-conceptual-review" class="nav-link" data-scroll-target="#conceptual-review"><span class="header-section-number">20.10.1</span> Conceptual review</a></li>
+  <li><a href="#critical-thinking" id="toc-critical-thinking" class="nav-link" data-scroll-target="#critical-thinking"><span class="header-section-number">20.10.2</span> Critical thinking</a></li>
+  <li><a href="#applied-business-exercises" id="toc-applied-business-exercises" class="nav-link" data-scroll-target="#applied-business-exercises"><span class="header-section-number">20.10.3</span> Applied business exercises</a></li>
+  <li><a href="#code-reading" id="toc-code-reading" class="nav-link" data-scroll-target="#code-reading"><span class="header-section-number">20.10.4</span> Code reading</a></li>
+  <li><a href="#ai-assisted-development" id="toc-ai-assisted-development" class="nav-link" data-scroll-target="#ai-assisted-development"><span class="header-section-number">20.10.5</span> AI-assisted development</a></li>
+  <li><a href="#verification" id="toc-verification" class="nav-link" data-scroll-target="#verification"><span class="header-section-number">20.10.6</span> Verification</a></li>
+  <li><a href="#independent-programming" id="toc-independent-programming" class="nav-link" data-scroll-target="#independent-programming"><span class="header-section-number">20.10.7</span> Independent programming</a></li>
+  <li><a href="#creative-and-ethical-reasoning" id="toc-creative-and-ethical-reasoning" class="nav-link" data-scroll-target="#creative-and-ethical-reasoning"><span class="header-section-number">20.10.8</span> Creative and ethical reasoning</a></li>
+  <li><a href="#communication-and-reflection" id="toc-communication-and-reflection" class="nav-link" data-scroll-target="#communication-and-reflection"><span class="header-section-number">20.10.9</span> Communication and reflection</a></li>
+  </ul></li>
+  <li><a href="#portfolio-deliverable" id="toc-portfolio-deliverable" class="nav-link" data-scroll-target="#portfolio-deliverable"><span class="header-section-number">20.11</span> Portfolio Deliverable</a></li>
+  <li><a href="#chapter-references" id="toc-chapter-references" class="nav-link" data-scroll-target="#chapter-references">Chapter References</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/18-deploying-operating-maintaining.html">Part V · Delivering Business Value</a></li><li class="breadcrumb-item"><a href="../chapters/20-communicating-recommendations.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch20" class="quarto-section-identifier"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>On Monday, July 26, Sam Whitfield read the reader’s first draft of the recommendation for Kestrel Ridge Outfitters (the fictional retailer in this book’s case). It ran nine pages and told the story in the order it had happened: the audit, the interviews, the rules, the tests, the security review, the deployment, the value analysis. Every figure in it was right. However, the recommendation was on page eight.</p>
+<p>“Leadership gives this ten minutes on Thursday,” Sam said. “Most of them will read the first paragraph. What do you want it to say?” Then Sam listed four more audiences who needed the same findings by Thursday, each for a different reason. Marcus Lindqvist would run Accounts Payable’s side of a pilot. The next developer would maintain code that only two people understood. Jun Park and the other field-sales participants would use it. Finally, Elena Vargas would decide whether its controls were good enough for an audit.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Business Question
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>How should the team present its recommendation so that each audience can act on it, and how does it show which claims the evidence supports and which it does not?</p>
+</div>
+</div>
+<p><strong>Why this chapter matters.</strong> A recommendation is only as useful as its readers’ ability to act on it. Analysis that is right but buried, overstated, or written for the wrong reader leads to the wrong decision as surely as analysis that is wrong. Therefore, communicating is part of the work, and it deserves the same discipline as code. It needs a clear purpose, claims traced to evidence, limits stated, and documents checked against the facts they describe.</p>
+<p><strong>Connections.</strong> Every chapter has ended with a Pilot Checkpoint. In this chapter we turn them into a recommendation that other people can act on. If you have written a recommendation from an analysis, you know the discipline: lead with the decision, state the evidence, and do not claim more than it supports. Here, however, the evidence includes software, users, controls, and money, and five audiences need it in five forms.</p>
+<p><strong>Learning objectives.</strong> After studying this chapter, you should be able to:</p>
+<ol type="1">
+<li>Analyze an audience: what it will decide or do, what it already knows, and what it needs first.</li>
+<li>Lead with the decision, and support it with grouped reasons.</li>
+<li>Connect each claim to its evidence and warrant, and state qualifications, uncertainty, and failures accurately.</li>
+<li>Design charts and a dashboard that state their message and don’t depend on color.</li>
+<li>Check a document’s figures against an evidence register with code, and say what such a check can’t find.</li>
+<li>Write a pilot recommendation memo, decision records, and a technical handoff, and test the handoff against the code it describes.</li>
+<li>Plan a demonstration, and explain the professional accountability of the people who sign a recommendation.</li>
+</ol>
+<p><strong>Key terms:</strong> audience analysis · claim · dashboard · decision record · demonstration · evidence register · grounds · negative lookbehind · plain language · pyramid principle · qualifier · rebuttal · small multiples · technical handoff · warrant</p>
+<section id="the-business-problem" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="the-business-problem"><span class="header-section-number">20.1</span> The Business Problem</h2>
+<p>The draft followed the writer’s order rather than the readers’. Each reader had a different question, and none of them was “what happened in March?” (<a href="#tbl-ch20-audiences" class="quarto-xref">Table&nbsp;<span>20.1</span></a>).</p>
+<div id="tbl-ch20-audiences" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch20-audiences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;20.1: Five audiences for one set of findings (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch20-audiences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 20%">
+<col style="width: 28%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Audience</th>
+<th style="text-align: left;">What they will decide or do</th>
+<th style="text-align: left;">What they need first</th>
+<th style="text-align: left;">Form</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Leadership team</td>
+<td style="text-align: left;">Approve, change, or stop the pilot</td>
+<td style="text-align: left;">The recommendation, its conditions, and its cost</td>
+<td style="text-align: left;">A one-page memo, one chart, and a short demonstration</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Marcus (Accounts Payable)</td>
+<td style="text-align: left;">Run AP’s side of the pilot</td>
+<td style="text-align: left;">What changes for AP, and what doesn’t</td>
+<td style="text-align: left;">A page, and a walk through the pilot’s first week</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The next developer</td>
+<td style="text-align: left;">Maintain and change the application</td>
+<td style="text-align: left;">How to set it up, test it, and find things</td>
+<td style="text-align: left;">A handoff in the repository, with decision records</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jun and the other field-sales participants (35 in all)</td>
+<td style="text-align: left;">Use it for eight weeks</td>
+<td style="text-align: left;">What to do on August 2, and how to get help or go back</td>
+<td style="text-align: left;">A short note and a training session</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Elena (internal audit)</td>
+<td style="text-align: left;">Accept the pilot’s controls</td>
+<td style="text-align: left;">What the record shows, and what it doesn’t</td>
+<td style="text-align: left;">A summary of controls, with the stop conditions</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Sam wrote down what every version had to do:</p>
+<ol type="1">
+<li>Say first what the reader is being asked to decide or do.</li>
+<li>Trace every number to evidence with a source.</li>
+<li>Say what the evidence does not show: limits, uncertainty, and failures.</li>
+<li>Make each chart state one message.</li>
+<li>Let a developer who has never seen the code set it up from the handoff alone.</li>
+<li>Claim nothing more confidently than the evidence allows.</li>
+</ol>
+</section>
+<section id="essential-concepts" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="essential-concepts"><span class="header-section-number">20.2</span> Essential Concepts</h2>
+<section id="knowing-the-audience" class="level3" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="knowing-the-audience"><span class="header-section-number">20.2.1</span> Knowing the audience</h3>
+<p><strong>Audience analysis</strong> asks three questions about each reader: what they will decide or do with the document, what they already know, and what they need first. The U.S. government’s plain-language guidance puts it first among its rules: “The first rule of plain language is: write for your audience” <span class="citation" data-cites="digitalgov2026a">(<a href="../references.html#ref-digitalgov2026a" role="doc-biblioref">Digital.gov, n.d.-b</a>)</span>. <strong>Plain language</strong> means writing that its intended readers can understand the first time. The guidance says to “Use language your audience understands and feels comfortable with” <span class="citation" data-cites="digitalgov2026a">(<a href="../references.html#ref-digitalgov2026a" role="doc-biblioref">Digital.gov, n.d.-b</a>)</span>. For leadership, this meant dollars, risks, and dates rather than test names or table layouts. For the developer, on the other hand, it meant file names and commands.</p>
+<p>One document cannot serve every reader well. Google’s engineers give the same advice for technical documents: “Always try to identify a primary audience and write to that audience” <span class="citation" data-cites="manshreck2020b">(<a href="../references.html#ref-manshreck2020b" role="doc-biblioref">Manshreck, 2020</a>)</span>. For this reason, the team wrote five pieces from one set of evidence rather than one piece for everyone.</p>
+</section>
+<section id="leading-with-the-decision" class="level3" data-number="20.2.2">
+<h3 data-number="20.2.2" class="anchored" data-anchor-id="leading-with-the-decision"><span class="header-section-number">20.2.2</span> Leading with the decision</h3>
+<p>Barbara Minto’s <strong>pyramid principle</strong> holds that thinking is easiest to grasp “if you present the ideas organized as a pyramid under a single point” <span class="citation" data-cites="minto2026">(<a href="../references.html#ref-minto2026" role="doc-biblioref">Minto, n.d.</a>)</span>. This means that we put one main point at the top, grouped reasons beneath it, and evidence beneath each reason. Minto’s framework of situation, complication, and question is a way of “identifying the question in your reader’s mind” <span class="citation" data-cites="minto2026">(<a href="../references.html#ref-minto2026" role="doc-biblioref">Minto, n.d.</a>)</span> before answering it. The plain-language guidance is direct: “Put the most important information at the beginning,” and “Start by stating your purpose and the bottom line” <span class="citation" data-cites="digitalgov2026b">(<a href="../references.html#ref-digitalgov2026b" role="doc-biblioref">Digital.gov, n.d.-a</a>)</span>.</p>
+<p>A chronological report follows the order in which the writer learned things. It makes the reader do the work of finding the conclusion, and readers who stop early never find it. Therefore, the memo’s first paragraph now says what leadership is asked to approve and on what conditions, and everything after it is the support.</p>
+</section>
+<section id="claims-evidence-and-warrants" class="level3" data-number="20.2.3">
+<h3 data-number="20.2.3" class="anchored" data-anchor-id="claims-evidence-and-warrants"><span class="header-section-number">20.2.3</span> Claims, evidence, and warrants</h3>
+<p>A recommendation is an argument, and an argument has parts. Toulmin’s model of argument, as the Purdue OWL summarizes it, names three at its core. First, “A claim is the assertion that authors would like to prove to their audience.” Second, “The grounds of an argument are the evidence and facts that help support the claim.” Third, “the warrant, which is either implied or stated explicitly, is the assumption that links the grounds to the claim.” Two more parts make an argument honest: “The qualifier shows that a claim may not be true in all circumstances,” and “The rebuttal is an acknowledgement of another valid view of the situation” <span class="citation" data-cites="purdueowl2026">(<a href="../references.html#ref-purdueowl2026" role="doc-biblioref"><em>Toulmin Argument</em>, n.d.</a>)</span>. Booth and colleagues build research arguments from the same parts, with chapters on making claims, assembling reasons and evidence, warrants, and acknowledgments and responses <span class="citation" data-cites="booth2024">(<a href="../references.html#ref-booth2024" role="doc-biblioref">Booth et al., 2024, Chapters 6–9</a>)</span>.</p>
+<p>In Chapter 1 we used the American Philosophical Association panel’s definition of critical thinking, which ends in “explanation of the evidential, conceptual, methodological, criteriological, or contextual considerations upon which that judgment is based” <span class="citation" data-cites="facione1990">(<a href="../references.html#ref-facione1990" role="doc-biblioref">Facione, 1990</a>, Table 1)</span>. A recommendation is that explanation, written for someone else to check.</p>
+<p>Warrants are an easy place for a recommendation to fail, because they are easily left unstated. As <a href="#tbl-ch20-claims" class="quarto-xref">Table&nbsp;<span>20.2</span></a> shows, the same grounds can support one claim but not another.</p>
+<div id="tbl-ch20-claims" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch20-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;20.2: Claims, grounds, and warrants in the recommendation (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch20-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Claim</th>
+<th style="text-align: left;">Grounds</th>
+<th style="text-align: left;">Warrant</th>
+<th style="text-align: left;">What the grounds don’t show</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">v1.7.1 is ready for a limited pilot</td>
+<td style="text-align: left;">263 tests pass; eight employees observed; security reviewed; a backup restored</td>
+<td style="text-align: left;">A monitored trial with a way back needs the rules tested and the controls in place, not proof of no defects</td>
+<td style="text-align: left;">That no defects remain; how 35 people will use it for eight weeks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The pilot is worth its cost</td>
+<td style="text-align: left;">$4,779 of staff time; three estimates worth about $50,000 each that only use can measure</td>
+<td style="text-align: left;">Information is worth buying when it costs less than the decisions it changes</td>
+<td style="text-align: left;">What the pilot will find</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Don’t roll out yet</td>
+<td style="text-align: left;">The export isn’t built; a 43 percent chance of a loss; pilot passwords</td>
+<td style="text-align: left;">A company-wide change needs its benefits delivered and its risks measured</td>
+<td style="text-align: left;">Whether rollout will be right in September</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Test results need the most care. Dijkstra put the limit plainly: “program testing can be a very effective way to show the presence of bugs, but is hopelessly inadequate for showing their absence” <span class="citation" data-cites="dijkstra1972">(<a href="../references.html#ref-dijkstra1972" role="doc-biblioref">Dijkstra, 1972</a>)</span>. For example, “All 263 tests pass” supports “the rules we wrote down are applied as written.” However, it does not support “the application has no defects.”</p>
+</section>
+<section id="uncertainty-and-failures-reported-accurately" class="level3" data-number="20.2.4">
+<h3 data-number="20.2.4" class="anchored" data-anchor-id="uncertainty-and-failures-reported-accurately"><span class="header-section-number">20.2.4</span> Uncertainty and failures, reported accurately</h3>
+<p>The value analysis gave a range rather than a single number, with a median of about $4,000 over three years and a 43 percent chance of a loss. To report only the most likely $17,860 would have been true but misleading. The IEEE Code of Ethics commits its members to being honest and “realistic in stating claims or estimates based on available data” <span class="citation" data-cites="ieee2020">(<a href="../references.html#ref-ieee2020" role="doc-biblioref">Institute of Electrical and Electronics Engineers, 2020</a>, item 5)</span>. The UK government’s Data Quality Hub notes that the word <em>uncertainty</em> “is often misinterpreted, possibly implying that the statistics are unusable, or simply wrong,” and that “The illustration of ranges and confidence intervals can be a powerful tool to communicate uncertainty” <span class="citation" data-cites="dqhub2018">(<a href="../references.html#ref-dqhub2018" role="doc-biblioref">Data Quality Hub, 2018</a>)</span>. Furthermore, caveats belong where readers will meet them. They “should be prominent, easy to find, clearly signposted and not hidden away in background appendices or footnotes” <span class="citation" data-cites="dqhub2018">(<a href="../references.html#ref-dqhub2018" role="doc-biblioref">Data Quality Hub, 2018</a>)</span>. Thus, the memo states its limits in its own paragraphs, next to the evidence.</p>
+<p>Failures belong in the record too. Staging could not reach the bank on July 6, a line dated the next day was accepted on July 7, and the company-scale test found an ID defect before any employee did (Chapter 18). Each was found, fixed, and tested. Reporting them shows how the team finds problems, while hiding them would make the next one a surprise. Professional codes make this an obligation. The ACM Code of Ethics asks for “full disclosure of all pertinent system capabilities, limitations, and potential problems to the appropriate parties” <span class="citation" data-cites="acm2018">(<a href="../references.html#ref-acm2018" role="doc-biblioref">Association for Computing Machinery, 2018</a>, Principle 1.3)</span>, and BCS members shall not “misrepresent or withhold information on the performance of products, systems or services” <span class="citation" data-cites="bcs2026">(<a href="../references.html#ref-bcs2026" role="doc-biblioref">BCS, The Chartered Institute for IT, n.d.</a>)</span>. The people who sign the memo own every claim in it, whoever, or whatever, drafted the words.</p>
+</section>
+<section id="charts-and-dashboards" class="level3" data-number="20.2.5">
+<h3 data-number="20.2.5" class="anchored" data-anchor-id="charts-and-dashboards"><span class="header-section-number">20.2.5</span> Charts and dashboards</h3>
+<p>A chart in a recommendation is an argument too, and it should make one point. How do we know whether a chart does this? The UK government’s Analysis Function puts the test simply: “If you cannot write down the message your chart is giving in a few sentences,” think again about the chart, since “The headline title should communicate the headline message of the chart” <span class="citation" data-cites="analysisfunction2022">(<a href="../references.html#ref-analysisfunction2022" role="doc-biblioref">Analysis Function Central Team, 2022</a>)</span>. Its other advice applies to any business chart: “legends can be avoided by labelling the lines directly,” and “we should not rely on colour as the only way to match labels to data” <span class="citation" data-cites="analysisfunction2022">(<a href="../references.html#ref-analysisfunction2022" role="doc-biblioref">Analysis Function Central Team, 2022</a>)</span>.</p>
+<p>A <strong>dashboard</strong> is a set of measures shown together, in the same place and form each time. This allows people to see whether something is working. GOV.UK’s advice for services is to “choose 3 or 4 metrics that would answer the question: ‘is this service working?’” and to “measure performance continuously as much as possible, rather than taking ‘snapshots’” <span class="citation" data-cites="govuk2017">(<a href="../references.html#ref-govuk2017" role="doc-biblioref">Government Digital Service, 2017</a>)</span>. The pilot’s dashboard shows four of Chapter 19’s measures, each with its baseline and target. It was designed before any results existed, so nobody could pick its scales after seeing the numbers.</p>
+</section>
+<section id="documents-that-outlast-the-meeting" class="level3" data-number="20.2.6">
+<h3 data-number="20.2.6" class="anchored" data-anchor-id="documents-that-outlast-the-meeting"><span class="header-section-number">20.2.6</span> Documents that outlast the meeting</h3>
+<p>A README is how a repository says what it is. GitHub describes it as a file added “to communicate important information about your project” <span class="citation" data-cites="github2026j">(<a href="../references.html#ref-github2026j" role="doc-biblioref">GitHub, n.d.</a>)</span>. A <strong>technical handoff</strong> goes further and holds everything a new maintainer needs to set the application up, test it, find things, and avoid the mistakes the team already made. Diátaxis, a framework for documentation, “identifies four distinct needs, and four corresponding forms of documentation - tutorials, how-to guides, technical reference and explanation” <span class="citation" data-cites="diataxis2026">(<a href="../references.html#ref-diataxis2026" role="doc-biblioref"><em><span>Diátaxis</span></em>, n.d.</a>)</span>. A handoff mixes three of them on purpose: how to set up and test (how-to), where things are (reference), and the rules that are easy to break, with their reasons (explanation).</p>
+<p>Of all of these, the reasons fade fastest. Michael Nygard wrote that “One of the hardest things to track during the life of a project is the motivation behind certain decisions,” and that a newcomer “may be perplexed, baffled, delighted, or infuriated by some past decision” <span class="citation" data-cites="nygard2011">(<a href="../references.html#ref-nygard2011" role="doc-biblioref">Nygard, 2011</a>)</span>. Nygard’s answer is the <strong>decision record</strong>. This is “a short text file” with a title, a status, the context, the decision, and its consequences, numbered so that “Numbers will not be reused” <span class="citation" data-cites="nygard2011">(<a href="../references.html#ref-nygard2011" role="doc-biblioref">Nygard, 2011</a>)</span>. The record is kept even when the decision changes: “If a decision is reversed, we will keep the old one around, but mark it as superseded” <span class="citation" data-cites="nygard2011">(<a href="../references.html#ref-nygard2011" role="doc-biblioref">Nygard, 2011</a>)</span>.</p>
+<p>Documents rot when code changes and nobody updates them. Google’s experience is that their “most successful efforts have been when documentation is treated like code,” and that “Like code, documents should also have owners” <span class="citation" data-cites="manshreck2020b">(<a href="../references.html#ref-manshreck2020b" role="doc-biblioref">Manshreck, 2020</a>)</span>. If we treat documentation like code, then we also have to test it.</p>
+</section>
+<section id="demonstrations" class="level3" data-number="20.2.7">
+<h3 data-number="20.2.7" class="anchored" data-anchor-id="demonstrations"><span class="header-section-number">20.2.7</span> Demonstrations</h3>
+<p>A <strong>demonstration</strong> shows the working application to the people who will decide about it. GOV.UK’s version is the team review, or show and tell, “a regular meeting which gives team members the opportunity to demonstrate their work,” which gives “the opportunity to show the most important work you’ve done, talk about what you’ve learned, explain your plans for the next few weeks and answer questions” <span class="citation" data-cites="govuk2026b">(<a href="../references.html#ref-govuk2026b" role="doc-biblioref">Government Digital Service, 2026</a>)</span>. For leadership on July 29, this meant four minutes on staging with made-up data. Leadership saw Jun’s lunch line checked before it was sent, a line refused with its reason, Aisha’s approval, and the record Elena would audit. The demonstration was rehearsed twice, used the real application rather than slides, and showed a refusal as well as a success.</p>
+</section>
+</section>
+<section id="think-before-you-code" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="think-before-you-code"><span class="header-section-number">20.3</span> Think Before You Code</h2>
+<p>Before writing anything, the team predicted leadership’s questions. The reader expected return on investment. Sam expected “What do we lose if we stop in September?” Kofi predicted that the handoff would fail at its first command when someone who had never seen the code tried it. Marcus asked only that nobody promise Accounts Payable a saving that v1.7 could not deliver.</p>
+<p>Then they agreed on a rule for every version. Each number would come from an <strong>evidence register</strong>, a table that gives each figure the team might state an ID, its wording, and its source. As a result, a sentence that states a number cites the rows it comes from. Sixteen rows covered everything (<code class="nobreak">examples/ch20/evidence.csv</code>), and between them they hold each kind of evidence a recommendation rests on: the business problem (E1, E2), test results and the exact repository version (E3), observed use (E4), controls (E5, E6), the value analysis and the alternatives (E7–E12), the pilot’s design (E13, E14, E16), and the known limits, open risks, and unresolved questions (E15).</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think Before You Code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Try these before you see what the team wrote.</p>
+<ol type="1">
+<li>Choose two of the audiences in <a href="#tbl-ch20-audiences" class="quarto-xref">Table&nbsp;<span>20.1</span></a> and write the first sentence you would give each. If the two sentences are the same, whose question did you leave unanswered?</li>
+<li>Version 1.7.1 passes all 263 of its tests. Write one claim that this supports and one that it does not.</li>
+<li>A program can check that every number in a memo appears in the evidence it cites. Predict two kinds of error that the program cannot find.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="working-with-ai" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="working-with-ai"><span class="header-section-number">20.4</span> Working with AI</h2>
+<p>On July 27, the reader asked an assistant to make the draft memo “more persuasive for executives.” This is a constructed teaching example of what came back:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch20/assistant_memo.md</strong></pre>
+</div>
+<pre class="text" data-filename="examples/ch20/assistant_memo.md"><code># Recommendation: roll out the new expense system
+
+&lt;!-- A constructed teaching example: what an assistant returned when asked to make
+     the team's memo "more persuasive for executives" (fictional case). --&gt;
+
+**To:** the leadership team
+**Date:** July 27, 2027
+
+**Recommended decision.** Approve the new expense system for the whole company,
+starting with a short pilot.
+
+**Why it is ready.** Comprehensive testing confirms the application is error-free: all
+263 automated tests pass [E3]. Employees love the new system [E4]. Security has been
+fully reviewed [E5].
+
+**Why it pays.** The system will save $98,960 in staff time, a return on investment of
+122% [E7], and cut reimbursement from 17 days to 5 [E2]. The vendor product was rejected
+because of its cost [E12].
+
+**Next steps.** A pilot with field sales from August 2 [E13], then rollout to all 420
+employees.</code></pre>
+</div>
+<p>It reads well. However, it is wrong in ways that matter (<a href="#tbl-ch20-assistant" class="quarto-xref">Table&nbsp;<span>20.3</span></a>).</p>
+<div id="tbl-ch20-assistant" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch20-assistant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;20.3: An assistant’s “more persuasive” memo, reviewed (constructed teaching example)
+</figcaption>
+<div aria-describedby="tbl-ch20-assistant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 50%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sentence</th>
+<th style="text-align: left;">Problem</th>
+<th style="text-align: left;">Found by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">“testing confirms the application is error-free”</td>
+<td style="text-align: left;">Tests show the presence of defects, not their absence</td>
+<td style="text-align: left;">A person (Dijkstra’s warning)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“Employees love the new system”</td>
+<td style="text-align: left;">Eight people were observed, and problems were found and fixed; no one measured love. Chapter 15 withdrew an AI summary that said the same</td>
+<td style="text-align: left;">A person, from the observation records</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">“Security has been fully reviewed”</td>
+<td style="text-align: left;">Pilot passwords are an accepted risk, not a finished review</td>
+<td style="text-align: left;">A person, from the risk register</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“save $98,960 … a return on investment of 122%”</td>
+<td style="text-align: left;">$98,960 is the three-year benefit, before $81,100 of cost; 122 percent is benefit divided by cost; the ROI is 22 percent</td>
+<td style="text-align: left;">The checker (122) and a person</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">“cut reimbursement from 17 days to 5”</td>
+<td style="text-align: left;">The target is 9 or fewer, and nothing has been measured</td>
+<td style="text-align: left;">The checker (5)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“rejected because of its cost”</td>
+<td style="text-align: left;">Also because of its exchange rates, its approval record, and where its data lives</td>
+<td style="text-align: left;">A person, from the decision record</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">“rollout to all 420 employees”</td>
+<td style="text-align: left;">True, but it cites the pilot’s row, not the one with 420 in it</td>
+<td style="text-align: left;">The checker (420)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No limitations, risks, or stop conditions</td>
+<td style="text-align: left;">Elena required them; leadership needs them to decide</td>
+<td style="text-align: left;">A person, against the template</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The team’s checker found three of the problems, all of which were numbers. People found the rest, including the most serious ones, because these needed knowledge of the evidence and of what had been left out. The memo kept the team’s wording.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>CRIT in Action · communication
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<pre class="text"><code>Context: A pilot recommendation for leadership at Kestrel Ridge Outfitters (fictional).
+Attached: the memo and the evidence register, whose rows are tagged [E1], [E2], and so
+on. Readers have ten minutes and will decide yes, no, or not yet.
+Role: Act as a reader who has seen confident proposals fail.
+Interview: Before commenting, ask me one question at a time about what each reader must
+decide. Wait for each answer.
+Task: Then, without rewriting the memo: list any claim that goes further than the row it
+cites, any limitation in the register that the memo leaves out, and the question each
+reader is most likely to ask that the memo doesn't answer. Quote the words you mean.</code></pre>
+<p>The earlier request, “more persuasive for executives,” rewarded stronger claims, and stronger claims were what came back. This request, on the other hand, rewards finding the weak ones, and it leaves the writing to the people who will sign it. A first question such as, “What would make leadership say no?” is one the team should be able to answer itself. Check each point against the register, because an assistant can also misquote a memo.</p>
+</div>
+</div>
+</section>
+<section id="under-the-hood" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="under-the-hood"><span class="header-section-number">20.5</span> Under the Hood</h2>
+<p><code class="nobreak">check_memo.py</code> checks one rule, which is that every number in a sentence must appear in a row of the evidence register that the sentence cites.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch20/check_memo.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="examples/ch20/check_memo.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Check that every number in a memo comes from the evidence it cites (fictional case).</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">A sentence that states a number cites rows of the evidence register with tags such as</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">[E7]. Each number written in digits must appear in a row the sentence cites. The check</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">can't tell whether a sentence's words are true, or whether its evidence supports it:</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">people check that.</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>TAG <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="ch">\[</span><span class="kw">(</span><span class="vs">E</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="ch">\]</span><span class="vs">"</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 17,860 and 1.7.1 are one number each; the 7 in EP-7 or v1.7 is part of a name.</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>NUMBER <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="kw">(</span><span class="fu">?&lt;</span><span class="vs">!</span><span class="pp">[</span><span class="dv">\w</span><span class="pp">.-]</span><span class="kw">)</span><span class="dv">\d</span><span class="op">+</span>(?:<span class="vs">,</span><span class="dv">\d</span><span class="op">{3}</span>)<span class="op">*</span>(?:<span class="ch">\.</span><span class="dv">\d</span><span class="op">+</span>)<span class="op">*</span><span class="vs">"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>SENTENCE_END <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="kw">(</span><span class="fu">?&lt;</span><span class="vs">=</span><span class="pp">[.!?]</span><span class="kw">)</span><span class="dv">\s</span><span class="op">+</span><span class="ex">(</span><span class="fu">?=</span><span class="pp">[A-Z</span><span class="ch">\[</span><span class="pp">]</span><span class="ex">)</span><span class="vs">"</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>NOT_CLAIMS <span class="op">=</span> (<span class="st">"#"</span>, <span class="st">"**To:**"</span>, <span class="st">"&lt;!--"</span>)  <span class="co"># the title, the header, and comments</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>LABEL <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="dv">^</span>(?:<span class="vs">- </span>)<span class="op">?</span>(?:<span class="ch">\*\*</span><span class="pp">[^*]</span><span class="op">+</span><span class="ch">\*\*</span><span class="dv">\s</span><span class="op">*</span>)<span class="op">?</span><span class="vs">"</span>)  <span class="co"># a bullet, a bold label</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_register(path: Path) <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">str</span>]:</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> path.<span class="bu">open</span>(newline<span class="op">=</span><span class="st">""</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {row[<span class="st">"id"</span>]: row[<span class="st">"evidence"</span>] <span class="cf">for</span> row <span class="kw">in</span> csv.DictReader(<span class="bu">file</span>)}</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> numbers(text: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">str</span>]:</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Each number in the text once, in order, without tags or thousands commas."""</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    found <span class="op">=</span> [n.replace(<span class="st">","</span>, <span class="st">""</span>) <span class="cf">for</span> n <span class="kw">in</span> NUMBER.findall(TAG.sub(<span class="st">""</span>, text))]</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">list</span>(<span class="bu">dict</span>.fromkeys(found))</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sentences(memo: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">str</span>]:</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    found <span class="op">=</span> []</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> block <span class="kw">in</span> memo.split(<span class="st">"</span><span class="ch">\n\n</span><span class="st">"</span>):</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> block.strip().startswith(NOT_CLAIMS):</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> item <span class="kw">in</span> re.split(<span class="vs">r"</span><span class="ch">\n</span><span class="ex">(</span><span class="fu">?=</span><span class="vs">- </span><span class="ex">)</span><span class="vs">"</span>, block.strip()):  <span class="co"># each bullet on its own</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>            text <span class="op">=</span> LABEL.sub(<span class="st">""</span>, <span class="st">" "</span>.join(item.split()))</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>            found <span class="op">+=</span> SENTENCE_END.split(text)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> found</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> problems(memo: <span class="bu">str</span>, register: <span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">str</span>]) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">str</span>]:</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    found <span class="op">=</span> []</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> sentence <span class="kw">in</span> sentences(memo):</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>        cited <span class="op">=</span> TAG.findall(sentence)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>        quoted <span class="op">=</span> <span class="ss">f'"</span><span class="sc">{</span>sentence<span class="sc">}</span><span class="ss">"'</span> <span class="cf">if</span> <span class="bu">len</span>(sentence) <span class="op">&lt;</span> <span class="dv">48</span> <span class="cf">else</span> <span class="ss">f'"</span><span class="sc">{</span>sentence[:<span class="dv">44</span>]<span class="sc">}</span><span class="ss">..."'</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> tag <span class="kw">in</span> cited:</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> tag <span class="kw">not</span> <span class="kw">in</span> register:</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>                found.append(<span class="ss">f"</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss"> is not in the register: </span><span class="sc">{</span>quoted<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>        supported <span class="op">=</span> {n <span class="cf">for</span> tag <span class="kw">in</span> cited <span class="cf">for</span> n <span class="kw">in</span> numbers(register.get(tag, <span class="st">""</span>))}</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> number <span class="kw">in</span> numbers(sentence):</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> cited:</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>                found.append(<span class="ss">f"</span><span class="sc">{</span>number<span class="sc">}</span><span class="ss"> has no evidence cited: </span><span class="sc">{</span>quoted<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elif</span> number <span class="kw">not</span> <span class="kw">in</span> supported:</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>                found.append(<span class="ss">f"</span><span class="sc">{</span>number<span class="sc">}</span><span class="ss"> is not in </span><span class="sc">{</span><span class="st">' or '</span><span class="sc">.</span>join(cited)<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>quoted<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> found</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>    register <span class="op">=</span> load_register(Path(<span class="st">"evidence.csv"</span>))</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"memo.md"</span>, <span class="st">"assistant_memo.md"</span>]:</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>        memo <span class="op">=</span> Path(name).read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>        checked <span class="op">=</span> <span class="bu">sum</span>(<span class="dv">1</span> <span class="cf">for</span> sentence <span class="kw">in</span> sentences(memo) <span class="cf">if</span> numbers(sentence))</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>        found <span class="op">=</span> problems(memo, register)</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>checked<span class="sc">}</span><span class="ss"> sentences with numbers, problems: </span><span class="sc">{</span><span class="bu">len</span>(found)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> problem <span class="kw">in</span> found:</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">"  "</span> <span class="op">+</span> problem)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>First, <code class="nobreak">load_register</code> reads the register with <code class="nobreak">csv.DictReader</code>, opened with <code class="nobreak">newline=""</code> as Python’s documentation asks <span class="citation" data-cites="pythondocs2026e">(<a href="../references.html#ref-pythondocs2026e" role="doc-biblioref">Python Software Foundation, 2026a</a>)</span>. Four regular expressions then do the work. <code class="nobreak">TAG</code> finds the tags, and <code class="nobreak">re.findall</code> returns “all non-overlapping matches of pattern in string, as a list of strings or tuples” <span class="citation" data-cites="pythondocs2026af">(<a href="../references.html#ref-pythondocs2026af" role="doc-biblioref">Python Software Foundation, 2026b</a>)</span>. <code class="nobreak">NUMBER</code> finds numbers written with thousands commas or decimal points, so <code class="nobreak">17,860</code> and <code class="nobreak">1.7.1</code> are each one number. However, its first version also found the 7 in “policy EP-7” and reported it as a number without evidence. A number that is part of a name, such as EP-7, R-13, v1.7, or P10, is not a quantity. The fix is a <strong>negative lookbehind</strong>, <code class="nobreak">(?&lt;![\w.-])</code>, which “Matches if the current position in the string is not preceded by a match for <code class="nobreak">...</code>” <span class="citation" data-cites="pythondocs2026af">(<a href="../references.html#ref-pythondocs2026af" role="doc-biblioref">Python Software Foundation, 2026b</a>)</span>. This means that a digit that follows a letter, a digit, a period, or a hyphen does not start a number. A test keeps the case (<code class="nobreak">test_numbers_in_names_are_not_quantities</code>).</p>
+<p><code class="nobreak">SENTENCE_END</code> splits a paragraph where a sentence ends, which is after a period, question mark, or exclamation mark, where the next sentence starts with a capital letter or a tag. A lookahead “Matches if <code class="nobreak">...</code> matches next, but doesn’t consume any of the string” <span class="citation" data-cites="pythondocs2026af">(<a href="../references.html#ref-pythondocs2026af" role="doc-biblioref">Python Software Foundation, 2026b</a>)</span>, so the capital letter stays with its sentence. <code class="nobreak">LABEL</code> removes a bullet and a bold label such as <strong>Scope.</strong> so that a message quotes the claim itself. All four patterns are raw strings, the notation Python’s documentation recommends for patterns <span class="citation" data-cites="pythondocs2026af">(<a href="../references.html#ref-pythondocs2026af" role="doc-biblioref">Python Software Foundation, 2026b</a>)</span>.</p>
+<p><code class="nobreak">problems</code> returns a list of messages rather than printing them, which allows the tests to check exactly what it finds. The check has limits that we should state. First, a number written as a word (“Eight employees”) is not checked. Second, a sentence that starts with a digit is not split from the one before it. Finally, a number that appears in a cited row passes even if the sentence uses it to mean something else. In other words, the check shows us that a number can be traced, but it does not show us that the sentence is true.</p>
+<p><code class="nobreak">charts.py</code> draws both charts:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch20/charts.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="examples/ch20/charts.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Charts for leadership's meeting on July 29, 2027 (fictional case).</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">draw_options: each option's three-year net value as a range, from Chapter 19's</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">simulation itself, so no figure is typed twice. draw_dashboard: the pilot's four</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">measures, each with its baseline and target, as leadership will see them each Monday.</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>ANALYSIS <span class="op">=</span> Path(<span class="va">__file__</span>).resolve().parent.parent <span class="op">/</span> <span class="st">"ch19"</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>OPTIONS <span class="op">=</span> Path(<span class="st">"figures/options.png"</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>DASHBOARD <span class="op">=</span> Path(<span class="st">"figures/dashboard.png"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>MEASURES <span class="op">=</span> [  <span class="co"># title, baseline (None: new), target, how the target is said, axis top</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Reports with every approval (%)"</span>, <span class="dv">88</span>, <span class="dv">100</span>, <span class="st">"100"</span>, <span class="dv">110</span>),</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Median days to payment"</span>, <span class="dv">17</span>, <span class="dv">9</span>, <span class="st">"9 or fewer"</span>, <span class="dv">20</span>),</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Lines in the application (%)"</span>, <span class="va">None</span>, <span class="dv">90</span>, <span class="st">"90 by week 6"</span>, <span class="dv">110</span>),</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Maintenance hours a week"</span>, <span class="va">None</span>, <span class="dv">6</span>, <span class="st">"6 or fewer"</span>, <span class="dv">10</span>),</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw_options(path: Path) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(ANALYSIS))</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="im">from</span> simulate <span class="im">import</span> dollars, simulate  <span class="co"># Chapter 19's code and seed</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> simulate()</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    names <span class="op">=</span> <span class="bu">list</span>(results)[::<span class="op">-</span><span class="dv">1</span>]  <span class="co"># the first option at the top</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">2.6</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> y, name <span class="kw">in</span> <span class="bu">enumerate</span>(names):</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>        low, median, high <span class="op">=</span> np.percentile(results[name], [<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">90</span>], method<span class="op">=</span><span class="st">"lower"</span>)</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>        ends <span class="op">=</span> [low <span class="op">/</span> <span class="dv">100_000</span>, high <span class="op">/</span> <span class="dv">100_000</span>]  <span class="co"># butt caps end the bar at P10 and P90</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>        ax.plot(ends, [y, y], color<span class="op">=</span><span class="st">"0.6"</span>, linewidth<span class="op">=</span><span class="dv">6</span>, solid_capstyle<span class="op">=</span><span class="st">"butt"</span>)</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>        ax.plot(median <span class="op">/</span> <span class="dv">100_000</span>, y, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>        ax.text(<span class="dv">34</span>, y, <span class="ss">f"median </span><span class="sc">{</span>dollars(median)<span class="sc">}</span><span class="ss">"</span>, va<span class="op">=</span><span class="st">"center"</span>)  <span class="co"># a column, clear of 0</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"black"</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks(<span class="bu">range</span>(<span class="bu">len</span>(names)), names)</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(<span class="op">-</span><span class="dv">100</span>, <span class="dv">80</span>)</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"Three-year net value, P10 to P90 (thousands of dollars)"</span>)</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    message <span class="op">=</span> <span class="st">"Only keeping it, with the export, gains in most trials"</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>    fig.suptitle(message, x<span class="op">=</span><span class="fl">0.02</span>, ha<span class="op">=</span><span class="st">"left"</span>)  <span class="co"># the title states what the chart shows</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>    ax.spines[[<span class="st">"top"</span>, <span class="st">"right"</span>]].set_visible(<span class="va">False</span>)</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>    fig.savefig(path, dpi<span class="op">=</span><span class="dv">200</span>, metadata<span class="op">=</span>{<span class="st">"Software"</span>: <span class="va">None</span>})</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    plt.close(fig)</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw_dashboard(path: Path, weeks: <span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">list</span>[<span class="bu">float</span>]]) <span class="op">-&gt;</span> plt.Figure:</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Weekly values for each measure, by title; none before the pilot starts."""</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">4.4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ax, measure <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, MEASURES, strict<span class="op">=</span><span class="va">True</span>):  <span class="co"># four panels, four</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>        title, baseline, target, said, top <span class="op">=</span> measure</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>        ax.axhline(target, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>        ax.text(<span class="fl">8.4</span>, target, <span class="ss">f"target </span><span class="sc">{</span>said<span class="sc">}</span><span class="ss">"</span>, ha<span class="op">=</span><span class="st">"right"</span>, va<span class="op">=</span><span class="st">"bottom"</span>)</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> baseline <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>            ax.plot(<span class="dv">0</span>, baseline, <span class="st">"s"</span>, color<span class="op">=</span><span class="st">"0.5"</span>)</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>            ax.text(<span class="fl">0.4</span>, baseline, <span class="ss">f"before: </span><span class="sc">{</span>baseline<span class="sc">}</span><span class="ss">"</span>, va<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>        values <span class="op">=</span> weeks.get(title, [])</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>        ax.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(values) <span class="op">+</span> <span class="dv">1</span>), values, <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>        ax.<span class="bu">set</span>(xlim<span class="op">=</span>(<span class="op">-</span><span class="fl">0.5</span>, <span class="fl">8.5</span>), ylim<span class="op">=</span>(<span class="dv">0</span>, top), xticks<span class="op">=</span><span class="bu">range</span>(<span class="dv">9</span>))</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>        ax.set_title(title, fontsize<span class="op">=</span><span class="dv">10</span>, loc<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>        ax.spines[[<span class="st">"top"</span>, <span class="st">"right"</span>]].set_visible(<span class="va">False</span>)</span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>    fig.supxlabel(<span class="st">"Week of the pilot (0: before it, from the audit and AP's records)"</span>)</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>    fig.savefig(path, dpi<span class="op">=</span><span class="dv">200</span>, metadata<span class="op">=</span>{<span class="st">"Software"</span>: <span class="va">None</span>})</span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fig</span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>    draw_options(OPTIONS)</span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>    plt.close(draw_dashboard(DASHBOARD, weeks<span class="op">=</span>{}))  <span class="co"># results start August 9</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"saved </span><span class="sc">{</span>OPTIONS<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>DASHBOARD<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code class="nobreak">draw_options</code> does not copy Chapter 19’s results. It imports that chapter’s <code class="nobreak">simulate</code> and runs it with the same seed, so the chart cannot drift from the analysis. Each option is a gray bar from P10 to P90 with a black dot at the median, and the medians are written in a column at the right, clear of the zero line. As a result, position, shape, and words carry the meaning, and color carries none. A thick line’s default caps reach past its ends by half its width, which made the first draft’s bars look wider than the ranges they show. Setting <code class="nobreak">solid_capstyle="butt"</code> ends each bar at its percentiles. The title, placed with <code class="nobreak">fig.suptitle</code>, states the message.</p>
+<p><code class="nobreak">draw_dashboard</code> draws <strong>small multiples</strong>, which are four panels of the same design, one measure each, on a fixed axis of weeks 0 to 8. Each shows its target as a labeled dashed line and its baseline, where one exists, at week 0. Since the axes do not rescale as results arrive, we can compare week 1 and week 8 at a glance. The function returns the Figure, so a test can count what it drew.</p>
+</section>
+<section id="verify-the-solution" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="verify-the-solution"><span class="header-section-number">20.6</span> Verify the Solution</h2>
+<pre class="text" data-pytest="examples/ch20/test_communication.py"><code>............                                                             [100%]
+12 passed in 1.52s</code></pre>
+<p>The documents are tested the way code is. The memo must pass the checker, and the assistant’s memo must fail on exactly 122, 5, and 420. The memo must contain the fourteen elements of the pilot recommendation template, in order. The register must also agree with the analysis, so the test recomputes Chapter 19’s figures and finds each one, formatted the same way, in its row. The handoff must name only files that exist in v1.7.1, state the version that <code class="nobreak">web_app.py</code> reports, and state the number of tests that pytest collects from v1.7.1’s folder. Each decision record must have Nygard’s parts and its number. Finally, both figures must be what the code draws.</p>
+<pre class="text" data-output="examples/ch20/check_memo.py"><code>memo.md: 12 sentences with numbers, problems: 0
+assistant_memo.md: 3 sentences with numbers, problems: 3
+  122 is not in E7 or E2: "The system will save $98,960 in staff time, ..."
+  5 is not in E7 or E2: "The system will save $98,960 in staff time, ..."
+  420 is not in E13: "A pilot with field sales from August 2 [E13]..."</code></pre>
+<div id="fig-ch20-options" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal ranges for four options with a vertical line at zero, titled Only keeping it, with the export, gains in most trials. Keep building, with the export: from minus 21 to plus 28 thousand dollars, median 4,000. v1.7 as it is, no export: from minus 56 to minus 15 thousand, median minus 35,000. Buy Product P: from minus 86 to minus 45 thousand, median minus 66,000. Change nothing: a single point at zero, median 0.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch20-options-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../examples/ch20/figures/options.png" class="img-fluid figure-img" alt="Horizontal ranges for four options with a vertical line at zero, titled Only keeping it, with the export, gains in most trials. Keep building, with the export: from minus 21 to plus 28 thousand dollars, median 4,000. v1.7 as it is, no export: from minus 56 to minus 15 thousand, median minus 35,000. Buy Product P: from minus 86 to minus 45 thousand, median minus 66,000. Change nothing: a single point at zero, median 0.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch20-options-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.1: Each option’s three-year net value in 20,000 simulated trials, from the 10th to the 90th percentile, with the median marked (fictional estimates, July 2027).
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-ch20-options" class="quarto-xref">Figure&nbsp;<span>20.1</span></a> is the chart leadership saw. Its title is the claim, and the chart is the evidence for it. From the figure, we see that only one range reaches mostly to the right of zero.</p>
+<div id="fig-ch20-dashboard" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four small panels sharing a week axis from 0 to 8. Reports with every approval, in percent: a baseline of 88 at week 0 and a dashed target line at 100. Median days to payment: a baseline of 17 and a target of 9 or fewer. Lines in the application, in percent: a target of 90 by week 6, with no baseline. Maintenance hours a week: a target of 6 or fewer, with no baseline. No weekly results are plotted yet.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch20-dashboard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../examples/ch20/figures/dashboard.png" class="img-fluid figure-img" alt="Four small panels sharing a week axis from 0 to 8. Reports with every approval, in percent: a baseline of 88 at week 0 and a dashed target line at 100. Median days to payment: a baseline of 17 and a target of 9 or fewer. Lines in the application, in percent: a target of 90 by week 6, with no baseline. Maintenance hours a week: a target of 6 or fewer, with no baseline. No weekly results are plotted yet.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch20-dashboard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.2: The pilot dashboard as designed on July 28: four measures, each with its baseline (week 0) and target, before any pilot results (fictional case).
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-ch20-dashboard" class="quarto-xref">Figure&nbsp;<span>20.2</span></a> is empty on purpose. Results begin on Monday, August 9, and each week adds one point to each panel. The approvals baseline, 88 percent, is the audit’s 106 of 120 reports without a gap.</p>
+<p>Code cannot test everything a reader needs. On July 28, Hollis Grant, who had never read the code, set v1.7.1 up on a laptop using nothing but the handoff, and Kofi’s prediction came true. The first draft installed everything with one <code class="nobreak">pip</code> command, and pip refused. The reason is that once one requirements file pins packages by hash, pip asks for a hash on every line it installs, and the developer tools’ file has none. The book’s run of that command (pip 26.3.1, December 2026) stopped with <code>ERROR: Hashes are required in --require-hashes mode, but they are missing from some requirements.</code> Therefore, the handoff now installs in two steps. Hollis also asked where a change to the policy goes, which the draft never said. The answer, a new revision file and never an edit, is now the second of its rules that are easy to break.</p>
+</section>
+<section id="when-things-go-wrong" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="when-things-go-wrong"><span class="header-section-number">20.7</span> When Things Go Wrong</h2>
+<div id="tbl-ch20-failures" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch20-failures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;20.4: Common failures in communicating a recommendation
+</figcaption>
+<div aria-describedby="tbl-ch20-failures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 41%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Failure</th>
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Prevention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Conclusion last</td>
+<td style="text-align: left;">Readers stop before the recommendation</td>
+<td style="text-align: left;">State the decision in the first paragraph</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unstated warrant</td>
+<td style="text-align: left;">True evidence supports a claim it doesn’t reach (“tests pass, so it works”)</td>
+<td style="text-align: left;">Write the warrant down, and say what the evidence doesn’t show</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Figures retyped</td>
+<td style="text-align: left;">The memo and the analysis disagree after a re-run</td>
+<td style="text-align: left;">Draw from the analysis, or test the copy against it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A polished draft trusted</td>
+<td style="text-align: left;">Confident sentences without evidence</td>
+<td style="text-align: left;">Check numbers with code and claims with people</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Uncertainty in a footnote</td>
+<td style="text-align: left;">Leadership remembers the best case</td>
+<td style="text-align: left;">Ranges and the chance of a loss next to the claim</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">One document for everyone</td>
+<td style="text-align: left;">Each reader finds it too long or too vague</td>
+<td style="text-align: left;">One primary audience per document</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chart without a message</td>
+<td style="text-align: left;">Readers draw their own conclusion</td>
+<td style="text-align: left;">A title that states the message; one point per chart</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A handoff nobody tested</td>
+<td style="text-align: left;">The first command fails for the next developer</td>
+<td style="text-align: left;">Test what code can; have a newcomer follow it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Decisions without reasons</td>
+<td style="text-align: left;">A newcomer undoes a decision for a reason already rejected</td>
+<td style="text-align: left;">A decision record for each significant decision</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Ethics Check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>An omission can mislead as surely as a false sentence. Before signing, ask what you would be embarrassed to have left out if the pilot failed in week three, and who would have wanted to know it. If the answer names someone, tell that person before the meeting rather than after it.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Business Impact
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Leadership decided in ten minutes, on the right question, with the uncertainty in front of them. Without the rewrite, the recommendation would have been on page eight of a report most of them would not finish. Furthermore, the assistant’s version would have committed the company to a rollout, a saving, and a timeline that the evidence did not support.</p>
+</div>
+</div>
+</section>
+<section id="the-business-decision" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="the-business-decision"><span class="header-section-number">20.8</span> The Business Decision</h2>
+<p>The memo leadership read:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch20/memo.md</strong></pre>
+</div>
+<pre class="text" data-filename="examples/ch20/memo.md"><code># Pilot recommendation: the expense application, v1.7.1
+
+**To:** the leadership team, Kestrel Ridge Outfitters (fictional)
+**From:** Sam Whitfield, IT business partner, and the reader
+**Date:** July 28, 2027
+
+**Recommended decision.** Approve a limited pilot with field sales, on the conditions
+below. Do not roll the application out to the company until the pilot meets its targets
+and the export to the accounting system is built and tested.
+
+**Business problem.** An internal audit found 14 of 120 sampled reports with lines over
+$500 and no recorded approval [E1]. Reimbursement takes a median of 17 days, and
+Accounts Payable spends about two days a week typing lines and chasing approvals [E2].
+
+**Proposed application.** Employees check each line against policy EP-7 before they
+submit it. Lines that need approval go to the approver, and every decision is recorded
+with the policy revision that applied.
+
+**Evidence supporting the recommendation.**
+
+- Version 1.7.1 passes all 263 of its automated tests [E3]. They check the rules as
+  written down; they can't show that no defects remain.
+- Eight employees used it in two rounds of observation, and the problems the first
+  round found were fixed and checked in the second [E4].
+- Sign-in, access rules, and data handling were reviewed, and a backup was restored on
+  purpose [E5] [E6].
+- Over three years, keeping the application with the export is worth $17,860 at the
+  most likely estimates, but the median of 20,000 simulated outcomes is $4,000, and 43%
+  of them lose money [E7] [E8].
+- Without the export, or by buying the product we evaluated, the company loses money in
+  99% and 100% of outcomes [E9].
+
+**Known limitations.** Accounts Payable will keep typing approved lines into the
+accounting system until the export is built. Pilot users sign in with passwords set for
+the pilot, not the company sign-in, so the record shows which account acted, not who
+was holding it [E15].
+
+**Unresolved risks.** Field sales may keep using the spreadsheet; the export may be
+late; only two people know the code; no one decides for an approver who is away; and
+the policy is silent on late claims [E15].
+
+**Pilot participants.** 35 people in field sales and their approvers [E13].
+
+**Scope.** Their expense lines only. Lines already in the spreadsheet are paid as they
+are today. The spreadsheet process stays in place as the way back, and lines already in
+the application are paid from the application. The pilot costs $4,779 of staff time and
+no cash [E11].
+
+**Duration.** Monday, August 2 to Friday, September 24, 2027, with a review on August 27
+[E13].
+
+**Success measures.** An approval recorded for 100% of lines that need one; a median of
+9 days or fewer to payment; 90% of the group's lines in the application by week 6; and
+no more than 6 hours of maintenance a week [E14].
+
+**Monitoring responsibilities.** Elena Vargas checks every payment weekly. Marcus
+Lindqvist reports days to payment and Accounts Payable's minutes. Aisha Rahman times
+approvals and samples explanations. Sam Whitfield reports take-up, Kofi Asante logs
+maintenance, and Hollis Grant watches the service.
+
+**Conditions for stopping the pilot.** Any line that needed approval paid without one,
+or any exposure of employee data, stops it. An outage not restored within one working
+hour pauses it [E6].
+
+**Conditions that would change the recommendation.** Approvers' minutes, maintenance
+hours, and take-up decide the value, about $50,000 each [E10]. We will recommend the
+rollout only if every target is met and the simulation, re-run with the pilot's
+measurements, gives less than a 25% chance of a loss [E16].
+
+**Exact application version.** Version 1.7.1, released July 9, 2027, as tested in
+staging [E3].</code></pre>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Stakeholder Decision
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>July 28–29 (fictional).</strong></p>
+<ol type="1">
+<li><strong>Controls (Elena Vargas, July 28):</strong> the memo states what the pilot record does not prove (pilot passwords show which account acted, not who held it) and keeps the stop conditions; with those, Elena accepts the pilot’s controls.</li>
+<li><strong>Accounts Payable (Marcus Lindqvist, July 28):</strong> confirms the pilot changes the chasing but does not change the typing until v1.8.</li>
+<li><strong>Participants (Jun Park, July 28):</strong> asked what happens to lines already in the spreadsheet. They are paid as they are today, and the participants’ note and the memo now say so: the spreadsheet process stays as the way back, and lines already in the application are paid from the application.</li>
+<li><strong>The pilot (leadership team, July 29):</strong> approved as recommended: field sales, August 2 to September 24, on the memo’s conditions. Leadership asked what the company loses if the pilot stops in September (the pilot’s $4,779 of staff time, and the export’s hours) and why it should not buy a product (decision record 1).</li>
+<li><strong>The rollout decision (leadership team, July 29):</strong> the September 30 go/no-go comes back to leadership, with the pilot’s measurements and the simulation re-run on them.</li>
+<li><strong>Documents (Sam Whitfield, July 29):</strong> the handoff and the decision records go into the repository; Sam sends the dashboard to leadership each Monday from August 9.</li>
+</ol>
+</div>
+</div>
+<p>Sam’s prediction was right, and the reader’s was wrong, since nobody asked about return on investment.</p>
+<p>The decision behind the largest objection, why not buy, is recorded so that nobody has to reconstruct it:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch20/decisions/0001-build-not-buy.md</strong></pre>
+</div>
+<pre class="text" data-filename="examples/ch20/decisions/0001-build-not-buy.md"><code># 1. Build, not buy, for the pilot
+
+## Status
+
+Accepted July 21, 2027 (Renée Okafor and Sam Whitfield). Kestrel Ridge Outfitters and
+Product P are fictional.
+
+## Context
+
+Renée asked in March whether the company should buy a product instead. Product P, the
+lower of two quotes, costs $8.50 per user a month and $12,000 to put in place. At its
+demonstration on July 15 it converted card lines at the statement's exchange rate, not
+EP-7's rate for the line's date; its approval record showed who approved and when, but
+not which revision of the policy applied, which internal audit requires; and its data
+would live in the vendor's cloud. Over three years it loses money in every simulated
+outcome, mostly because its subscription is cash. Keeping the application, with the
+export, has a median of $4,000 and loses money in 43% of outcomes.
+
+## Decision
+
+We keep building the application for the pilot, and we don't buy Product P.
+
+## Consequences
+
+- The company keeps the knowledge of the code, and the risk that only two people have
+  it (R-13). The handoff is the first answer to that risk.
+- Maintenance comes out of IT's hours, about 200 a year by Kofi Asante's estimate.
+- We revisit buying if maintenance passes 30 hours a month for two months in a row, or
+  if neither Kofi nor the reader can maintain the application.</code></pre>
+</div>
+<p>And the handoff, as Hollis tested it:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch20/HANDOFF.md</strong></pre>
+</div>
+<pre class="text" data-filename="examples/ch20/HANDOFF.md"><code># Handoff: Kestrel Ridge expense application (fictional), v1.7.1
+
+For a developer who will maintain the application and hasn't seen it before. Written
+July 28, 2027 by Kofi Asante and the reader, and tested the same day by Hollis Grant,
+who set the application up from it on a laptop. It goes at the repository's root.
+
+## What it does
+
+Employees check each expense line against policy EP-7 before they submit it. Lines that
+need approval go to the approver, and every decision is recorded with the policy
+revision that applied. A pilot with field sales runs August 2 to September 24, 2027.
+
+## Version
+
+v1.7.1, released July 9, 2027. `CHANGELOG.md` lists every release. `VERSION` in
+`expense_app/web_app.py` is what the health check reports.
+
+## Set it up and test it
+
+Python 3.12, from the repository's root. Install in two steps: `requirements.txt` pins
+each package by its hash, and pip then asks for a hash on every line it installs.
+
+    python -m pip install --require-hashes -r requirements.txt
+    python -m pip install -r requirements-dev.txt
+    python -m pytest -q          # 263 tests, under a minute
+    ruff check . &amp;&amp; ruff format --check .
+
+The server needs the settings `expense_app/config.py` lists; `RUNBOOK.md` says where
+they are kept. Then run `python -m expense_app.serve`.
+
+## Where things are
+
+- `expense_app/policy.py`: EP-7's rules. Renée Okafor decides what they mean.
+- `policies/`: one file for each revision of EP-7, the policy's whole history.
+- `expense_app/services.py`: the one path every page and command takes to a decision.
+- `expense_app/storage.py` and `expense_app/migrations.py`: the records and their
+  tables.
+- `expense_app/web_app.py`, `expense_app/web_pages.py`, `expense_app/approver_pages.py`:
+  the pages.
+- `expense_app/accounts.py`, `expense_app/limits.py`, `expense_app/access.py`: sign-in,
+  the limit on failed sign-ins, and who may do what.
+- `expense_app/explain.py`: explanations for approvers, checked before anyone sees them.
+- `expense_app/nightly_import.py` and `expense_app/rates.py`: the card feed and exchange
+  rates.
+- `RUNBOOK.md`: deploying, backups, and what to do when something fails.
+- `Dockerfile` and `.github/workflows/release.yml`: how a release is built.
+- `decisions/`: why things are as they are (0001 build, not buy; 0002 the export before
+  rollout).
+
+## Rules that are easy to break
+
+- Money is `Decimal`, never `float`.
+- A change to the policy is a new file in `policies/`, never an edit to an old one:
+  every approval records the revision that applied, so the old files are evidence.
+- An expense's dates are dates at headquarters (America/Denver), whatever the server's
+  clock says.
+- The rules decide. An explanation never does, and one that fails a check is replaced by
+  the template.
+- No personal data in logs. Company data goes only into tools the company has approved
+  (Hollis Grant and Elena Vargas, June 18).
+
+## Open questions and known limits
+
+- No export yet: Accounts Payable types approved lines (US-4, planned as v1.8; R-12).
+- Pilot passwords, not the company sign-in (R-3).
+- No one decides for an approver who is away (R-8; Renée Okafor).
+- Rule 7.6 says nothing about late claims (Renée Okafor).
+- One server (R-9); a restore can lose up to an hour of typed lines (R-10).
+- Card lines as drafts to confirm waits for the pilot's count of card and typed lines.
+
+## Who to ask
+
+What a rule means: Renée Okafor. The audit record: Elena Vargas. Accounts Payable:
+Marcus Lindqvist. Servers, settings, and backups: Hollis Grant. The code: Kofi Asante.</code></pre>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Pilot Checkpoint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Established so far:</strong> decided rules with single owners; durable storage; reviewed, versioned changes; one path through the rules for every interface; a test plan with oracles; a repair process; evidence that employees can record common lines correctly; checked explanations with a template fallback; sign-in and tested access rules; a release running in staging with backups, monitoring, and a runbook; a value analysis with every figure owned; and now a recommendation that leads with the decision, traces every number to evidence, states its limits, and was accepted by leadership, with a handoff that a newcomer has followed.</p>
+<p><strong>Not yet established:</strong> everything the pilot will measure; whether the export works (v1.8); who decides for an approver who is away, and what happens to late claims. These lie beyond the case: the pilot starts on August 2, after the book’s last decision.</p>
+<p><strong>Recommendation at this stage:</strong> proceed with the limited pilot on Monday, August 2, on the memo’s conditions.</p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2" data-number="20.9">
+<h2 data-number="20.9" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">20.9</span> Chapter Summary</h2>
+<p>In this chapter, Sam’s question turned a correct report into a usable one. The team wrote for five audiences from one set of evidence, and each piece leads with what its reader had to decide or do. Every number in the memo cites a row of an evidence register, and a short program checks that each one appears in the evidence it cites. The program found three of an assistant’s problems, and people found the rest, including the most serious. The memo states its warrants, its limits, and its uncertainty where readers will see them. Leadership’s chart draws from the analysis itself, and the dashboard was designed before any results. Decision records keep the reasons for the largest decisions. The handoff was tested twice, first by code, against the repository, and then by a newcomer, who found two problems that code could not. Finally, leadership approved the pilot and asked to make the rollout decision itself.</p>
+<p>The Kestrel Ridge case ends here, before the pilot’s first result. However, the method does not depend on the case. In Chapter 21 we give you three organizations whose problems nobody has analyzed for you, and we ask you to carry one of them the whole way.</p>
+<p><strong>Key takeaways</strong></p>
+<ul>
+<li>Write for one primary reader, and start with what that reader must decide or do.</li>
+<li>A claim needs grounds and a warrant. Say what the grounds do not show.</li>
+<li>Report ranges, limits, and failures where readers will meet them.</li>
+<li>A chart should state one message in its title, and not depend on color.</li>
+<li>Trace every number to evidence, and let code check what code can.</li>
+<li>Treat documentation like code: give it an owner, and test it.</li>
+<li>Record significant decisions with their reasons.</li>
+<li>The people who sign a recommendation own every claim in it.</li>
+</ul>
+<p><strong>Key terms:</strong> audience analysis · claim · dashboard · decision record · demonstration · evidence register · grounds · negative lookbehind · plain language · pyramid principle · qualifier · rebuttal · small multiples · technical handoff · warrant</p>
+</section>
+<section id="exercises" class="level2" data-number="20.10">
+<h2 data-number="20.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">20.10</span> Exercises</h2>
+<p>Attempt every exercise without an AI assistant except those under <em>AI-assisted development</em>. Once you have an answer of your own, you may ask an assistant to challenge it.</p>
+<section id="conceptual-review" class="level3" data-number="20.10.1">
+<h3 data-number="20.10.1" class="anchored" data-anchor-id="conceptual-review"><span class="header-section-number">20.10.1</span> Conceptual review</h3>
+<ol type="1">
+<li>Why did the reader’s chronological draft fail leadership even though every figure in it was correct?</li>
+<li>For the claim “v1.7.1 is ready for a limited pilot,” name the grounds, the warrant, a qualifier, and a rebuttal.</li>
+<li>Which parts of the handoff are how-to, which are reference, and which are explanation?</li>
+<li>Why was the dashboard designed before any pilot results existed?</li>
+</ol>
+</section>
+<section id="critical-thinking" class="level3" data-number="20.10.2">
+<h3 data-number="20.10.2" class="anchored" data-anchor-id="critical-thinking"><span class="header-section-number">20.10.2</span> Critical thinking</h3>
+<ol type="1">
+<li>Theo Brandt argues that the memo’s limits and risks make the team look unsure, and that leadership wants confidence. Answer him, using this chapter’s sources.</li>
+<li>Write a sentence that passes <code class="nobreak">check_memo.py</code> and is false. What does your sentence show about the check, and who or what would catch it?</li>
+</ol>
+</section>
+<section id="applied-business-exercises" class="level3" data-number="20.10.3">
+<h3 data-number="20.10.3" class="anchored" data-anchor-id="applied-business-exercises"><span class="header-section-number">20.10.3</span> Applied business exercises</h3>
+<ol type="1">
+<li><strong>Brightwater Staffing (fictional)</strong> has built a leave-request application for its 600 employees. Write the first paragraph of a pilot recommendation for its chief operating officer, and a one-paragraph version for the payroll team, from the same three findings: requests are decided in 2 days instead of 6; two of nine managers did not use it; and the payroll export failed once in four weeks.</li>
+<li><strong>Cedar Point Dental Group (fictional)</strong> will decide whether to keep an appointment-reminder tool after a trial in two of its five clinics. Design a dashboard of no more than four measures: for each, write the baseline, the target, the owner, and the chart’s title.</li>
+<li><strong>Plan a demonstration</strong> of your own application for the people who will decide about it, in no more than five minutes: what you will show and in what order, on which environment and with what data, the refusal or failure you will show beside a success, and how you will rehearse. Then say who should sign the recommendation it supports, and what signing commits them to when an assistant drafted part of it.</li>
+</ol>
+</section>
+<section id="code-reading" class="level3" data-number="20.10.4">
+<h3 data-number="20.10.4" class="anchored" data-anchor-id="code-reading"><span class="header-section-number">20.10.4</span> Code reading</h3>
+<p>Read <code class="nobreak">check_memo.py</code>. What does <code class="nobreak">sentences</code> return for a bullet that spans two lines and contains two sentences? Why does <code class="nobreak">numbers</code> remove the tags before it looks for numbers, and what would it report for <code class="nobreak">[E12]</code> if it did not?</p>
+</section>
+<section id="ai-assisted-development" class="level3" data-number="20.10.5">
+<h3 data-number="20.10.5" class="anchored" data-anchor-id="ai-assisted-development"><span class="header-section-number">20.10.5</span> AI-assisted development</h3>
+<p>Give an assistant the team’s memo and evidence register, and ask it to write the version for Jun and the field-sales participants. Check every number with <code class="nobreak">check_memo.py</code>, and check every claim against the register yourself. Record the tool, the date, what you shared, and what you changed.</p>
+</section>
+<section id="verification" class="level3" data-number="20.10.6">
+<h3 data-number="20.10.6" class="anchored" data-anchor-id="verification"><span class="header-section-number">20.10.6</span> Verification</h3>
+<p>In a copy of <code class="nobreak">examples/ch20</code>, make one change at a time and predict which tests fail before running them: (a) remove the lookbehind from <code class="nobreak">NUMBER</code>; (b) in <code class="nobreak">problems</code>, collect <code class="nobreak">supported</code> from every row of the register instead of the rows the sentence cites; (c) in <code class="nobreak">numbers</code>, return <code class="nobreak">found</code> without removing repeated numbers. One change passes every test. Is it a defect? If it is, write the test that states the rule; if it is not, say why no test is needed.</p>
+</section>
+<section id="independent-programming" class="level3" data-number="20.10.7">
+<h3 data-number="20.10.7" class="anchored" data-anchor-id="independent-programming"><span class="header-section-number">20.10.7</span> Independent programming</h3>
+<p>Write a function <code>change_sentence(measure, before, after)</code> that returns a sentence such as “Median days to reimburse fell 47 percent, from 17 to 9.” Predict what it should do when nothing changed and when <code class="nobreak">before</code> is zero. Then write and test it, and explain why the sentence includes both values as well as the percentage.</p>
+</section>
+<section id="creative-and-ethical-reasoning" class="level3" data-number="20.10.8">
+<h3 data-number="20.10.8" class="anchored" data-anchor-id="creative-and-ethical-reasoning"><span class="header-section-number">20.10.8</span> Creative and ethical reasoning</h3>
+<ol type="1">
+<li><strong>Creative.</strong> Present the same recommendation with no slides and no memo: one page, one drawing, or one object on the table. What does that form make clearer, and what does it lose?</li>
+<li><strong>Ethics.</strong> Leadership approves the pilot after misreading one of your numbers in its favor. You notice on the way out of the room. What do you do, and when?</li>
+</ol>
+</section>
+<section id="communication-and-reflection" class="level3" data-number="20.10.9">
+<h3 data-number="20.10.9" class="anchored" data-anchor-id="communication-and-reflection"><span class="header-section-number">20.10.9</span> Communication and reflection</h3>
+<ol type="1">
+<li><strong>Communication.</strong> Write the same finding, “43 percent of simulated outcomes lose money,” for leadership, for Marcus, and for Jun.&nbsp;Decide whether one of them does not need it at all.</li>
+<li><strong>Reflection.</strong> Reread something you wrote to persuade someone. Mark each claim that had evidence behind it. What would you take out now?</li>
+</ol>
+</section>
+</section>
+<section id="portfolio-deliverable" class="level2" data-number="20.11">
+<h2 data-number="20.11" class="anchored" data-anchor-id="portfolio-deliverable"><span class="header-section-number">20.11</span> Portfolio Deliverable</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Portfolio Evidence · Chapter 20
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Submit the communication package for your application:</p>
+<ol type="1">
+<li>A pilot recommendation memo with every element of the template, leading with the decision.</li>
+<li>An evidence register, with each figure’s source, and a check that every number in the memo traces to it.</li>
+<li>One chart for decision makers whose title states its message, and a dashboard design with baselines and targets.</li>
+<li>A technical handoff and at least one decision record, with a test that checks the handoff against your code.</li>
+<li>Two short versions of the findings for two other audiences, each leading with what that reader must do.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="chapter-references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="chapter-references">Chapter References</h2>
+<p>Analysis Function Central Team. (2022, May 19). <em>Data visualisation: Charts</em>. Government Analysis Function. <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/" class="uri">https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/</a></p>
+<p>Association for Computing Machinery. (2018). <em>ACM code of ethics and professional conduct</em>. <a href="https://www.acm.org/code-of-ethics" class="uri">https://www.acm.org/code-of-ethics</a></p>
+<p>BCS, The Chartered Institute for IT. (n.d.). <em>BCS code of conduct</em>. Retrieved December 15, 2026, from <a href="https://www.bcs.org/membership-and-registrations/become-a-member/bcs-code-of-conduct/" class="uri">https://www.bcs.org/membership-and-registrations/become-a-member/bcs-code-of-conduct/</a></p>
+<p>Booth, W. C., Colomb, G. G., Williams, J. M., Bizup, J., &amp; FitzGerald, W. T. (2024). <em>The craft of research</em> (5th ed.). University of Chicago Press.</p>
+<p>Data Quality Hub. (2018, December 17). <em>Communicating quality, uncertainty and change</em>. Government Analysis Function. <a href="https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/" class="uri">https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/</a></p>
+<p><em>Diátaxis</em>. (n.d.). Retrieved December 16, 2026, from <a href="https://diataxis.fr/" class="uri">https://diataxis.fr/</a></p>
+<p>Digital.gov. (n.d.-a). <em>Organize the information</em>. Plain language guide series. Retrieved December 16, 2026, from <a href="https://digital.gov/guides/plain-language/principles/organize" class="uri">https://digital.gov/guides/plain-language/principles/organize</a></p>
+<p>Digital.gov. (n.d.-b). <em>Write for the reader</em>. Plain language guide series. Retrieved December 16, 2026, from <a href="https://digital.gov/guides/plain-language/principles/write-for-reader" class="uri">https://digital.gov/guides/plain-language/principles/write-for-reader</a></p>
+<p>Dijkstra, E. W. (1972). <em>The humble programmer (EWD 340)</em>. E. W. Dijkstra Archive, University of Texas at Austin. <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html" class="uri">https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html</a></p>
+<p>Facione, P. A. (1990). <em>Critical thinking: A statement of expert consensus for purposes of educational assessment and instruction. Research findings and recommendations</em> (ERIC Document Reproduction Service No.&nbsp;ED315423). American Philosophical Association. <a href="https://eric.ed.gov/?id=ED315423" class="uri">https://eric.ed.gov/?id=ED315423</a></p>
+<p>GitHub. (n.d.). <em>About the repository README file</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" class="uri">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes</a></p>
+<p>Government Digital Service. (2017, December 5). <em>How to set performance metrics for your service</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service" class="uri">https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service</a></p>
+<p>Government Digital Service. (2026, March 31). <em>Agile tools and techniques</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/agile-delivery/agile-tools-techniques" class="uri">https://www.gov.uk/service-manual/agile-delivery/agile-tools-techniques</a></p>
+<p>Institute of Electrical and Electronics Engineers. (2020). <em>IEEE code of ethics</em>. <a href="https://www.ieee.org/content/dam/ieee-org/ieee/web/org/about/corporate/ieee-code-of-ethics.pdf" class="uri">https://www.ieee.org/content/dam/ieee-org/ieee/web/org/about/corporate/ieee-code-of-ethics.pdf</a></p>
+<p>Manshreck, T. (2020). Documentation. In T. Winters, T. Manshreck, &amp; H. Wright (Eds.), <em>Software engineering at Google: Lessons learned from programming over time</em> (Chapter 10). O’Reilly Media. <a href="https://abseil.io/resources/swe-book/html/ch10.html" class="uri">https://abseil.io/resources/swe-book/html/ch10.html</a></p>
+<p>Minto, B. (n.d.). <em>The Minto Pyramid Principle</em>. Retrieved December 16, 2026, from <a href="https://barbaraminto.com/" class="uri">https://barbaraminto.com/</a></p>
+<p>Nygard, M. (2011, November 15). <em>Documenting architecture decisions</em>. Cognitect Blog. <a href="https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions" class="uri">https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions</a></p>
+<p>Python Software Foundation. (2026a). <em><span class="nocase">csv</span>: CSV file reading and writing</em>. The Python standard library (Python 3.12 documentation). <a href="https://docs.python.org/3.12/library/csv.html" class="uri">https://docs.python.org/3.12/library/csv.html</a></p>
+<p>Python Software Foundation. (2026b). <em><span class="nocase">re</span>: Regular expression operations</em>. The Python standard library (Python 3.12 documentation). <a href="https://docs.python.org/3.12/library/re.html" class="uri">https://docs.python.org/3.12/library/re.html</a></p>
+<p><em>Toulmin argument</em>. (n.d.). Purdue OWL. Retrieved December 16, 2026, from <a href="https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html" class="uri">https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html</a></p>
+</section>
+<section id="further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="further-reading">Further Reading</h2>
+<ul>
+<li>Booth, W. C., Colomb, G. G., Williams, J. M., Bizup, J., &amp; FitzGerald, W. T. (2024). <em>The craft of research</em> (5th ed.). University of Chicago Press. Chapters 6–9 build an argument from claims, reasons, evidence, warrants, and responses to objections, and chapter 16 covers presentations.</li>
+<li>Nygard, M. (2011, November 15). <em>Documenting architecture decisions</em>. Cognitect Blog. Short enough to read in five minutes, and the source of the decision-record format used here.</li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-analysisfunction2022" class="csl-entry" role="listitem">
+Analysis Function Central Team. (2022, May 19). <em>Data visualisation: <span>Charts</span></em>. Government Analysis Function. <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/">https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/</a>
+</div>
+<div id="ref-acm2018" class="csl-entry" role="listitem">
+Association for Computing Machinery. (2018). <em><span>ACM</span> code of ethics and professional conduct</em>. <a href="https://www.acm.org/code-of-ethics">https://www.acm.org/code-of-ethics</a>
+</div>
+<div id="ref-bcs2026" class="csl-entry" role="listitem">
+BCS, The Chartered Institute for IT. (n.d.). <em><span>BCS</span> code of conduct</em>. Retrieved December 15, 2026, from <a href="https://www.bcs.org/membership-and-registrations/become-a-member/bcs-code-of-conduct/">https://www.bcs.org/membership-and-registrations/become-a-member/bcs-code-of-conduct/</a>
+</div>
+<div id="ref-booth2024" class="csl-entry" role="listitem">
+Booth, W. C., Colomb, G. G., Williams, J. M., Bizup, J., &amp; FitzGerald, W. T. (2024). <em>The craft of research</em> (5th ed.). University of Chicago Press.
+</div>
+<div id="ref-dqhub2018" class="csl-entry" role="listitem">
+Data Quality Hub. (2018, December 17). <em>Communicating quality, uncertainty and change</em>. Government Analysis Function. <a href="https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/">https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/</a>
+</div>
+<div id="ref-diataxis2026" class="csl-entry" role="listitem">
+<em><span>Diátaxis</span></em>. (n.d.). Retrieved December 16, 2026, from <a href="https://diataxis.fr/">https://diataxis.fr/</a>
+</div>
+<div id="ref-digitalgov2026b" class="csl-entry" role="listitem">
+Digital.gov. (n.d.-a). <em>Organize the information</em>. Plain language guide series. Retrieved December 16, 2026, from <a href="https://digital.gov/guides/plain-language/principles/organize">https://digital.gov/guides/plain-language/principles/organize</a>
+</div>
+<div id="ref-digitalgov2026a" class="csl-entry" role="listitem">
+Digital.gov. (n.d.-b). <em>Write for the reader</em>. Plain language guide series. Retrieved December 16, 2026, from <a href="https://digital.gov/guides/plain-language/principles/write-for-reader">https://digital.gov/guides/plain-language/principles/write-for-reader</a>
+</div>
+<div id="ref-dijkstra1972" class="csl-entry" role="listitem">
+Dijkstra, E. W. (1972). <em>The humble programmer (<span>EWD</span> 340)</em>. E. W. Dijkstra Archive, University of Texas at Austin. <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html">https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html</a>
+</div>
+<div id="ref-facione1990" class="csl-entry" role="listitem">
+Facione, P. A. (1990). <em>Critical thinking: A statement of expert consensus for purposes of educational assessment and instruction. Research findings and recommendations</em> (ERIC Document Reproduction Service No. ED315423). American Philosophical Association. <a href="https://eric.ed.gov/?id=ED315423">https://eric.ed.gov/?id=ED315423</a>
+</div>
+<div id="ref-github2026j" class="csl-entry" role="listitem">
+GitHub. (n.d.). <em>About the repository <span>README</span> file</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes</a>
+</div>
+<div id="ref-govuk2017" class="csl-entry" role="listitem">
+Government Digital Service. (2017, December 5). <em>How to set performance metrics for your service</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service">https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service</a>
+</div>
+<div id="ref-govuk2026b" class="csl-entry" role="listitem">
+Government Digital Service. (2026, March 31). <em>Agile tools and techniques</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/agile-delivery/agile-tools-techniques">https://www.gov.uk/service-manual/agile-delivery/agile-tools-techniques</a>
+</div>
+<div id="ref-ieee2020" class="csl-entry" role="listitem">
+Institute of Electrical and Electronics Engineers. (2020). <em><span>IEEE</span> code of ethics</em>. <a href="https://www.ieee.org/content/dam/ieee-org/ieee/web/org/about/corporate/ieee-code-of-ethics.pdf">https://www.ieee.org/content/dam/ieee-org/ieee/web/org/about/corporate/ieee-code-of-ethics.pdf</a>
+</div>
+<div id="ref-manshreck2020b" class="csl-entry" role="listitem">
+Manshreck, T. (2020). Documentation. In T. Winters, T. Manshreck, &amp; H. Wright (Eds.), <em>Software engineering at <span>Google</span>: Lessons learned from programming over time</em> (Chapter 10). O’Reilly Media. <a href="https://abseil.io/resources/swe-book/html/ch10.html">https://abseil.io/resources/swe-book/html/ch10.html</a>
+</div>
+<div id="ref-minto2026" class="csl-entry" role="listitem">
+Minto, B. (n.d.). <em>The <span>Minto Pyramid Principle</span></em>. Retrieved December 16, 2026, from <a href="https://barbaraminto.com/">https://barbaraminto.com/</a>
+</div>
+<div id="ref-nygard2011" class="csl-entry" role="listitem">
+Nygard, M. (2011, November 15). <em>Documenting architecture decisions</em>. Cognitect Blog. <a href="https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions">https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions</a>
+</div>
+<div id="ref-pythondocs2026e" class="csl-entry" role="listitem">
+Python Software Foundation. (2026a). <em><span class="nocase">csv</span>: <span>CSV</span> file reading and writing</em>. The <span>Python</span> standard library (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/csv.html">https://docs.python.org/3.12/library/csv.html</a>
+</div>
+<div id="ref-pythondocs2026af" class="csl-entry" role="listitem">
+Python Software Foundation. (2026b). <em><span class="nocase">re</span>: Regular expression operations</em>. The <span>Python</span> standard library (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/re.html">https://docs.python.org/3.12/library/re.html</a>
+</div>
+<div id="ref-purdueowl2026" class="csl-entry" role="listitem">
+<em>Toulmin argument</em>. (n.d.). Purdue <span>OWL</span>. Retrieved December 16, 2026, from <a href="https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html">https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html</a>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/business-app-dev\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/19-business-value-readiness.html" class="pagination-link" aria-label="Business Value and Application Readiness">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/21-capstone.html" class="pagination-link" aria-label="Capstone: Developing an AI-Augmented Business Application">
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Capstone: Developing an AI-Augmented Business Application</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

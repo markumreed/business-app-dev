@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+
+<title>Appendix E — APIs, HTTP, and JSON Reference – Business Application Development in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appendices/f-prompting.html" rel="next">
+<link href="../appendices/d-sql.html" rel="prev">
+<link href="../web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../web/web.css">
+<meta property="og:title" content="Appendix E — APIs, HTTP, and JSON Reference – Business Application Development in the Age of AI">
+<meta property="og:description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+<meta property="og:site_name" content="Business Application Development in the Age of AI">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Business Application Development in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/python-for-business/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Python for Business</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/a-python.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendices/e-apis-json.html"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">APIs, HTTP, and JSON Reference</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I · Foundations of AI-Augmented Development</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-business-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-development-environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Modern Development Environment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-reading-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Computational Thinking and Reading Code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-working-with-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II · Understanding and Modeling the Business</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">From Business Problems to Requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-rules-and-workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-object-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Object-Oriented Business Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-data-and-persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Business Data and Persistence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III · Building and Managing Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ai-assisted-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AI-Assisted Application Development</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-version-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Version Control and Development Evidence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-architecture-and-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Application Architecture and Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-changing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Managing Changing Requirements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV · Evaluating Business Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-testing-and-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Testing and Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-debugging-and-defect-investigation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Debugging and Defect Investigation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-human-centered-application-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Human-Centered Application Design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-generative-ai-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Applications Powered by Generative AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-security-privacy-responsible-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Security, Privacy, and Responsible AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V · Delivering Business Value</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-deploying-operating-maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Deploying, Operating, and Maintaining Applications</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-business-value-readiness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-communicating-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Capstone: Developing an AI-Augmented Business Application</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-oop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Object-Oriented Programming Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-git.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Git and GitHub Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">SQL and Database Fundamentals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-apis-json.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">APIs, HTTP, and JSON Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">AI Prompting and Context Engineering Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-requirements-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Requirements and Business Rule Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-testing-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Testing and Defect Reporting Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-documentation-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">AI Logs and Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-appe-exchange" id="toc-sec-appe-exchange" class="nav-link active" data-scroll-target="#sec-appe-exchange"><span class="header-section-number">E.1</span> One Exchange, Line by Line</a></li>
+  <li><a href="#sec-appe-api" id="toc-sec-appe-api" class="nav-link" data-scroll-target="#sec-appe-api"><span class="header-section-number">E.2</span> The Practice API</a></li>
+  <li><a href="#sec-appe-methods" id="toc-sec-appe-methods" class="nav-link" data-scroll-target="#sec-appe-methods"><span class="header-section-number">E.3</span> Methods: Safe and Idempotent</a></li>
+  <li><a href="#sec-appe-status" id="toc-sec-appe-status" class="nav-link" data-scroll-target="#sec-appe-status"><span class="header-section-number">E.4</span> Status Codes</a></li>
+  <li><a href="#sec-appe-json" id="toc-sec-appe-json" class="nav-link" data-scroll-target="#sec-appe-json"><span class="header-section-number">E.5</span> JSON</a></li>
+  <li><a href="#sec-appe-schema" id="toc-sec-appe-schema" class="nav-link" data-scroll-target="#sec-appe-schema"><span class="header-section-number">E.6</span> JSON Schema</a></li>
+  <li><a href="#sec-appe-keys" id="toc-sec-appe-keys" class="nav-link" data-scroll-target="#sec-appe-keys"><span class="header-section-number">E.7</span> API Keys</a></li>
+  <li><a href="#sec-appe-failures" id="toc-sec-appe-failures" class="nav-link" data-scroll-target="#sec-appe-failures"><span class="header-section-number">E.8</span> Handling Responses and Failures</a></li>
+  <li><a href="#sec-appe-openapi" id="toc-sec-appe-openapi" class="nav-link" data-scroll-target="#sec-appe-openapi"><span class="header-section-number">E.9</span> Describing an API</a></li>
+  <li><a href="#appendix-references" id="toc-appendix-references" class="nav-link" data-scroll-target="#appendix-references">Appendix References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/a-python.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendices/e-apis-json.html"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">APIs, HTTP, and JSON Reference</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-appe" class="quarto-section-identifier">Appendix E — APIs, HTTP, and JSON Reference</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This appendix is a reference for the HTTP, JSON, and API ideas the book uses. Chapter 11 teaches them through Kestrel Ridge Outfitters’ exchange-rate client (the book’s fictional case), and Chapter 17 adds sign-in and access rules. Here we restate each idea briefly and show it with a practice API for draft expense lines.</p>
+<p>The practice API is in <code class="nobreak">examples/appe</code>. Like Chapter 11’s stand-in for the bank, it runs over real HTTP on this computer, on a free local port, so the examples need no network. The client uses only Python’s standard library. The schema check uses the <code class="nobreak">jsonschema</code> package (4.26.0, pinned with the book’s other packages).</p>
+<section id="sec-appe-exchange" class="level2" data-number="E.1">
+<h2 data-number="E.1" class="anchored" data-anchor-id="sec-appe-exchange"><span class="header-section-number">E.1</span> One Exchange, Line by Line</h2>
+<p>HTTP “is a client-server protocol,” which means that the client sends a request, and the server sends back a response <span class="citation" data-cites="mdn2026a">(<a href="../references.html#ref-mdn2026a" role="doc-biblioref">Mozilla, n.d.-c</a>)</span>. <code class="nobreak">exchange.py</code> sends one request to the practice API and prints both halves:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/appe/exchange.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="examples/appe/exchange.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""One request and its response, as they crossed HTTP (Appendix E; fictional).</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">The request is shown as the server received it; the response as the client received</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">it. The key and the response's Date and Server headers are left out.</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.request <span class="im">import</span> Request, urlopen</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> practice_api <span class="im">import</span> KEY, Drafts, running</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>LINE <span class="op">=</span> {</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"employee_id"</span>: <span class="st">"E-121"</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"category"</span>: <span class="st">"meals"</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"amount"</span>: <span class="st">"38.50"</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"currency"</span>: <span class="st">"USD"</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>drafts <span class="op">=</span> Drafts()</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> running(drafts) <span class="im">as</span> url:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    request <span class="op">=</span> Request(</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>url<span class="sc">}</span><span class="ss">/v1/drafts"</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        data<span class="op">=</span>json.dumps(LINE).encode(<span class="st">"utf-8"</span>),</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        headers<span class="op">=</span>{</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Accept"</span>: <span class="st">"application/json"</span>,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Content-Type"</span>: <span class="st">"application/json"</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Authorization"</span>: <span class="ss">f"Bearer </span><span class="sc">{</span>KEY<span class="sc">}</span><span class="ss">"</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        },</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        method<span class="op">=</span><span class="st">"POST"</span>,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> urlopen(request, timeout<span class="op">=</span><span class="fl">5.0</span>) <span class="im">as</span> response:</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        status, reason <span class="op">=</span> response.status, response.reason</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>        received <span class="op">=</span> {</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>            name: response.headers[name] <span class="cf">for</span> name <span class="kw">in</span> (<span class="st">"Content-Type"</span>, <span class="st">"Content-Length"</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        text <span class="op">=</span> response.read().decode(<span class="st">"utf-8"</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>request_line, headers, raw <span class="op">=</span> drafts.received[<span class="dv">0</span>]</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Request, as the server received it:"</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>request_line<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> (<span class="st">"Accept"</span>, <span class="st">"Content-Type"</span>, <span class="st">"Content-Length"</span>):</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>headers[name]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"  Authorization: Bearer ****"</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>raw<span class="sc">.</span>decode(<span class="st">'utf-8'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Response, as the client received it:"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>status<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>reason<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, value <span class="kw">in</span> received.items():</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> text.splitlines():</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>line<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/appe/exchange.py"><code>Request, as the server received it:
+  POST /v1/drafts HTTP/1.1
+  Accept: application/json
+  Content-Type: application/json
+  Content-Length: 83
+  Authorization: Bearer ****
+  {"employee_id": "E-121", "category": "meals", "amount": "38.50", "currency": "USD"}
+Response, as the client received it:
+  201 Created
+  Content-Type: application/json
+  Content-Length: 110
+  {
+    "id": "D-001",
+    "employee_id": "E-121",
+    "category": "meals",
+    "amount": "38.50",
+    "currency": "USD"
+  }</code></pre>
+<p>The request:</p>
+<ul>
+<li><strong>The request line</strong> gives the method (<code class="nobreak">POST</code>), the path (<code class="nobreak">/v1/drafts</code>), and the protocol version.</li>
+<li><strong>Headers</strong> describe the request. <code class="nobreak">Accept</code> says what kind of answer the client wants. <code class="nobreak">Content-Type</code> and <code class="nobreak">Content-Length</code> describe the body. <code class="nobreak">Authorization</code> carries the API key (<a href="#sec-appe-keys" class="quarto-xref"><span>Section E.7</span></a>).</li>
+<li><strong>The body</strong> is the draft line, as JSON text.</li>
+</ul>
+<p>The response carries “a status code, indicating if the request was successful or not, and why,” plus headers and usually a body <span class="citation" data-cites="mdn2026a">(<a href="../references.html#ref-mdn2026a" role="doc-biblioref">Mozilla, n.d.-c</a>)</span>. Here, <code>201 Created</code> says the draft was stored. The body is the stored draft, with the ID the server gave it, <code class="nobreak">D-001</code>. <code class="nobreak">Content-Length</code> is the body’s size in bytes, which a test checks.</p>
+</section>
+<section id="sec-appe-api" class="level2" data-number="E.2">
+<h2 data-number="E.2" class="anchored" data-anchor-id="sec-appe-api"><span class="header-section-number">E.2</span> The Practice API</h2>
+<p>The server keeps draft lines in memory and answers five kinds of request. Reading its <code class="nobreak">handle</code> method shows how an API turns business rules into status codes:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/appe/practice_api.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="examples/appe/practice_api.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""A practice API for draft expense lines, served over real HTTP on this computer</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">(Appendix E; Kestrel Ridge Outfitters, fictional).</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">Like Chapter 11's fake bank, it runs on a free local port, so the examples need no</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">network. A draft is checked against draft_line.schema.json before it is stored.</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> threading</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections.abc <span class="im">import</span> Iterator</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> contextlib <span class="im">import</span> contextmanager</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> http.server <span class="im">import</span> BaseHTTPRequestHandler, ThreadingHTTPServer</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> jsonschema <span class="im">import</span> Draft202012Validator</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>SCHEMA <span class="op">=</span> json.loads(Path(<span class="va">__file__</span>).with_name(<span class="st">"draft_line.schema.json"</span>).read_text())</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>VALIDATOR <span class="op">=</span> Draft202012Validator(SCHEMA)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>KEY <span class="op">=</span> <span class="st">"practice-key-not-a-secret"</span>  <span class="co"># only this practice server accepts it</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Drafts:</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The server's state: draft lines by ID."""</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.lines: <span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">dict</span>] <span class="op">=</span> {}</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.issued <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.received: <span class="bu">list</span>[</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>            <span class="bu">tuple</span>[<span class="bu">str</span>, <span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">str</span>], <span class="bu">bytes</span>]</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        ] <span class="op">=</span> []  <span class="co"># line, headers, body</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> handle(<span class="va">self</span>, method: <span class="bu">str</span>, path: <span class="bu">str</span>, auth: <span class="bu">str</span> <span class="op">|</span> <span class="va">None</span>, raw: <span class="bu">bytes</span>):</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""Answer one request: return (status, body as a dict)."""</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> auth <span class="op">!=</span> <span class="ss">f"Bearer </span><span class="sc">{</span>KEY<span class="sc">}</span><span class="ss">"</span>:</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="dv">401</span>, {<span class="st">"error"</span>: <span class="st">"missing or invalid API key"</span>}</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>        parts <span class="op">=</span> path.strip(<span class="st">"/"</span>).split(<span class="st">"/"</span>)  <span class="co"># ["v1", "drafts"] or ["v1", "drafts", ID]</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> parts[:<span class="dv">2</span>] <span class="op">!=</span> [<span class="st">"v1"</span>, <span class="st">"drafts"</span>] <span class="kw">or</span> <span class="bu">len</span>(parts) <span class="op">&gt;</span> <span class="dv">3</span>:</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="dv">404</span>, {<span class="st">"error"</span>: <span class="st">"no such resource"</span>}</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>        line_id <span class="op">=</span> parts[<span class="dv">2</span>] <span class="cf">if</span> <span class="bu">len</span>(parts) <span class="op">==</span> <span class="dv">3</span> <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> method <span class="op">==</span> <span class="st">"GET"</span>:  <span class="co"># read: the list of drafts, or one draft</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> line_id <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> <span class="dv">200</span>, {<span class="st">"drafts"</span>: <span class="bu">sorted</span>(<span class="va">self</span>.lines)}</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> line_id <span class="kw">not</span> <span class="kw">in</span> <span class="va">self</span>.lines:</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> <span class="dv">404</span>, {<span class="st">"error"</span>: <span class="ss">f"no draft </span><span class="sc">{</span>line_id<span class="sc">}</span><span class="ss">"</span>}</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="dv">200</span>, <span class="va">self</span>.lines[line_id]</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>        <span class="co"># write: POST /v1/drafts, or PUT or PATCH /v1/drafts/ID</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (method <span class="op">==</span> <span class="st">"POST"</span>) <span class="op">!=</span> (line_id <span class="kw">is</span> <span class="va">None</span>):</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="dv">404</span>, {<span class="st">"error"</span>: <span class="st">"no such resource"</span>}</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> method <span class="op">==</span> <span class="st">"PATCH"</span> <span class="kw">and</span> line_id <span class="kw">not</span> <span class="kw">in</span> <span class="va">self</span>.lines:</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="dv">404</span>, {<span class="st">"error"</span>: <span class="ss">f"no draft </span><span class="sc">{</span>line_id<span class="sc">}</span><span class="ss">"</span>}</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>            body <span class="op">=</span> json.loads(raw)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>        <span class="cf">except</span> json.JSONDecodeError:</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="dv">400</span>, {<span class="st">"error"</span>: <span class="st">"the body is not JSON"</span>}</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> method <span class="op">==</span> <span class="st">"PATCH"</span> <span class="kw">and</span> <span class="bu">isinstance</span>(body, <span class="bu">dict</span>):</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>            body <span class="op">=</span> {<span class="op">**</span><span class="va">self</span>.lines[line_id], <span class="op">**</span>body}  <span class="co"># merge, then check the whole line</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>            <span class="kw">del</span> body[<span class="st">"id"</span>]</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>        problems <span class="op">=</span> <span class="bu">sorted</span>(error.message <span class="cf">for</span> error <span class="kw">in</span> VALIDATOR.iter_errors(body))</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> problems:</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="dv">400</span>, {<span class="st">"error"</span>: <span class="st">"invalid draft line"</span>, <span class="st">"problems"</span>: problems}</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> method <span class="op">==</span> <span class="st">"POST"</span>:</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.issued <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>            line_id <span class="op">=</span> <span class="ss">f"D-</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>issued<span class="sc">:03d}</span><span class="ss">"</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>        status <span class="op">=</span> <span class="dv">200</span> <span class="cf">if</span> line_id <span class="kw">in</span> <span class="va">self</span>.lines <span class="cf">else</span> <span class="dv">201</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.lines[line_id] <span class="op">=</span> {<span class="st">"id"</span>: line_id, <span class="op">**</span>body}</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> status, <span class="va">self</span>.lines[line_id]</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="at">@contextmanager</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> running(drafts: Drafts) <span class="op">-&gt;</span> Iterator[<span class="bu">str</span>]:</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Serve on a free local port; yield the base URL; stop the server afterward."""</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    <span class="kw">class</span> Handler(BaseHTTPRequestHandler):</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>        <span class="kw">def</span> answer(<span class="va">self</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>            raw <span class="op">=</span> <span class="va">self</span>.rfile.read(<span class="bu">int</span>(<span class="va">self</span>.headers.get(<span class="st">"Content-Length"</span>, <span class="dv">0</span>)))</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>            drafts.received.append((<span class="va">self</span>.requestline, <span class="bu">dict</span>(<span class="va">self</span>.headers), raw))</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>            status, body <span class="op">=</span> drafts.handle(</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>                <span class="va">self</span>.command, <span class="va">self</span>.path, <span class="va">self</span>.headers.get(<span class="st">"Authorization"</span>), raw</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>            )</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>            data <span class="op">=</span> json.dumps(body, indent<span class="op">=</span><span class="dv">2</span>).encode(<span class="st">"utf-8"</span>)</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.send_response(status)</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.send_header(<span class="st">"Content-Type"</span>, <span class="st">"application/json"</span>)</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.send_header(<span class="st">"Content-Length"</span>, <span class="bu">str</span>(<span class="bu">len</span>(data)))</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> status <span class="op">==</span> <span class="dv">401</span>:  <span class="co"># RFC 9110: a 401 names the scheme to use</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>                <span class="va">self</span>.send_header(<span class="st">"WWW-Authenticate"</span>, <span class="st">"Bearer"</span>)</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.end_headers()</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.wfile.write(data)</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>        do_GET <span class="op">=</span> do_POST <span class="op">=</span> do_PUT <span class="op">=</span> do_PATCH <span class="op">=</span> answer</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>        <span class="kw">def</span> log_message(<span class="va">self</span>, <span class="op">*</span>args: <span class="bu">object</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>            <span class="cf">pass</span>  <span class="co"># keep the output to what the examples print</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>    server <span class="op">=</span> ThreadingHTTPServer((<span class="st">"127.0.0.1"</span>, <span class="dv">0</span>), Handler)</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>    thread <span class="op">=</span> threading.Thread(target<span class="op">=</span>server.serve_forever, daemon<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>    thread.start()</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> <span class="ss">f"http://127.0.0.1:</span><span class="sc">{</span>server<span class="sc">.</span>server_port<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>    <span class="cf">finally</span>:</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>        server.shutdown()</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>        server.server_close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The order of the checks is a design decision:</p>
+<ol type="1">
+<li><strong>Authenticate:</strong> no valid key gets nothing, not even a 404.</li>
+<li><strong>Find the resource.</strong></li>
+<li><strong>Parse the body.</strong></li>
+<li><strong>Validate it</strong> against the schema (<a href="#sec-appe-schema" class="quarto-xref"><span>Section E.6</span></a>).</li>
+<li><strong>Store it.</strong></li>
+</ol>
+<p>Every failure stops at its own step with its own status. A draft at <code class="nobreak">/v1/drafts/D-001</code> is a <strong>resource</strong>: “Any information that can be named can be a resource” <span class="citation" data-cites="fielding2000">(<a href="../references.html#ref-fielding2000" role="doc-biblioref">Fielding, 2000</a>)</span>.</p>
+<p>The client wraps <code class="nobreak">urllib.request</code> so that error statuses come back as values, like successes:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/appe/client.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="examples/appe/client.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""A client for the practice API, using only Python's standard library (Appendix E).</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">call() returns the status and the JSON body for any answer, success or error. If no</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">answer comes at all (the server is down, or the timeout passes), urlopen raises</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">URLError or TimeoutError, and the caller decides what to do (Chapter 11).</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.error <span class="im">import</span> HTTPError</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.request <span class="im">import</span> Request, urlopen</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> practice_api <span class="im">import</span> KEY</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> call(</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    base_url: <span class="bu">str</span>, method: <span class="bu">str</span>, path: <span class="bu">str</span>, body: <span class="bu">object</span> <span class="op">=</span> <span class="va">None</span>, key: <span class="bu">str</span> <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> KEY</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">int</span>, <span class="bu">dict</span>]:</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> <span class="va">None</span> <span class="cf">if</span> body <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> json.dumps(body).encode(<span class="st">"utf-8"</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    headers <span class="op">=</span> {<span class="st">"Accept"</span>: <span class="st">"application/json"</span>}</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> data <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        headers[<span class="st">"Content-Type"</span>] <span class="op">=</span> <span class="st">"application/json"</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> key <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>        headers[<span class="st">"Authorization"</span>] <span class="op">=</span> <span class="ss">f"Bearer </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    request <span class="op">=</span> Request(base_url <span class="op">+</span> path, data<span class="op">=</span>data, headers<span class="op">=</span>headers, method<span class="op">=</span>method)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> urlopen(request, timeout<span class="op">=</span><span class="fl">5.0</span>) <span class="im">as</span> response:</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> response.status, json.loads(response.read())</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> HTTPError <span class="im">as</span> error:  <span class="co"># the server answered, with an error status</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> error.code, json.loads(error.read())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="sec-appe-methods" class="level2" data-number="E.3">
+<h2 data-number="E.3" class="anchored" data-anchor-id="sec-appe-methods"><span class="header-section-number">E.3</span> Methods: Safe and Idempotent</h2>
+<p>Chapter 11’s table of methods (<a href="../chapters/11-architecture-and-integration.html#tbl-ch11-methods" class="quarto-xref">Table&nbsp;<span>11.4</span></a>) gives what each asks the server to do. Two properties matter for business data. A method is <strong>safe</strong> “if their defined semantics are essentially read-only.” It is <strong>idempotent</strong> “if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request” <span class="citation" data-cites="rfc9110">(<a href="../references.html#ref-rfc9110" role="doc-biblioref">Fielding et al., 2022</a>)</span>. <code class="nobreak">methods.py</code> sends requests twice to show the difference:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/appe/methods.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="examples/appe/methods.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Safe and idempotent methods, shown by sending each request twice</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">(Appendix E; fictional).</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> client <span class="im">import</span> call</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> practice_api <span class="im">import</span> Drafts, running</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>LINE <span class="op">=</span> {</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"employee_id"</span>: <span class="st">"E-121"</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"category"</span>: <span class="st">"meals"</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"amount"</span>: <span class="st">"38.50"</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"currency"</span>: <span class="st">"USD"</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>FIXED <span class="op">=</span> {<span class="op">**</span>LINE, <span class="st">"amount"</span>: <span class="st">"35.80"</span>}</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>drafts <span class="op">=</span> Drafts()</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> running(drafts) <span class="im">as</span> url:</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> send(method: <span class="bu">str</span>, path: <span class="bu">str</span>, body: <span class="bu">object</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        status, answer <span class="op">=</span> call(url, method, path, body)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="st">"id"</span> <span class="kw">in</span> answer:</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>            shown <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>answer[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss"> amount </span><span class="sc">{</span>answer[<span class="st">'amount'</span>]<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>            shown <span class="op">=</span> answer.get(<span class="st">"drafts"</span>, answer)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>method<span class="sc">:&lt;5}</span><span class="ss"> </span><span class="sc">{</span>path<span class="sc">:&lt;17}</span><span class="ss"> -&gt; </span><span class="sc">{</span>status<span class="sc">}</span><span class="ss">  </span><span class="sc">{</span>shown<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"POST twice: each request makes a new draft (not idempotent)"</span>)</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    send(<span class="st">"POST"</span>, <span class="st">"/v1/drafts"</span>, LINE)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    send(<span class="st">"POST"</span>, <span class="st">"/v1/drafts"</span>, LINE)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"GET twice: nothing changes (safe)"</span>)</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    send(<span class="st">"GET"</span>, <span class="st">"/v1/drafts"</span>)</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    send(<span class="st">"GET"</span>, <span class="st">"/v1/drafts"</span>)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"PUT twice: the second leaves the draft as the first did (idempotent)"</span>)</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    send(<span class="st">"PUT"</span>, <span class="st">"/v1/drafts/D-001"</span>, FIXED)</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    send(<span class="st">"PUT"</span>, <span class="st">"/v1/drafts/D-001"</span>, FIXED)</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"PATCH: changes one field and keeps the rest"</span>)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    send(<span class="st">"PATCH"</span>, <span class="st">"/v1/drafts/D-002"</span>, {<span class="st">"receipt_attached"</span>: <span class="va">True</span>})</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line_id, line <span class="kw">in</span> drafts.lines.items():</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>line_id<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>line[<span class="st">'amount'</span>]<span class="sc">}</span><span class="ss"> receipt: </span><span class="sc">{</span>line<span class="sc">.</span>get(<span class="st">'receipt_attached'</span>, <span class="st">'-'</span>)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/appe/methods.py"><code>POST twice: each request makes a new draft (not idempotent)
+  POST  /v1/drafts        -&gt; 201  D-001 amount 38.50
+  POST  /v1/drafts        -&gt; 201  D-002 amount 38.50
+GET twice: nothing changes (safe)
+  GET   /v1/drafts        -&gt; 200  ['D-001', 'D-002']
+  GET   /v1/drafts        -&gt; 200  ['D-001', 'D-002']
+PUT twice: the second leaves the draft as the first did (idempotent)
+  PUT   /v1/drafts/D-001  -&gt; 200  D-001 amount 35.80
+  PUT   /v1/drafts/D-001  -&gt; 200  D-001 amount 35.80
+PATCH: changes one field and keeps the rest
+  PATCH /v1/drafts/D-002  -&gt; 200  D-002 amount 38.50
+D-001: 35.80 receipt: -
+D-002: 38.50 receipt: True</code></pre>
+<ul>
+<li><strong>POST is neither.</strong> Sending the same draft twice stored two drafts. An employee who clicks Submit twice, or a client that repeats a request after a timeout, creates a duplicate. Chapter 11 discusses the remedies.</li>
+<li><strong>GET is safe.</strong> Reading the list twice changed nothing.</li>
+<li><strong>PUT is idempotent.</strong> It replaces the whole draft, so the second identical request leaves the draft exactly as the first did. RFC 9110 lists “PUT, DELETE, and safe request methods” as idempotent <span class="citation" data-cites="rfc9110">(<a href="../references.html#ref-rfc9110" role="doc-biblioref">Fielding et al., 2022</a>)</span>.</li>
+<li><strong>PATCH</strong> applies “partial modifications to a resource,” and “a PATCH request may not always be idempotent” <span class="citation" data-cites="mdn2026j">(<a href="../references.html#ref-mdn2026j" role="doc-biblioref">MDN contributors, n.d.</a>)</span>. This server merges the change into the stored draft and then checks the whole result. A test confirms that a bad patch changes nothing.</li>
+<li><strong>DELETE is not offered.</strong> Expense lines are never deleted through the application (Chapter 11).</li>
+</ul>
+</section>
+<section id="sec-appe-status" class="level2" data-number="E.4">
+<h2 data-number="E.4" class="anchored" data-anchor-id="sec-appe-status"><span class="header-section-number">E.4</span> Status Codes</h2>
+<p>Status codes fall into five classes: informational (100–199), successful (200–299), redirection (300–399), client error (400–499), and server error (500–599) <span class="citation" data-cites="mdn2026b">(<a href="../references.html#ref-mdn2026b" role="doc-biblioref">Mozilla, n.d.-b</a>)</span>. <code class="nobreak">statuses.py</code> produces each code the practice API sends:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/appe/statuses.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="examples/appe/statuses.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""The status codes the practice API sends, and why (Appendix E; fictional).</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">The 400 response lists what draft_line.schema.json found wrong, in the words of the</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">jsonschema package; long messages are wrapped to fit the page.</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> textwrap</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> client <span class="im">import</span> call</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> practice_api <span class="im">import</span> KEY, Drafts, running</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>GOOD <span class="op">=</span> {</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"employee_id"</span>: <span class="st">"E-121"</span>,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"category"</span>: <span class="st">"meals"</span>,</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"amount"</span>: <span class="st">"38.50"</span>,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"currency"</span>: <span class="st">"USD"</span>,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>BAD <span class="op">=</span> {<span class="st">"employee_id"</span>: <span class="st">"121"</span>, <span class="st">"category"</span>: <span class="st">"snacks"</span>, <span class="st">"amount"</span>: <span class="fl">38.5</span>, <span class="st">"tip"</span>: <span class="st">"5.00"</span>}</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> running(Drafts()) <span class="im">as</span> url:</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    cases <span class="op">=</span> [</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"A valid draft"</span>, <span class="st">"POST"</span>, <span class="st">"/v1/drafts"</span>, GOOD, KEY),</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"Read it back"</span>, <span class="st">"GET"</span>, <span class="st">"/v1/drafts/D-001"</span>, <span class="va">None</span>, KEY),</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"An invalid draft"</span>, <span class="st">"POST"</span>, <span class="st">"/v1/drafts"</span>, BAD, KEY),</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"No API key"</span>, <span class="st">"GET"</span>, <span class="st">"/v1/drafts/D-001"</span>, <span class="va">None</span>, <span class="va">None</span>),</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"A draft that doesn't exist"</span>, <span class="st">"GET"</span>, <span class="st">"/v1/drafts/D-404"</span>, <span class="va">None</span>, KEY),</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> label, method, path, body, key <span class="kw">in</span> cases:</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>        status, answer <span class="op">=</span> call(url, method, path, body, key<span class="op">=</span>key)</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>method<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>path<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>status<span class="sc">}</span><span class="ss">  </span><span class="sc">{</span>answer<span class="sc">.</span>get(<span class="st">'error'</span>) <span class="kw">or</span> answer[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> problem <span class="kw">in</span> answer.get(<span class="st">"problems"</span>, []):</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>                textwrap.fill(</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>                    problem, <span class="dv">84</span>, initial_indent<span class="op">=</span><span class="st">"    - "</span>, subsequent_indent<span class="op">=</span><span class="st">"      "</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>                )</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>            )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/appe/statuses.py"><code>A valid draft: POST /v1/drafts
+  201  D-001
+Read it back: GET /v1/drafts/D-001
+  200  D-001
+An invalid draft: POST /v1/drafts
+  400  invalid draft line
+    - '121' does not match '^E-[0-9]{3}$'
+    - 'currency' is a required property
+    - 'snacks' is not one of ['lodging', 'meals', 'airfare', 'ground_transport',
+      'supplies', 'client_entertainment']
+    - 38.5 is not of type 'string'
+    - Additional properties are not allowed ('tip' was unexpected)
+No API key: GET /v1/drafts/D-001
+  401  missing or invalid API key
+A draft that doesn't exist: GET /v1/drafts/D-404
+  404  no draft D-404</code></pre>
+<p><a href="#tbl-appe-status" class="quarto-xref">Table&nbsp;<span>E.1</span></a> gives the codes this book uses, what each means, and what a client should do.</p>
+<div id="tbl-appe-status" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-appe-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;E.1: Status codes this book uses, and what a client should do
+</figcaption>
+<div aria-describedby="tbl-appe-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 38%">
+<col style="width: 47%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Meaning <span class="citation" data-cites="mdn2026b">(<a href="../references.html#ref-mdn2026b" role="doc-biblioref">Mozilla, n.d.-b</a>)</span></th>
+<th style="text-align: left;">What the client should do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">200 OK</td>
+<td style="text-align: left;">The request succeeded</td>
+<td style="text-align: left;">Use the body</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">201 Created</td>
+<td style="text-align: left;">“A new resource was created as a result”</td>
+<td style="text-align: left;">Keep the new resource’s ID, from the body</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">400 Bad Request</td>
+<td style="text-align: left;">Something “perceived to be a client error”</td>
+<td style="text-align: left;">Fix the request; sending it again unchanged will fail again</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">401 Unauthorized</td>
+<td style="text-align: left;">“Semantically this response means ‘unauthenticated’”</td>
+<td style="text-align: left;">Check the key in the configuration, not the code</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">404 Not Found</td>
+<td style="text-align: left;">“The server cannot find the requested resource”</td>
+<td style="text-align: left;">Check the path and ID; for a rate, decide what a missing rate means</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">503 Service Unavailable</td>
+<td style="text-align: left;">“The server is not ready to handle the request”</td>
+<td style="text-align: left;">Fail safely: Chapter 11’s client makes no conversion without a rate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-appe-json" class="level2" data-number="E.5">
+<h2 data-number="E.5" class="anchored" data-anchor-id="sec-appe-json"><span class="header-section-number">E.5</span> JSON</h2>
+<p>JSON “is a lightweight, text-based, language-independent data interchange format” <span class="citation" data-cites="bray2017">(<a href="../references.html#ref-bray2017" role="doc-biblioref">Bray, 2017</a>)</span>. Python’s <code class="nobreak">json</code> module turns JSON text into Python values and back:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/appe/json_money.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="examples/appe/json_money.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""JSON values as Python reads them, and why money travels as a string</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">(Appendix E; fictional).</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>TEXT <span class="op">=</span> (</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'{"id": "D-001", "lines": 2, "rate": 0.7146,'</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">' "paid": true, "note": null, "tags": []}'</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, value <span class="kw">in</span> json.loads(TEXT).items():</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;6}{</span><span class="bu">type</span>(value)<span class="sc">.</span><span class="va">__name__</span><span class="sc">:&lt;9}{</span>value<span class="sc">!r}</span><span class="ss">"</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"0.10 as a JSON number, times 3:   "</span>, json.loads(<span class="st">"0.10"</span>) <span class="op">*</span> <span class="dv">3</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The same, with parse_float=Decimal:"</span>, json.loads(<span class="st">"0.10"</span>, parse_float<span class="op">=</span>Decimal) <span class="op">*</span> <span class="dv">3</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"0.10 as a JSON string, times 3:   "</span>, Decimal(json.loads(<span class="st">'"0.10"'</span>)) <span class="op">*</span> <span class="dv">3</span>)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    json.dumps({<span class="st">"amount"</span>: Decimal(<span class="st">"38.50"</span>)})</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">TypeError</span> <span class="im">as</span> error:</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"TypeError:"</span>, error)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Sent as a string instead:"</span>, json.dumps({<span class="st">"amount"</span>: <span class="bu">str</span>(Decimal(<span class="st">"38.50"</span>))}))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/appe/json_money.py"><code>id    str      'D-001'
+lines int      2
+rate  float    0.7146
+paid  bool     True
+note  NoneType None
+tags  list     []
+0.10 as a JSON number, times 3:    0.30000000000000004
+The same, with parse_float=Decimal: 0.30
+0.10 as a JSON string, times 3:    0.30
+TypeError: Object of type Decimal is not JSON serializable
+Sent as a string instead: {"amount": "38.50"}</code></pre>
+<ul>
+<li><strong>Types.</strong> A JSON object becomes a <code class="nobreak">dict</code>, an array a <code class="nobreak">list</code>, a string a <code class="nobreak">str</code>, a number an <code class="nobreak">int</code> or a <code class="nobreak">float</code>, <code class="nobreak">true</code> and <code class="nobreak">false</code> the Booleans, and <code class="nobreak">null</code> becomes <code class="nobreak">None</code>.</li>
+<li><strong>Numbers and money.</strong> The JSON standard lets implementations “set limits on the range and precision of numbers” <span class="citation" data-cites="bray2017">(<a href="../references.html#ref-bray2017" role="doc-biblioref">Bray, 2017</a>)</span>, and Python reads a number with a decimal point as a binary <code class="nobreak">float</code>. <code class="nobreak">0.10</code> times 3 is then <code class="nobreak">0.30000000000000004</code>, the problem Appendix A and Chapter 8 show.</li>
+<li><strong>The fix in this book:</strong> money travels as a string, such as <code class="nobreak">"38.50"</code>, and becomes a <code class="nobreak">Decimal</code> on arrival. That is why the schema requires <code class="nobreak">amount</code> to be a string. When a service sends numbers anyway, Python’s documentation shows the remedy, <code class="nobreak">parse_float=decimal.Decimal</code> <span class="citation" data-cites="pythondocs2026f">(<a href="../references.html#ref-pythondocs2026f" role="doc-biblioref">Python Software Foundation, 2026</a>)</span>.</li>
+<li><strong>Sending a <code class="nobreak">Decimal</code>.</strong> <code class="nobreak">json.dumps</code> refuses a <code class="nobreak">Decimal</code>. Convert it to a string first.</li>
+</ul>
+</section>
+<section id="sec-appe-schema" class="level2" data-number="E.6">
+<h2 data-number="E.6" class="anchored" data-anchor-id="sec-appe-schema"><span class="header-section-number">E.6</span> JSON Schema</h2>
+<p>JSON Schema is “A declarative language for defining structure and constraints for JSON data” <span class="citation" data-cites="jsonschema2026">(<a href="../references.html#ref-jsonschema2026" role="doc-biblioref">JSON Schema, n.d.</a>)</span>. The practice API’s contract for a draft line is a schema:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/appe/draft_line.schema.json</strong></pre>
+</div>
+<pre class="text" data-filename="examples/appe/draft_line.schema.json"><code>{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Draft expense line (Kestrel Ridge Outfitters, fictional)",
+  "type": "object",
+  "required": ["employee_id", "category", "amount", "currency"],
+  "properties": {
+    "employee_id": {"type": "string", "pattern": "^E-[0-9]{3}$"},
+    "category": {
+      "enum": ["lodging", "meals", "airfare", "ground_transport", "supplies",
+               "client_entertainment"]
+    },
+    "amount": {"type": "string", "pattern": "^[0-9]+\\.[0-9]{2}$"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "receipt_attached": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}</code></pre>
+</div>
+<p>Each of the five problems in the 400 response in <a href="#sec-appe-status" class="quarto-xref"><span>Section E.4</span></a> comes from one keyword:</p>
+<ul>
+<li><strong><code class="nobreak">required</code>:</strong> <code class="nobreak">currency</code> is missing.</li>
+<li><strong><code class="nobreak">pattern</code>:</strong> the employee ID <code class="nobreak">121</code> does not match <code class="nobreak">E-</code> and three digits.</li>
+<li><strong><code class="nobreak">enum</code>:</strong> <code class="nobreak">snacks</code> is not a category.</li>
+<li><strong><code class="nobreak">type</code>:</strong> <code class="nobreak">38.5</code> is a number, not a string.</li>
+<li><strong><code class="nobreak">additionalProperties</code>:</strong> <code class="nobreak">tip</code> is not a field a draft may have.</li>
+</ul>
+<p>A schema settles a document’s form, but it does not settle whether the document is true. For example, it cannot say whether E-121 exists, whether a line needs approval (decision A1), or whether a receipt is needed (decision A4). Those checks belong to the service layer (Chapter 11), just as Chapter 16’s schema settled the form of a model’s reply but not whether the reply was right.</p>
+</section>
+<section id="sec-appe-keys" class="level2" data-number="E.7">
+<h2 data-number="E.7" class="anchored" data-anchor-id="sec-appe-keys"><span class="header-section-number">E.7</span> API Keys</h2>
+<p>“HTTP provides a general framework for access control and authentication” <span class="citation" data-cites="mdn2026c">(<a href="../references.html#ref-mdn2026c" role="doc-biblioref">Mozilla, n.d.-a</a>)</span>. The client sends its credentials in the <code class="nobreak">Authorization</code> header. In this book, as in Chapter 11, that is <code class="nobreak">Bearer</code> followed by the key. The practice API answers 401 when the key is missing or wrong, and the answer says which scheme to use: a server sending a 401 “MUST send a WWW-Authenticate header field … containing at least one challenge applicable to the target resource” <span class="citation" data-cites="rfc9110">(<a href="../references.html#ref-rfc9110" role="doc-biblioref">Fielding et al., 2022</a>)</span>, here <code>WWW-Authenticate: Bearer</code>. A sign-in form has no such scheme to name, so Chapter 18’s application answers a wrong password with 403: when credentials were sent, the server “considers them insufficient to grant access” <span class="citation" data-cites="rfc9110">(<a href="../references.html#ref-rfc9110" role="doc-biblioref">Fielding et al., 2022</a>)</span>.</p>
+<p>Three rules from the book apply to every key:</p>
+<ul>
+<li><strong>Keep it out of the code.</strong> A key is configuration, “everything that is likely to vary between deploys,” kept in “strict separation of config from code” <span class="citation" data-cites="wiggins2017a">(<a href="../references.html#ref-wiggins2017a" role="doc-biblioref">Wiggins, 2017</a>)</span>. Chapter 11 reads the bank’s key from an environment variable. The practice key appears in the code only because it opens nothing but this practice server.</li>
+<li><strong>Never print or log it.</strong> The OWASP logging guide lists access tokens among the values that “should usually not be recorded directly in the logs, but instead should be removed, masked, sanitized, hashed, or encrypted” <span class="citation" data-cites="owasp2026e">(<a href="../references.html#ref-owasp2026e" role="doc-biblioref">OWASP Foundation, n.d.-b</a>)</span>. <code class="nobreak">exchange.py</code> prints <code>Bearer ****</code>, and a test checks that no output shows the key.</li>
+<li><strong>Authentication is not authorization.</strong> A key says who is asking. However, what they may do is a separate check, “the process of verifying that a requested action or service is approved for a specific entity” <span class="citation" data-cites="owasp2026b">(<a href="../references.html#ref-owasp2026b" role="doc-biblioref">OWASP Foundation, n.d.-a</a>)</span>, which Chapter 17 adds.</li>
+</ul>
+</section>
+<section id="sec-appe-failures" class="level2" data-number="E.8">
+<h2 data-number="E.8" class="anchored" data-anchor-id="sec-appe-failures"><span class="header-section-number">E.8</span> Handling Responses and Failures</h2>
+<p>A client is only as reliable as its handling of answers it did not hope for. Chapter 11’s rate client is the book’s model, and its demonstration, <code class="nobreak">failure_modes.py</code>, gives the bank’s service each failure in turn. <a href="#tbl-appe-failures" class="quarto-xref">Table&nbsp;<span>E.2</span></a> summarizes what it showed.</p>
+<div id="tbl-appe-failures" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-appe-failures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;E.2: How Chapter 11’s rate client handles each failure (fictional)
+</figcaption>
+<div aria-describedby="tbl-appe-failures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 30%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Failure</th>
+<th style="text-align: left;">What the client sees</th>
+<th style="text-align: left;">What Chapter 11’s client does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Wrong API key</td>
+<td style="text-align: left;">401</td>
+<td style="text-align: left;">Raises <code class="nobreak">RateUnavailable</code>, naming the setting to check</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No rate for the date</td>
+<td style="text-align: left;">404</td>
+<td style="text-align: left;">Raises <code class="nobreak">RateUnavailable</code>; no conversion is made</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Service down</td>
+<td style="text-align: left;">503</td>
+<td style="text-align: left;">Raises <code class="nobreak">RateUnavailable</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Too slow</td>
+<td style="text-align: left;">No answer before the timeout</td>
+<td style="text-align: left;">Raises <code class="nobreak">RateUnavailable</code>, naming the timeout</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Answer not JSON</td>
+<td style="text-align: left;">200, with a body that isn’t JSON</td>
+<td style="text-align: left;">Raises <code class="nobreak">RateUnavailable</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Answer for another day</td>
+<td style="text-align: left;">200, with valid JSON for the wrong date</td>
+<td style="text-align: left;">Raises <code class="nobreak">RateUnavailable</code>: the body is checked, not trusted</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nobody listening</td>
+<td style="text-align: left;">The connection is refused</td>
+<td style="text-align: left;">Raises <code class="nobreak">RateUnavailable</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The rules behind the table:</p>
+<ol type="1">
+<li><strong>Always set a timeout.</strong> Without one, a slow service makes the client just as slow. Chapter 11’s timeout is a setting, five seconds by default.</li>
+<li><strong>Check the status before using the body.</strong></li>
+<li><strong>Parse carefully,</strong> because a 200 can still carry a body that is not JSON.</li>
+<li><strong>Check that the answer is the one you asked for.</strong></li>
+<li><strong>Decide what failure means for the business.</strong> For Kestrel Ridge, no trustworthy rate means no conversion.</li>
+<li><strong>Report failure as one kind of error</strong> that the rest of the application understands. This is Chapter 11’s gateway.</li>
+</ol>
+<p><code class="nobreak">client.py</code> in this appendix follows the first two rules and leaves the rest to its callers. A test confirms that it raises <code class="nobreak">URLError</code> when nothing is listening.</p>
+</section>
+<section id="sec-appe-openapi" class="level2" data-number="E.9">
+<h2 data-number="E.9" class="anchored" data-anchor-id="sec-appe-openapi"><span class="header-section-number">E.9</span> Describing an API</h2>
+<p>The practice API’s contract is its schema file and its table of status codes. Larger APIs, however, publish a full description. The OpenAPI Specification “defines a standard, programming language-agnostic interface description for HTTP APIs, which allows both humans and computers to discover and understand the capabilities of a service without requiring access to source code” <span class="citation" data-cites="openapi2026">(<a href="../references.html#ref-openapi2026" role="doc-biblioref">OpenAPI Initiative, 2026</a>)</span>. Chapter 11 introduces it with the idea of an interface as a contract.</p>
+</section>
+<section id="appendix-references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="appendix-references">Appendix References</h2>
+<p>Bray, T. (Ed.). (2017). <em>The JavaScript object notation (JSON) data interchange format</em> (Request for Comments No.&nbsp;8259). RFC Editor. <a href="https://doi.org/10.17487/RFC8259" class="uri">https://doi.org/10.17487/RFC8259</a></p>
+<p>Fielding, R. T. (2000). <em>Architectural styles and the design of network-based software architectures</em> [PhD thesis, University of California, Irvine]. <a href="https://ics.uci.edu/~fielding/pubs/dissertation/top.htm" class="uri">https://ics.uci.edu/~fielding/pubs/dissertation/top.htm</a></p>
+<p>Fielding, R. T., Nottingham, M., &amp; Reschke, J. (Eds.). (2022). <em>HTTP semantics</em> (RFC No.&nbsp;9110). RFC Editor. <a href="https://doi.org/10.17487/RFC9110" class="uri">https://doi.org/10.17487/RFC9110</a></p>
+<p>JSON Schema. (n.d.). <em>What is JSON schema?</em> json-schema.org. Retrieved December 14, 2026, from <a href="https://json-schema.org/overview/what-is-jsonschema" class="uri">https://json-schema.org/overview/what-is-jsonschema</a></p>
+<p>MDN contributors. (n.d.). <em>PATCH request method</em>. MDN Web Docs. Retrieved December 15, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PATCH" class="uri">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PATCH</a></p>
+<p>Mozilla. (n.d.-a). <em>HTTP authentication</em>. MDN Web Docs. Retrieved December 14, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication" class="uri">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication</a></p>
+<p>Mozilla. (n.d.-b). <em>HTTP response status codes</em>. MDN Web Docs. Retrieved December 14, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" class="uri">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status</a></p>
+<p>Mozilla. (n.d.-c). <em>Overview of HTTP</em>. MDN Web Docs. Retrieved December 14, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" class="uri">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview</a></p>
+<p>OpenAPI Initiative. (2026, September 10). <em>OpenAPI specification v3.2.1</em>. <a href="https://spec.openapis.org/oas/v3.2.1.html" class="uri">https://spec.openapis.org/oas/v3.2.1.html</a></p>
+<p>OWASP Foundation. (n.d.-a). <em>Authorization cheat sheet</em>. OWASP Cheat Sheet Series. Retrieved December 15, 2026, from <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" class="uri">https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html</a></p>
+<p>OWASP Foundation. (n.d.-b). <em>Logging cheat sheet</em>. OWASP Cheat Sheet Series. Retrieved December 15, 2026, from <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" class="uri">https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html</a></p>
+<p>Python Software Foundation. (2026). <em><span class="nocase">json</span>: JSON encoder and decoder</em>. The Python standard library (Python 3.12 documentation). <a href="https://docs.python.org/3.12/library/json.html" class="uri">https://docs.python.org/3.12/library/json.html</a></p>
+<p>Wiggins, A. (2017). <em>III. Config</em>. The Twelve-Factor App. <a href="https://12factor.net/config" class="uri">https://12factor.net/config</a></p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-bray2017" class="csl-entry" role="listitem">
+Bray, T. (Ed.). (2017). <em>The <span>JavaScript</span> object notation (<span>JSON</span>) data interchange format</em> (Request for Comments No. 8259). RFC Editor. <a href="https://doi.org/10.17487/RFC8259">https://doi.org/10.17487/RFC8259</a>
+</div>
+<div id="ref-fielding2000" class="csl-entry" role="listitem">
+Fielding, R. T. (2000). <em>Architectural styles and the design of network-based software architectures</em> [PhD thesis, University of California, Irvine]. <a href="https://ics.uci.edu/~fielding/pubs/dissertation/top.htm">https://ics.uci.edu/~fielding/pubs/dissertation/top.htm</a>
+</div>
+<div id="ref-rfc9110" class="csl-entry" role="listitem">
+Fielding, R. T., Nottingham, M., &amp; Reschke, J. (Eds.). (2022). <em><span>HTTP</span> semantics</em> (RFC No. 9110). RFC Editor. <a href="https://doi.org/10.17487/RFC9110">https://doi.org/10.17487/RFC9110</a>
+</div>
+<div id="ref-jsonschema2026" class="csl-entry" role="listitem">
+JSON Schema. (n.d.). <em>What is <span>JSON</span> schema?</em> json-schema.org. Retrieved December 14, 2026, from <a href="https://json-schema.org/overview/what-is-jsonschema">https://json-schema.org/overview/what-is-jsonschema</a>
+</div>
+<div id="ref-mdn2026j" class="csl-entry" role="listitem">
+MDN contributors. (n.d.). <em><span>PATCH</span> request method</em>. MDN Web Docs. Retrieved December 15, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PATCH">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PATCH</a>
+</div>
+<div id="ref-mdn2026c" class="csl-entry" role="listitem">
+Mozilla. (n.d.-a). <em><span>HTTP</span> authentication</em>. MDN Web Docs. Retrieved December 14, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication</a>
+</div>
+<div id="ref-mdn2026b" class="csl-entry" role="listitem">
+Mozilla. (n.d.-b). <em><span>HTTP</span> response status codes</em>. MDN Web Docs. Retrieved December 14, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status</a>
+</div>
+<div id="ref-mdn2026a" class="csl-entry" role="listitem">
+Mozilla. (n.d.-c). <em>Overview of <span>HTTP</span></em>. MDN Web Docs. Retrieved December 14, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview</a>
+</div>
+<div id="ref-openapi2026" class="csl-entry" role="listitem">
+OpenAPI Initiative. (2026, September 10). <em><span>OpenAPI</span> specification v3.2.1</em>. <a href="https://spec.openapis.org/oas/v3.2.1.html">https://spec.openapis.org/oas/v3.2.1.html</a>
+</div>
+<div id="ref-owasp2026b" class="csl-entry" role="listitem">
+OWASP Foundation. (n.d.-a). <em>Authorization cheat sheet</em>. OWASP Cheat Sheet Series. Retrieved December 15, 2026, from <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html</a>
+</div>
+<div id="ref-owasp2026e" class="csl-entry" role="listitem">
+OWASP Foundation. (n.d.-b). <em>Logging cheat sheet</em>. OWASP Cheat Sheet Series. Retrieved December 15, 2026, from <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html</a>
+</div>
+<div id="ref-pythondocs2026f" class="csl-entry" role="listitem">
+Python Software Foundation. (2026). <em><span class="nocase">json</span>: <span>JSON</span> encoder and decoder</em>. The <span>Python</span> standard library (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/json.html">https://docs.python.org/3.12/library/json.html</a>
+</div>
+<div id="ref-wiggins2017a" class="csl-entry" role="listitem">
+Wiggins, A. (2017). <em><span>III</span>. <span>Config</span></em>. The Twelve-Factor App. <a href="https://12factor.net/config">https://12factor.net/config</a>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/business-app-dev\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../appendices/d-sql.html" class="pagination-link" aria-label="SQL and Database Fundamentals">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">SQL and Database Fundamentals</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appendices/f-prompting.html" class="pagination-link" aria-label="AI Prompting and Context Engineering Patterns">
+        <span class="nav-page-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">AI Prompting and Context Engineering Patterns</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

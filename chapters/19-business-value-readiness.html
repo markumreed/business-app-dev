@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+
+<title>19&nbsp; Business Value and Application Readiness – Business Application Development in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/20-communicating-recommendations.html" rel="next">
+<link href="../chapters/18-deploying-operating-maintaining.html" rel="prev">
+<link href="../web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../web/web.css">
+<meta property="og:title" content="19&nbsp; Business Value and Application Readiness – Business Application Development in the Age of AI">
+<meta property="og:description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+<meta property="og:image" content="https://markumreed.github.io/business-app-dev/examples/ch19/figures/net-value.png">
+<meta property="og:site_name" content="Business Application Development in the Age of AI">
+<meta property="og:image:alt" content="Histogram outlines of three-year net value in thousands of dollars, with a vertical line at zero. Buy Product P, dotted, lies entirely left of zero, centered near minus 66. v1.7 as it is, no export, dashed, is centered near minus 35 and almost entirely below zero. Keep building, with the export, solid, is centered near plus 4 and spans from about minus 55 to plus 75, with a large share of its area on each side of zero.">
+<meta property="og:image:height" content="680">
+<meta property="og:image:width" content="1300">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Business Application Development in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/python-for-business/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Python for Business</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/18-deploying-operating-maintaining.html">Part V · Delivering Business Value</a></li><li class="breadcrumb-item"><a href="../chapters/19-business-value-readiness.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I · Foundations of AI-Augmented Development</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-business-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-development-environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Modern Development Environment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-reading-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Computational Thinking and Reading Code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-working-with-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II · Understanding and Modeling the Business</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">From Business Problems to Requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-rules-and-workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-object-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Object-Oriented Business Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-data-and-persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Business Data and Persistence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III · Building and Managing Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ai-assisted-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AI-Assisted Application Development</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-version-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Version Control and Development Evidence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-architecture-and-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Application Architecture and Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-changing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Managing Changing Requirements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV · Evaluating Business Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-testing-and-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Testing and Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-debugging-and-defect-investigation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Debugging and Defect Investigation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-human-centered-application-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Human-Centered Application Design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-generative-ai-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Applications Powered by Generative AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-security-privacy-responsible-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Security, Privacy, and Responsible AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V · Delivering Business Value</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-deploying-operating-maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Deploying, Operating, and Maintaining Applications</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-business-value-readiness.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-communicating-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Capstone: Developing an AI-Augmented Business Application</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-oop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Object-Oriented Programming Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-git.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Git and GitHub Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">SQL and Database Fundamentals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-apis-json.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">APIs, HTTP, and JSON Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">AI Prompting and Context Engineering Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-requirements-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Requirements and Business Rule Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-testing-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Testing and Defect Reporting Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-documentation-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">AI Logs and Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-business-problem" id="toc-the-business-problem" class="nav-link active" data-scroll-target="#the-business-problem"><span class="header-section-number">19.1</span> The Business Problem</a></li>
+  <li><a href="#essential-concepts" id="toc-essential-concepts" class="nav-link" data-scroll-target="#essential-concepts"><span class="header-section-number">19.2</span> Essential Concepts</a>
+  <ul class="collapse">
+  <li><a href="#feasibility-in-full" id="toc-feasibility-in-full" class="nav-link" data-scroll-target="#feasibility-in-full"><span class="header-section-number">19.2.1</span> Feasibility, in full</a></li>
+  <li><a href="#what-it-costs" id="toc-what-it-costs" class="nav-link" data-scroll-target="#what-it-costs"><span class="header-section-number">19.2.2</span> What it costs</a></li>
+  <li><a href="#building-buying-or-changing-nothing" id="toc-building-buying-or-changing-nothing" class="nav-link" data-scroll-target="#building-buying-or-changing-nothing"><span class="header-section-number">19.2.3</span> Building, buying, or changing nothing</a></li>
+  <li><a href="#from-one-number-to-a-range" id="toc-from-one-number-to-a-range" class="nav-link" data-scroll-target="#from-one-number-to-a-range"><span class="header-section-number">19.2.4</span> From one number to a range</a></li>
+  <li><a href="#measuring-success" id="toc-measuring-success" class="nav-link" data-scroll-target="#measuring-success"><span class="header-section-number">19.2.5</span> Measuring success</a></li>
+  <li><a href="#adoption-and-readiness" id="toc-adoption-and-readiness" class="nav-link" data-scroll-target="#adoption-and-readiness"><span class="header-section-number">19.2.6</span> Adoption and readiness</a></li>
+  <li><a href="#pilots-and-gono-go-decisions" id="toc-pilots-and-gono-go-decisions" class="nav-link" data-scroll-target="#pilots-and-gono-go-decisions"><span class="header-section-number">19.2.7</span> Pilots and go/no-go decisions</a></li>
+  </ul></li>
+  <li><a href="#think-before-you-code" id="toc-think-before-you-code" class="nav-link" data-scroll-target="#think-before-you-code"><span class="header-section-number">19.3</span> Think Before You Code</a></li>
+  <li><a href="#working-with-ai" id="toc-working-with-ai" class="nav-link" data-scroll-target="#working-with-ai"><span class="header-section-number">19.4</span> Working with AI</a></li>
+  <li><a href="#under-the-hood" id="toc-under-the-hood" class="nav-link" data-scroll-target="#under-the-hood"><span class="header-section-number">19.5</span> Under the Hood</a></li>
+  <li><a href="#verify-the-solution" id="toc-verify-the-solution" class="nav-link" data-scroll-target="#verify-the-solution"><span class="header-section-number">19.6</span> Verify the Solution</a>
+  <ul class="collapse">
+  <li><a href="#the-point-estimate" id="toc-the-point-estimate" class="nav-link" data-scroll-target="#the-point-estimate"><span class="header-section-number">19.6.1</span> The point estimate</a></li>
+  <li><a href="#the-range" id="toc-the-range" class="nav-link" data-scroll-target="#the-range"><span class="header-section-number">19.6.2</span> The range</a></li>
+  <li><a href="#what-moves-the-answer" id="toc-what-moves-the-answer" class="nav-link" data-scroll-target="#what-moves-the-answer"><span class="header-section-number">19.6.3</span> What moves the answer</a></li>
+  </ul></li>
+  <li><a href="#when-things-go-wrong" id="toc-when-things-go-wrong" class="nav-link" data-scroll-target="#when-things-go-wrong"><span class="header-section-number">19.7</span> When Things Go Wrong</a></li>
+  <li><a href="#the-business-decision" id="toc-the-business-decision" class="nav-link" data-scroll-target="#the-business-decision"><span class="header-section-number">19.8</span> The Business Decision</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">19.9</span> Chapter Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">19.10</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#conceptual-review" id="toc-conceptual-review" class="nav-link" data-scroll-target="#conceptual-review"><span class="header-section-number">19.10.1</span> Conceptual review</a></li>
+  <li><a href="#critical-thinking" id="toc-critical-thinking" class="nav-link" data-scroll-target="#critical-thinking"><span class="header-section-number">19.10.2</span> Critical thinking</a></li>
+  <li><a href="#applied-business-exercises" id="toc-applied-business-exercises" class="nav-link" data-scroll-target="#applied-business-exercises"><span class="header-section-number">19.10.3</span> Applied business exercises</a></li>
+  <li><a href="#code-reading" id="toc-code-reading" class="nav-link" data-scroll-target="#code-reading"><span class="header-section-number">19.10.4</span> Code reading</a></li>
+  <li><a href="#ai-assisted-development" id="toc-ai-assisted-development" class="nav-link" data-scroll-target="#ai-assisted-development"><span class="header-section-number">19.10.5</span> AI-assisted development</a></li>
+  <li><a href="#verification" id="toc-verification" class="nav-link" data-scroll-target="#verification"><span class="header-section-number">19.10.6</span> Verification</a></li>
+  <li><a href="#independent-programming" id="toc-independent-programming" class="nav-link" data-scroll-target="#independent-programming"><span class="header-section-number">19.10.7</span> Independent programming</a></li>
+  <li><a href="#creative-and-ethical-reasoning" id="toc-creative-and-ethical-reasoning" class="nav-link" data-scroll-target="#creative-and-ethical-reasoning"><span class="header-section-number">19.10.8</span> Creative and ethical reasoning</a></li>
+  <li><a href="#communication-and-reflection" id="toc-communication-and-reflection" class="nav-link" data-scroll-target="#communication-and-reflection"><span class="header-section-number">19.10.9</span> Communication and reflection</a></li>
+  </ul></li>
+  <li><a href="#portfolio-deliverable" id="toc-portfolio-deliverable" class="nav-link" data-scroll-target="#portfolio-deliverable"><span class="header-section-number">19.11</span> Portfolio Deliverable</a></li>
+  <li><a href="#chapter-references" id="toc-chapter-references" class="nav-link" data-scroll-target="#chapter-references">Chapter References</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/18-deploying-operating-maintaining.html">Part V · Delivering Business Value</a></li><li class="breadcrumb-item"><a href="../chapters/19-business-value-readiness.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch19" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>On Monday, July 12, Renée Okafor, the Controller at Kestrel Ridge Outfitters (the fictional retailer in this book’s case), opened the team’s review of v1.7 with the question she had asked in her first interview: “Whether we should be building this at all. Couldn’t we just buy something?” She then added two more. What will the application cost to keep, year after year? And what is it worth, in numbers she could put in front of leadership?</p>
+<p>The team had evidence of many kinds: decided rules, tests with oracles, observations of employees, a security review, and a release running in staging. However, none of it was in dollars. Sam Whitfield also added a date. Leadership would meet on Thursday, July 29, and wanted a recommendation on a pilot, and “Not yet” and “no” were allowed answers.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Business Question
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Is the application worth piloting, compared with buying a product or changing nothing, and what would make the pilot a success or a failure?</p>
+</div>
+</div>
+<p><strong>Why this chapter matters.</strong> An application can be correct, secure, and running, and still not be worth what it costs, or it may be worth it only if something else changes. Deciding whether to continue is a business judgment made under uncertainty, and therefore it deserves the same discipline as code. This means that every figure has a source and an owner, every option is compared on the same terms, and uncertainty is shown rather than averaged away. Furthermore, the conditions for success and for stopping are set before anyone sees the results.</p>
+<p><strong>Connections.</strong> In Chapters 13 to 18 we established that the application works, can be used, and can be run. However, none of that tells us that it is worth doing. If you have compared groups and calculated rates, you have the arithmetic for this chapter. What we add here is uncertainty about the future. As a result, the estimates become ranges, and every range has an owner.</p>
+<p><strong>Learning objectives.</strong> After studying this chapter, you should be able to:</p>
+<ol type="1">
+<li>Evaluate an application’s business, technical, operational, economic, and schedule feasibility from evidence.</li>
+<li>Estimate total cost of ownership and return on investment, count opportunity costs, and leave out sunk costs.</li>
+<li>Compare building, buying, and changing nothing on the same terms, and separate cash from staff time.</li>
+<li>Model uncertain estimates with a seeded NumPy simulation, and show the result as a distribution with Matplotlib.</li>
+<li>Use sensitivity analysis to find the assumptions a pilot must measure.</li>
+<li>Define key performance indicators with baselines, targets, owners, and stop conditions.</li>
+<li>Assess adoption and readiness, distinguish a pilot-ready application from a production-ready one, and make a go/no-go recommendation, including not to proceed.</li>
+</ol>
+<p><strong>Key terms:</strong> array · baseline · business feasibility · cashable benefit · go/no-go decision · key performance indicator · Monte Carlo simulation · opportunity cost · organizational readiness · pilot-ready · point estimate · production-ready · return on investment · seed · sensitivity analysis · stop condition · sunk cost · three-point estimate · total cost of ownership</p>
+<section id="the-business-problem" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="the-business-problem"><span class="header-section-number">19.1</span> The Business Problem</h2>
+<p>Renée’s questions are about <strong>value</strong>, which is whether what an application gives the business is worth what it takes. The screen in Chapter 5 asked four feasibility questions and left two matters open: whether the benefits exceed the costs, and whether to buy instead. Chapter 6 then named the baseline any new process must beat, a median of 17 days to reimbursement and about two days a week of re-keying in Accounts Payable. Finally, Chapter 18 ended with an application ready for a pilot decision and three things not yet established: whether a pilot is worth its cost, what success would look like in numbers, and whether the organization is ready.</p>
+<p>From July 12 to 16, the reader collected estimates from the people who own them. Marcus Lindqvist kept a log for a week and broke Accounts Payable’s two days down. Each report took about 6.9 minutes, with 4.8 of them spent typing lines into the accounting system and 2.1 spent chasing approvals and receipts by email. This breakdown found the chapter’s first problem. Since v1.7 records approvals and asks for receipts, it removes most of the chasing. However, it does not remove the typing. The accounting system accepts only CSV imports (Chapter 5), and user story US-4, approved lines “in a file the accounting system can import,” was a Should Have in Chapter 5’s backlog that no version since has built.</p>
+<p>Sam wrote down what the analysis had to satisfy:</p>
+<ol type="1">
+<li>Every figure has a source and a person who owns it.</li>
+<li>Every option, changing nothing included, is described in the same terms.</li>
+<li>Money already spent does not count. Money each option would spend from now on does.</li>
+<li>Uncertainty is shown, not averaged away.</li>
+<li>The pilot measures what the decision depends on, against a baseline, with targets and stop conditions set in advance.</li>
+<li>The recommendation can be “not yet” or “no.”</li>
+</ol>
+</section>
+<section id="essential-concepts" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="essential-concepts"><span class="header-section-number">19.2</span> Essential Concepts</h2>
+<section id="feasibility-in-full" class="level3" data-number="19.2.1">
+<h3 data-number="19.2.1" class="anchored" data-anchor-id="feasibility-in-full"><span class="header-section-number">19.2.1</span> Feasibility, in full</h3>
+<p>The screen in Chapter 5 asked its four questions before anything was built. With an application in staging, we can now answer them with evidence, and a fifth question joins them. <strong>Business feasibility</strong> asks whether the application serves an objective the organization actually has. This is the <em>strategic thinking</em> of Chapter 5’s build-or-buy question, now with evidence to think about. In this case the objective came first. An internal audit found 14 of 120 sampled reports with lines over $500 and no recorded approval (Chapter 1), and every option except changing nothing has to answer that finding (<a href="#tbl-ch19-feasibility" class="quarto-xref">Table&nbsp;<span>19.1</span></a>).</p>
+<div id="tbl-ch19-feasibility" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch19-feasibility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;19.1: Feasibility of the expense application at v1.7 (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch19-feasibility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 23%">
+<col style="width: 42%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Evidence so far</th>
+<th style="text-align: left;">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Business</td>
+<td style="text-align: left;">Does it serve an objective the organization has?</td>
+<td style="text-align: left;">The audit finding; EP-7 decided (Chapters 5–6); each approval records its policy version (Chapters 7–8)</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Technical</td>
+<td style="text-align: left;">Can the team build and run it?</td>
+<td style="text-align: left;">263 tests; staging, backups, and a restore drill (Chapter 18)</td>
+<td style="text-align: left;">Yes, for a pilot</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Operational</td>
+<td style="text-align: left;">Will people use it, and does it fit the work?</td>
+<td style="text-align: left;">Eight employees observed in two rounds (Chapter 15); a training plan (Chapter 18)</td>
+<td style="text-align: left;">Not yet measured</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Economic</td>
+<td style="text-align: left;">Do the benefits exceed the costs?</td>
+<td style="text-align: left;">This chapter</td>
+<td style="text-align: left;">Only with the export, and uncertain</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Schedule</td>
+<td style="text-align: left;">Can it be ready when it is needed?</td>
+<td style="text-align: left;">No deadline in Chapter 5; on July 12, Renée set one: a rollout decision by September 30</td>
+<td style="text-align: left;">Yes, if US-4 is built during a pilot</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="what-it-costs" class="level3" data-number="19.2.2">
+<h3 data-number="19.2.2" class="anchored" data-anchor-id="what-it-costs"><span class="header-section-number">19.2.2</span> What it costs</h3>
+<p><strong>Total cost of ownership (TCO)</strong> is everything an option costs over the time it will be used. It includes the cost to build or buy the option, to put it in place, and to run, support, and change it, year after year. For software, the price or the build is often the smaller part. GAO’s cost guide asks for an estimate that “encompasses all past (or sunk), present, and future costs for every aspect of the program” <span class="citation" data-cites="gao2020">(<a href="../references.html#ref-gao2020" role="doc-biblioref">U.S. Government Accountability Office, 2020, p. 39</a>)</span>, because anyone reporting what a program costs owes the reader the whole of it.</p>
+<p>A decision needs less than this. A <strong>sunk cost</strong> is money already spent. Here it is about 1,100 hours since March, or $79,200 at a developer’s rate, which is gone whichever option Kestrel Ridge chooses. OMB’s guidance for benefit-cost analysis is direct: “Sunk costs and realized benefits should be ignored” <span class="citation" data-cites="omb1992">(<a href="../references.html#ref-omb1992" role="doc-biblioref">Office of Management and Budget, 1992, p. 6</a>)</span>. Leaving them out hides nothing. It answers the question that a decision asks, which is what each option will cost from now on.</p>
+<p>The same guidance asks that costs reflect “the opportunity cost of any resources used, measured by the return to those resources in their most productive application elsewhere” <span class="citation" data-cites="omb1992">(<a href="../references.html#ref-omb1992" role="doc-biblioref">Office of Management and Budget, 1992, p. 6</a>)</span>. For example, the <strong>opportunity cost</strong> of 200 developer hours a year spent maintaining the application is what those hours would have produced on IT’s next project. The team valued staff time at its loaded cost (pay, benefits, and overhead, from Renée’s figures). This is a floor for the opportunity cost rather than its full measure.</p>
+<p>Benefits need the same care. A <strong>cashable benefit</strong> leaves the organization more money to spend. GOV.UK’s service manual separates the two kinds: “Cashable benefits are changes that result in your organisation having more money to spend,” while “Non-cashable benefits are changes that do not lead to an immediate benefit” <span class="citation" data-cites="govuk2018">(<a href="../references.html#ref-govuk2018" role="doc-biblioref">Government Digital Service, 2018</a>)</span>. Thus, an hour saved in Accounts Payable is non-cashable unless someone uses it for something else. Renée decided on July 12 that staff time would be valued at its loaded cost but reported apart from cash, so that leadership could see both. <strong>Return on investment (ROI)</strong> is net benefit divided by cost. For example, an ROI of 22 percent means that each dollar of cost returns $1.22 over the period.</p>
+<p>A benefit is real only if a step in the work disappears. Marcus’s log allows us to tie each minute to a step. v1.7 removes most of the 2.1 minutes of chasing, but only an export can remove the 4.8 minutes of typing.</p>
+</section>
+<section id="building-buying-or-changing-nothing" class="level3" data-number="19.2.3">
+<h3 data-number="19.2.3" class="anchored" data-anchor-id="building-buying-or-changing-nothing"><span class="header-section-number">19.2.3</span> Building, buying, or changing nothing</h3>
+<p>On July 15, Renée, Elena Vargas, and Marcus watched a vendor demonstrate an expense-management product, called Product P here (fictional; the lower of two quotes). It would cost $8.50 per user a month, which is $42,840 a year for 420 people, plus a $12,000 implementation fee. It sets approval limits by role and category, so CR-12 fits. However, three findings counted against it. First, it converts card lines at the statement’s exchange rate rather than at EP-7’s rate for the line’s date (Chapter 11). Second, its approval record shows who approved and when, but it does not show which revision of EP-7 applied, and Elena has required this since Chapter 1. Third, its data lives in the vendor’s cloud, which needs Elena’s review under the rule for outside tools (Chapter 17). Its CSV file would also have to be mapped to the accounting system’s layout.</p>
+<p>Buying moves work rather than removing it, since someone still maps files, administers the product, and checks that it applies the policy as decided. Building, on the other hand, keeps the work and the knowledge inside, and today two people, Kofi Asante and the reader, understand v1.7. Changing nothing costs nothing new, but it also answers nothing, because the audit finding stays. The comparison has to describe all of them the same way.</p>
+</section>
+<section id="from-one-number-to-a-range" class="level3" data-number="19.2.4">
+<h3 data-number="19.2.4" class="anchored" data-anchor-id="from-one-number-to-a-range"><span class="header-section-number">19.2.4</span> From one number to a range</h3>
+<p>Each estimate is uncertain. A <strong>point estimate</strong> adds up one value for each and reports one total. However, GAO’s guide warns that “a point estimate by itself provides no information about the underlying uncertainty of the estimate and is insufficient for making good decisions” <span class="citation" data-cites="gao2020">(<a href="../references.html#ref-gao2020" role="doc-biblioref">U.S. Government Accountability Office, 2020, p. 144</a>)</span>. Similarly, OMB’s guidance says that “ideally, probability distributions of potential benefits, costs, and net benefits should be presented” <span class="citation" data-cites="omb1992">(<a href="../references.html#ref-omb1992" role="doc-biblioref">Office of Management and Budget, 1992, p. 11</a>)</span>.</p>
+<p>A <strong>three-point estimate</strong> asks each owner for a lowest, a most likely, and a highest value. GAO describes estimates that “use a minimum, most likely, and maximum to describe the range of possible costs for each element” <span class="citation" data-cites="gao2020">(<a href="../references.html#ref-gao2020" role="doc-biblioref">U.S. Government Accountability Office, 2020, p. 146</a>)</span>. Once we have those ranges, a <strong>Monte Carlo simulation</strong> turns them into a range for the total. It draws one value for every estimate at random, adds them up, and “repeats this random selection thousands of times, creating a new program cost estimate with each iteration” <span class="citation" data-cites="gao2020">(<a href="../references.html#ref-gao2020" role="doc-biblioref">U.S. Government Accountability Office, 2020, p. 147</a>)</span>. The result is a distribution, which shows us how wide the likely outcomes are and how often the total falls below zero. To ask for that range before trusting any single total is <em>analytical and statistical thinking</em>. However, the range is only as good as the owners’ estimates behind it.</p>
+<p><strong>Sensitivity analysis</strong> asks a different question. In GAO’s words, “sensitivity analysis tries to isolate the effects of changing one variable at a time, while risk and uncertainty analysis examines the effects of many variables changing all at once” <span class="citation" data-cites="gao2020">(<a href="../references.html#ref-gao2020" role="doc-biblioref">U.S. Government Accountability Office, 2020, p. 137</a>)</span>. In other words, a simulation tells us how uncertain the answer is, while a sensitivity analysis tells us which estimate to improve.</p>
+</section>
+<section id="measuring-success" class="level3" data-number="19.2.5">
+<h3 data-number="19.2.5" class="anchored" data-anchor-id="measuring-success"><span class="header-section-number">19.2.5</span> Measuring success</h3>
+<p>A <strong>key performance indicator (KPI)</strong> is a measure chosen because it shows whether the application does what it was meant to. GOV.UK’s guidance is to “choose 3 or 4 metrics that would answer the question: ‘is this service working?’” and to “establish a ‘baseline’ of how your service performs currently, across all channels” <span class="citation" data-cites="govuk2017">(<a href="../references.html#ref-govuk2017" role="doc-biblioref">Government Digital Service, 2017</a>)</span>. A <strong>baseline</strong> is the value before the change. For a new service, “you can use the performance of existing or legacy systems to inform your baseline” <span class="citation" data-cites="govuk2017">(<a href="../references.html#ref-govuk2017" role="doc-biblioref">Government Digital Service, 2017</a>)</span>, which in this case is the email-and-spreadsheet process. Targets come in advance too: “Set targets for what you expect each KPI to be at a specific time in the future” <span class="citation" data-cites="govuk2017">(<a href="../references.html#ref-govuk2017" role="doc-biblioref">Government Digital Service, 2017</a>)</span>.</p>
+<p>How do we know whether a set of measures is too narrow? Research on information systems offers a check. DeLone and McLean reviewed 180 articles and sorted the measures they found into “six major dimensions or categories”: system quality, information quality, use, user satisfaction, individual impact, and organizational impact <span class="citation" data-cites="delone1992">(<a href="../references.html#ref-delone1992" role="doc-biblioref">DeLone &amp; McLean, 1992</a>)</span>. A plan that measures only the first tells us whether the software works, but it does not tell us whether anyone is better off. Kestrel Ridge’s pilot measures reach all six: health checks for system quality, explanations that contradict a record for information quality, the share of lines entered for use, a survey for satisfaction, minutes per report for individual impact, and days to payment for the organization (<a href="#tbl-ch19-kpis" class="quarto-xref">Table&nbsp;<span>19.5</span></a>).</p>
+<p>Some results matter because they end the trial. A <strong>stop condition</strong> is a result that stops or pauses a pilot whatever the other measures say, such as a payment that needed approval and did not get one. Stop conditions, like targets, are agreed before anyone knows the results. As a result, nobody argues about them afterward.</p>
+</section>
+<section id="adoption-and-readiness" class="level3" data-number="19.2.6">
+<h3 data-number="19.2.6" class="anchored" data-anchor-id="adoption-and-readiness"><span class="header-section-number">19.2.6</span> Adoption and readiness</h3>
+<p>Chapter 18 ended on a warning that deployment is not adoption. Whether people adopt an application depends on whether it helps them and whether it is easy. Nielsen Norman Group separates the two. “Utility refers to whether an interface provides the features that users need,” usability “refers to how easily people can successfully complete a task using an interface,” and “To be useful, a product needs to have both utility and usability” <span class="citation" data-cites="budiu2026">(<a href="../references.html#ref-budiu2026" role="doc-biblioref">Budiu, 2026</a>)</span>. When an application is hard to use, “people usually leave” <span class="citation" data-cites="budiu2026">(<a href="../references.html#ref-budiu2026" role="doc-biblioref">Budiu, 2026</a>)</span>. For field sales, this means going back to the spreadsheet (risk R-11). Davis’s research on why people accept new technology reached a compatible result. In two studies of 152 users and four application programs, both perceived usefulness and perceived ease of use went with use, but “usefulness had a significantly greater correlation with usage behavior than did ease of use” <span class="citation" data-cites="davis1989">(<a href="../references.html#ref-davis1989" role="doc-biblioref">Davis, 1989</a>)</span>. For the pilot, that is a reason to ask field sales whether the early approval answer helps them, as well as whether the page is easy.</p>
+<p>We measure satisfaction by asking. GOV.UK notes that “There is no formal guidance on what questions you must ask,” but “You should at least have an open-ended question about how to improve the service” <span class="citation" data-cites="govuk2021b">(<a href="../references.html#ref-govuk2021b" role="doc-biblioref">Government Digital Service, 2021b</a>)</span>.</p>
+<p><strong>Organizational readiness</strong> is whether the people and processes around an application are ready for it. This includes trained users, a support channel, an owner for each measure, a working fallback, and leaders who will act on the results. Readiness also has levels. A <strong>pilot-ready</strong> application is good enough for a limited, monitored trial with people who know they are in one. A <strong>production-ready</strong> application, however, is good enough for everyone, without special support (<a href="#tbl-ch19-ready" class="quarto-xref">Table&nbsp;<span>19.2</span></a>).</p>
+<div id="tbl-ch19-ready" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch19-ready-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;19.2: What a pilot needs and what everyone needs (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch19-ready-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 45%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Area</th>
+<th style="text-align: left;">Pilot-ready: v1.7</th>
+<th style="text-align: left;">Production-ready: still needed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Sign-in</td>
+<td style="text-align: left;">Pilot passwords with a sign-in limit (R-3, accepted for the pilot)</td>
+<td style="text-align: left;">The company’s sign-in service</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accounting</td>
+<td style="text-align: left;">Accounts Payable types lines from the application</td>
+<td style="text-align: left;">The export file (US-4)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Approver away</td>
+<td style="text-align: left;">No delegation (R-8, open)</td>
+<td style="text-align: left;">A rule from Renée</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Support</td>
+<td style="text-align: left;">The reader in a support channel for two weeks</td>
+<td style="text-align: left;">IT’s usual support, with the runbook</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Scale</td>
+<td style="text-align: left;">35 people</td>
+<td style="text-align: left;">420 people (measured at company scale in Chapter 18)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="pilots-and-gono-go-decisions" class="level3" data-number="19.2.7">
+<h3 data-number="19.2.7" class="anchored" data-anchor-id="pilots-and-gono-go-decisions"><span class="header-section-number">19.2.7</span> Pilots and go/no-go decisions</h3>
+<p>A pilot is a limited, monitored use of an application by real users, with success measures and conditions for stopping (Chapter 1). Government services work in stages the same way: “You’ll start in private beta by inviting a limited number of people to use your service,” and only “Once you’ve improved the service and you’re confident you can run it at scale” does it open to everyone <span class="citation" data-cites="govuk2021a">(<a href="../references.html#ref-govuk2021a" role="doc-biblioref">Government Digital Service, 2021a</a>)</span>. A <strong>go/no-go decision</strong> is the decision at the end of a stage. The choices are to continue, to change and try again, or to stop, and the result is judged against criteria written down before the stage began.</p>
+</section>
+</section>
+<section id="think-before-you-code" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="think-before-you-code"><span class="header-section-number">19.3</span> Think Before You Code</h2>
+<p>Before writing any of the model, the team wrote down predictions. Kofi expected buying to cost less staff time and more cash. The reader expected adoption to matter more than any other estimate, because every benefit is multiplied by it. Marcus expected the analysis to show the application saving Accounts Payable its two days a week. Renée asked for one thing: “If the answer is ‘don’t,’ I want to know now, not in October.”</p>
+<p>Five questions came first. Which options? The team compared keeping the application with the export, keeping it as it is, Product P, and changing nothing. Over what period? The analysis covers three years from a rollout decision. Whose figures? Each estimate comes from its owner. What is sunk? Everything spent before July 12 is. Which benefits are cash? None of the staff time is.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think Before You Code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Make your own predictions before reading the results.</p>
+<ol type="1">
+<li>The company has already spent $79,200 on the application. Should that make leadership more willing to continue, less willing, or neither? Give your reason in one sentence.</li>
+<li>Put these in order of how much each could move the three-year value: adoption, maintenance hours, approvers’ minutes, and Accounts Payable’s typing.</li>
+<li>Each estimate has a lowest, a most likely, and a highest value. If you add up the most likely values, is the sum the most likely total? Say why, or why not.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="working-with-ai" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="working-with-ai"><span class="header-section-number">19.4</span> Working with AI</h2>
+<p>On July 12, before the owners’ estimates came in, the reader asked an assistant to “simulate the ROI of our expense app over three years,” pasting Chapter 1’s figures, Renée’s hourly rates, and the hours spent so far. The file below is a constructed teaching example of the code such a request produces, and the team ran it:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch19/assistant_simulation.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="examples/ch19/assistant_simulation.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A constructed teaching example: a simulation of the kind an assistant writes when</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># asked to "simulate the ROI of our expense app over three years." Kept for review;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># not used. (Kestrel Ridge Outfitters is fictional.)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">42</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">10000</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>reports_per_year <span class="op">=</span> <span class="dv">7200</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>ap_hourly_rate <span class="op">=</span> <span class="fl">41.0</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>minutes_saved <span class="op">=</span> np.random.normal(<span class="fl">6.9</span>, <span class="fl">2.0</span>, N)  <span class="co"># AP minutes saved per report</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>adoption <span class="op">=</span> np.random.normal(<span class="fl">0.80</span>, <span class="fl">0.15</span>, N)  <span class="co"># share of employees using the app</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>annual_savings <span class="op">=</span> reports_per_year <span class="op">*</span> adoption <span class="op">*</span> minutes_saved <span class="op">/</span> <span class="dv">60</span> <span class="op">*</span> ap_hourly_rate</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>development_cost <span class="op">=</span> <span class="fl">79200.0</span>  <span class="co"># what the project has cost so far</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>annual_running_cost <span class="op">=</span> <span class="fl">20000.0</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>total_cost <span class="op">=</span> development_cost <span class="op">+</span> annual_running_cost <span class="op">*</span> <span class="dv">3</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>roi <span class="op">=</span> (annual_savings <span class="op">*</span> <span class="dv">3</span> <span class="op">-</span> total_cost) <span class="op">/</span> total_cost</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Expected annual savings: $</span><span class="sc">{</span>annual_savings<span class="sc">.</span>mean()<span class="sc">:,.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Expected 3-year ROI: </span><span class="sc">{</span>roi<span class="sc">.</span>mean()<span class="sc">:.2%}</span><span class="ss">"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Recommendation:"</span>, <span class="st">"proceed"</span> <span class="cf">if</span> roi.mean() <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">"do not proceed"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="text" data-output="examples/ch19/assistant_simulation.py"><code>Expected annual savings: $27,197.78
+Expected 3-year ROI: -41.38%
+Recommendation: do not proceed</code></pre>
+<p>The answer looks precise, with savings to the cent and a recommendation. However, each line deserves a question (<a href="#tbl-ch19-assistant" class="quarto-xref">Table&nbsp;<span>19.3</span></a>).</p>
+<div id="tbl-ch19-assistant" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch19-assistant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;19.3: An assistant’s simulation, reviewed (constructed teaching example)
+</figcaption>
+<div aria-describedby="tbl-ch19-assistant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What the code does</th>
+<th style="text-align: left;">Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Counts the $79,200 already spent</td>
+<td style="text-align: left;">Sunk: no option changes it. Without it, the same arithmetic gives a positive return, so the recommendation turns on money already gone</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Draws adoption from a normal distribution</td>
+<td style="text-align: left;">945 of 10,000 trials have more than everyone using the application</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Saves 6.9 minutes a report on average</td>
+<td style="text-align: left;">Half the trials save more time than Accounts Payable spends, 4 save negative time, and without the export v1.7 can save at most 2.1 minutes (Marcus’s log)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leaves out approvers’ time</td>
+<td style="text-align: left;">One of the three largest estimates in the sensitivity analysis below</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reports a mean to the cent</td>
+<td style="text-align: left;">False precision: no range and no chance of a loss, which GAO warns against</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Calls <code class="nobreak">np.random.seed(42)</code></td>
+<td style="text-align: left;">NumPy’s older interface; NumPy recommends “transitioning to Generator as you can” <span class="citation" data-cites="numpy2026a">(<a href="../references.html#ref-numpy2026a" role="doc-biblioref">NumPy Developers, n.d.-d</a>)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Three tests in <code class="nobreak">test_value.py</code> check the first three rows against the assistant’s own trials. Its “do not proceed” agrees with the team’s verdict below on v1.7 as it is. However, it got there for the wrong reasons, and a conclusion that agrees with yours is not evidence that the reasoning is sound.</p>
+<p>When asked which costs the team might have missed, the same assistant (again a constructed teaching example) listed training time, the cost of leaving a vendor later, and the missing export, all of which were useful. It also offered that “industry studies put the cost of processing one expense report at about $58,” with no source. The team could not find such a study, and Marcus’s log, a week of real minutes at Kestrel Ridge, made it unnecessary. When we meet an unsourced number, we should treat it as a reason to measure rather than as an input.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>CRIT in Action · pilot evaluation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<pre class="text"><code>Context: Kestrel Ridge Outfitters (fictional) plans an eight-week pilot of an expense
+application with 35 people. Attached: the measures with their baselines, targets,
+sources, and owners, and the stop conditions, all agreed before the pilot. No results
+exist yet.
+Role: Act as a skeptical reviewer who wants the pilot to be able to fail.
+Interview: Before commenting, ask me one question at a time about how each measure will
+be collected and who could influence it. Wait for each answer.
+Task: Then list weaknesses in the plan: measures that could improve while the business
+got worse, targets a pilot this size can't judge, and results that would leave us unable
+to decide. Suggest no figures of your own, and cite no outside figure without a source.</code></pre>
+<p>Compare this with “simulate the ROI of our expense app,” which produced a recommendation nobody had defined success for. Asking for weaknesses before there are results is cheaper, and the answers are harder to argue with afterward. If the assistant asks, “Who records Accounts Payable’s minutes?”, the answer is Marcus. This shows a risk worth discussing, because the person who benefits from a good result is also the one measuring it. Deciding what to do about that is Sam’s and Renée’s work.</p>
+</div>
+</div>
+</section>
+<section id="under-the-hood" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="under-the-hood"><span class="header-section-number">19.5</span> Under the Hood</h2>
+<p>The team’s analysis is five short files in <code class="nobreak">examples/ch19</code>. First, <code class="nobreak">estimates.py</code> holds every estimate as a <code class="nobreak">Range</code> (lowest, most likely, highest) with its owner, and describes each option as lists of costs and benefits in the same terms. Next, <code class="nobreak">costs.py</code> computes the point estimate with <code class="nobreak">Decimal</code>, using each most likely value. <code class="nobreak">sensitivity.py</code> then moves one estimate at a time, and <code class="nobreak">figure.py</code> draws the result. Finally, <code class="nobreak">simulate.py</code> draws every estimate thousands of times:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch19/simulate.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="examples/ch19/simulate.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""A Monte Carlo simulation of each option's three-year net value (fictional case).</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">Every uncertain estimate is drawn from a triangular distribution between its lowest</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">and highest values, peaking at the most likely one; each trial uses one draw of every</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">estimate. Money is whole cents in int64, so sums are exact; times and shares are</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">floats, and each product is rounded to the cent, as costs.py rounds with Decimal.</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> costs <span class="im">import</span> likely, totals</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> estimates <span class="im">import</span> ADOPTION, OPTIONS, RATE, REPORTS_PER_YEAR, YEARS, Option, Range</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>SEED, TRIALS <span class="op">=</span> <span class="dv">20270714</span>, <span class="dv">20_000</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw(rng: np.random.Generator, estimate: Range, trials: <span class="bu">int</span>) <span class="op">-&gt;</span> np.ndarray:</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> estimate.low <span class="op">==</span> estimate.high:  <span class="co"># a known value, not an estimate</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.full(trials, estimate.low)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rng.triangular(estimate.low, estimate.likely, estimate.high, trials)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cents(dollars: Decimal) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">int</span>(dollars <span class="op">*</span> <span class="dv">100</span>)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> net_value(option: Option, rng: np.random.Generator, trials: <span class="bu">int</span>) <span class="op">-&gt;</span> np.ndarray:</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Benefit minus cost over YEARS, in cents, one value per trial."""</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    net <span class="op">=</span> np.zeros(trials, dtype<span class="op">=</span>np.int64)</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> item <span class="kw">in</span> option.costs:</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        times <span class="op">=</span> YEARS <span class="cf">if</span> item.yearly <span class="cf">else</span> <span class="dv">1</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>        hours <span class="op">=</span> draw(rng, item.hours, trials)</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>        staff <span class="op">=</span> np.rint(hours <span class="op">*</span> cents(RATE[item.rate])).astype(np.int64)</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>        net <span class="op">-=</span> (cents(item.dollars) <span class="op">+</span> staff) <span class="op">*</span> times</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> option.benefits:</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>        reports <span class="op">=</span> REPORTS_PER_YEAR <span class="op">*</span> YEARS <span class="op">*</span> draw(rng, ADOPTION, trials)</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> saving <span class="kw">in</span> option.benefits:</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>            hours <span class="op">=</span> draw(rng, saving.minutes, trials) <span class="op">*</span> reports <span class="op">/</span> <span class="dv">60</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>            net <span class="op">+=</span> np.rint(hours <span class="op">*</span> cents(RATE[saving.rate])).astype(np.int64)</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> net</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate(seed: <span class="bu">int</span> <span class="op">=</span> SEED, trials: <span class="bu">int</span> <span class="op">=</span> TRIALS) <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">str</span>, np.ndarray]:</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {option.name: net_value(option, rng, trials) <span class="cf">for</span> option <span class="kw">in</span> OPTIONS}</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dollars(amount_in_cents: <span class="bu">int</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    rounded <span class="op">=</span> <span class="bu">round</span>(Decimal(<span class="bu">int</span>(amount_in_cents)) <span class="op">/</span> <span class="dv">100</span>, <span class="op">-</span><span class="dv">3</span>)  <span class="co"># to the nearest $1,000</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"$</span><span class="sc">{</span>rounded<span class="sc">:,.0f}</span><span class="ss">"</span> <span class="cf">if</span> rounded <span class="op">&gt;=</span> <span class="dv">0</span> <span class="cf">else</span> <span class="ss">f"-$</span><span class="sc">{</span><span class="op">-</span>rounded<span class="sc">:,.0f}</span><span class="ss">"</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> simulate()</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>TRIALS<span class="sc">:,}</span><span class="ss"> trials, seed </span><span class="sc">{</span>SEED<span class="sc">}</span><span class="ss"> (fictional estimates)"</span>)</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">''</span><span class="sc">:30}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'P10'</span><span class="sc">:&gt;9}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'P50'</span><span class="sc">:&gt;9}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'P90'</span><span class="sc">:&gt;9}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Loss'</span><span class="sc">:&gt;5}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Point'</span><span class="sc">:&gt;6}</span><span class="ss">"</span>)</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> option <span class="kw">in</span> OPTIONS:</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>        net <span class="op">=</span> results[option.name]</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>        p10, p50, p90 <span class="op">=</span> np.percentile(net, [<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">90</span>], method<span class="op">=</span><span class="st">"lower"</span>)</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> np.mean(net <span class="op">&lt;</span> <span class="dv">0</span>)  <span class="co"># the share of trials that lose money</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>        point <span class="op">=</span> totals(option, likely(ADOPTION.likely)).net  <span class="co"># costs.py's estimate</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>        reached <span class="op">=</span> np.mean(net <span class="op">&gt;=</span> cents(point))</span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"</span><span class="sc">{</span>option<span class="sc">.</span>name<span class="sc">:30}</span><span class="ss"> </span><span class="sc">{</span>dollars(p10)<span class="sc">:&gt;9}</span><span class="ss"> </span><span class="sc">{</span>dollars(p50)<span class="sc">:&gt;9}</span><span class="ss"> </span><span class="sc">{</span>dollars(p90)<span class="sc">:&gt;9}</span><span class="ss">"</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f" </span><span class="sc">{</span>loss<span class="sc">:&gt;5.0%}</span><span class="ss"> </span><span class="sc">{</span>reached<span class="sc">:&gt;6.0%}</span><span class="ss">"</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>NumPy works on <strong>arrays</strong>, which are blocks of values of one type that are processed together. NumPy’s introduction says it “shines when there are large quantities of ‘homogeneous’ (same-type) data,” which it makes “faster, more memory efficient, and more convenient to use than less restrictive data structures” <span class="citation" data-cites="numpy2026d">(<a href="../references.html#ref-numpy2026d" role="doc-biblioref">NumPy Developers, n.d.-a</a>)</span>. In <code class="nobreak">net_value</code>, <code class="nobreak">hours</code>, <code class="nobreak">staff</code>, and <code class="nobreak">net</code> each hold one value per trial, 20,000 of them. This allows <code>net -= ...</code> to update them all in one statement, with no loop over trials.</p>
+<p>Random numbers come from a generator, and a <strong>seed</strong> fixes its sequence. NumPy’s documentation says that “users will create a Generator instance with default_rng,” and that its generators “are deterministic sequences and can be reproduced by specifying a seed integer” <span class="citation" data-cites="numpy2026a">(<a href="../references.html#ref-numpy2026a" role="doc-biblioref">NumPy Developers, n.d.-d</a>)</span>. Since the same seed gives us the same trials, anyone can check the result. The function <code class="nobreak">default_rng</code> is “the recommended constructor for the random number class Generator” <span class="citation" data-cites="numpy2026b">(<a href="../references.html#ref-numpy2026b" role="doc-biblioref">NumPy Developers, n.d.-c</a>)</span>. Each estimate is drawn with <code class="nobreak">triangular</code>, which samples “over the interval [left, right],” with a peak at the mode, which “must fulfill the condition left &lt;= mode &lt;= right” <span class="citation" data-cites="numpy2026c">(<a href="../references.html#ref-numpy2026c" role="doc-biblioref">NumPy Developers, n.d.-b</a>)</span>. That is GAO’s three-point estimate, and its draws cannot leave the range. Therefore, no trial has more than everyone using the application.</p>
+<p>Money stays exact. Each trial’s net value is a whole number of cents in a 64-bit integer, <code class="nobreak">np.int64</code>. Times and shares are floats, and each product of hours and an hourly rate in cents is rounded to the cent with <code class="nobreak">np.rint</code>, as <code class="nobreak">costs.py</code> rounds with <code class="nobreak">Decimal</code>. Integers add without rounding error; thus, the rounding happens in one place, at the cent. Adoption is drawn once per trial and shared by every benefit, because if fewer people use the application, then every saving falls together. <code>np.percentile(..., method="lower")</code> returns values from the trials themselves, and <code>np.mean(net &lt; 0)</code> is the share of trials that lose money, because <code class="nobreak">True</code> counts as 1.</p>
+<p>The figure is drawn with Matplotlib’s object-oriented style, which its guide suggests “particularly for complicated plots, and functions and scripts that are intended to be reused as part of a larger project” <span class="citation" data-cites="matplotlib2026a">(<a href="../references.html#ref-matplotlib2026a" role="doc-biblioref">Matplotlib Development Team, n.d.-b</a>)</span>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>examples/ch19/figure.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="examples/ch19/figure.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Draw the simulated three-year net value of three options (fictional case).</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">One histogram outline per option, from simulate.py's trials, saved as the PNG the</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">chapter shows. Line styles differ as well as colors, so the figure reads in print.</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> simulate <span class="im">import</span> simulate</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>FIGURE <span class="op">=</span> Path(<span class="st">"figures/net-value.png"</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>STYLES <span class="op">=</span> {</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Keep building, with the export"</span>: <span class="st">"-"</span>,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"v1.7 as it is, no export"</span>: <span class="st">"--"</span>,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Buy Product P"</span>: <span class="st">":"</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw(path: Path <span class="op">=</span> FIGURE) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> simulate()</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">3.4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    bins <span class="op">=</span> np.arange(<span class="op">-</span><span class="dv">120</span>, <span class="fl">80.1</span>, <span class="fl">2.5</span>)  <span class="co"># thousands of dollars: $2,500 a bin</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, style <span class="kw">in</span> STYLES.items():</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        thousands <span class="op">=</span> results[name] <span class="op">/</span> <span class="dv">100_000</span>  <span class="co"># cents to thousands, for the axis only</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        ax.hist(</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>            thousands,</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>            bins<span class="op">=</span>bins,</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>            histtype<span class="op">=</span><span class="st">"step"</span>,</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>            linestyle<span class="op">=</span>style,</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>            linewidth<span class="op">=</span><span class="fl">1.5</span>,</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span>name,</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"black"</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="dv">0</span>, <span class="dv">1700</span>)  <span class="co"># room above the outlines for the legend</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"Three-year net value (thousands of dollars)"</span>)</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"Trials (of 20,000)"</span>)</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>    ax.legend(frameon<span class="op">=</span><span class="va">False</span>, loc<span class="op">=</span><span class="st">"upper right"</span>)</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>    path.parent.mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>    fig.savefig(path, dpi<span class="op">=</span><span class="dv">200</span>, metadata<span class="op">=</span>{<span class="st">"Software"</span>: <span class="va">None</span>})</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>    plt.close(fig)</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>    draw()</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"saved </span><span class="sc">{</span>FIGURE<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code class="nobreak">plt.subplots</code> returns a Figure, “The whole figure,” and an Axes, which “contains a region for plotting data” <span class="citation" data-cites="matplotlib2026a">(<a href="../references.html#ref-matplotlib2026a" role="doc-biblioref">Matplotlib Development Team, n.d.-b</a>)</span>. Then <code class="nobreak">ax.hist</code> will “Compute and plot a histogram” <span class="citation" data-cites="matplotlib2026b">(<a href="../references.html#ref-matplotlib2026b" role="doc-biblioref">Matplotlib Development Team, n.d.-a</a>)</span>. With <code class="nobreak">histtype="step"</code> we get outlines, which allows three distributions to share one chart. Each has its own line style as well as its own color, so the figure still reads in print. The bins are fixed at $2,500, so the three outlines are counted on the same scale. Dividing cents by 100,000 makes floats for the axis only, and nothing drawn feeds back into a calculation.</p>
+</section>
+<section id="verify-the-solution" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="verify-the-solution"><span class="header-section-number">19.6</span> Verify the Solution</h2>
+<pre class="text" data-pytest="examples/ch19/test_value.py"><code>............                                                             [100%]
+12 passed in 0.74s</code></pre>
+<p>The tests use three kinds of oracle. The first is arithmetic by hand. The cost and benefit of keeping the application, written out in the test from <code class="nobreak">estimates.py</code>, must equal <code class="nobreak">costs.py</code>’s totals. The second is the point estimate itself. With every estimate fixed at its most likely value, every trial of the simulation must equal <code class="nobreak">costs.py</code>’s answer to the cent, for every option. Two programs written differently, one with <code class="nobreak">Decimal</code> and one with NumPy integers, agree, which is evidence for both. The third is meaning. A share must stay between 0 and 1, and the assistant’s draws break this rule. Furthermore, two tests check reproducibility. The same seed gives the same trials, and five other seeds move the median by less than $1,000 and the chance of a loss by less than two percentage points, so 20,000 trials are enough. The last test draws the figure again and compares it, pixel by pixel, with the file this chapter shows.</p>
+<section id="the-point-estimate" class="level3" data-number="19.6.1">
+<h3 data-number="19.6.1" class="anchored" data-anchor-id="the-point-estimate"><span class="header-section-number">19.6.1</span> The point estimate</h3>
+<pre class="text" data-output="examples/ch19/costs.py"><code>3 years, most likely values (fictional estimates, July 2027)
+                                    Cost      Cash   Benefit       Net   ROI
+Keep building, with the export   $81,100   $12,060   $98,960   $17,860   22%
+v1.7 as it is, no export         $78,220   $12,060   $51,286  -$26,934  -34%
+Buy Product P                   $157,152  $140,520   $98,960  -$58,192  -37%
+Change nothing                        $0        $0        $0        $0     -
+Not counted: $79,200 already spent (sunk)
+The pilot: 35 people, eight weeks: $4,779 of staff time, $0 cash</code></pre>
+<p>At its most likely values, keeping the application, with the export, returns $17,860 over three years on $81,100 of cost. v1.7 as it is loses $26,934. The reason for this is that without the export, Accounts Payable keeps typing every line, and what is left of the savings does not pay for running it. Product P loses more. $140,520 of its cost is cash, while its benefits, the same as building’s, are hours. Kofi’s prediction held, since buying needs about a quarter of building’s staff time and more than ten times its cash. The pilot itself costs $4,779 of staff time and no cash.</p>
+</section>
+<section id="the-range" class="level3" data-number="19.6.2">
+<h3 data-number="19.6.2" class="anchored" data-anchor-id="the-range"><span class="header-section-number">19.6.2</span> The range</h3>
+<pre class="text" data-output="examples/ch19/simulate.py"><code>20,000 trials, seed 20270714 (fictional estimates)
+                                     P10       P50       P90  Loss  Point
+Keep building, with the export  -$21,000    $4,000   $28,000   43%    23%
+v1.7 as it is, no export        -$56,000  -$35,000  -$15,000   99%    30%
+Buy Product P                   -$86,000  -$66,000  -$45,000  100%    32%
+Change nothing                        $0        $0        $0    0%   100%</code></pre>
+<p>From these results, we see that the point estimate is optimistic. Keeping the application loses money in 43 percent of trials, its median is about $4,000, and it reaches the point estimate’s $17,860 in only 23 percent. The reason is the shape of the estimates. Maintenance hours lean high (120, 200, 360) and adoption leans low (55, 85, 98 percent), so a typical draw costs more and saves less than the most likely values. This means that adding up most likely values does not give us the most likely total. GAO’s guide shows the same effect in its own example, where the point estimate had about a 15 percent chance of being enough: “an optimistic estimate in light of the risks to the program” <span class="citation" data-cites="gao2020">(<a href="../references.html#ref-gao2020" role="doc-biblioref">U.S. Government Accountability Office, 2020, p. 148</a>)</span>.</p>
+<div id="fig-ch19-net-value" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Histogram outlines of three-year net value in thousands of dollars, with a vertical line at zero. Buy Product P, dotted, lies entirely left of zero, centered near minus 66. v1.7 as it is, no export, dashed, is centered near minus 35 and almost entirely below zero. Keep building, with the export, solid, is centered near plus 4 and spans from about minus 55 to plus 75, with a large share of its area on each side of zero.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch19-net-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../examples/ch19/figures/net-value.png" class="img-fluid figure-img" alt="Histogram outlines of three-year net value in thousands of dollars, with a vertical line at zero. Buy Product P, dotted, lies entirely left of zero, centered near minus 66. v1.7 as it is, no export, dashed, is centered near minus 35 and almost entirely below zero. Keep building, with the export, solid, is centered near plus 4 and spans from about minus 55 to plus 75, with a large share of its area on each side of zero.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch19-net-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.1: Three-year net value of three options in 20,000 simulated trials (fictional estimates, July 2027). Changing nothing, not drawn, is zero in every trial.
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-ch19-net-value" class="quarto-xref">Figure&nbsp;<span>19.1</span></a> shows all three. v1.7 as it is loses money in 99 percent of trials and Product P loses money in all of them. Changing nothing is zero in every trial, but it leaves the audit finding where it is.</p>
+</section>
+<section id="what-moves-the-answer" class="level3" data-number="19.6.3">
+<h3 data-number="19.6.3" class="anchored" data-anchor-id="what-moves-the-answer"><span class="header-section-number">19.6.3</span> What moves the answer</h3>
+<pre class="text" data-output="examples/ch19/sensitivity.py"><code>Keep building, with the export: three-year net value, most likely $17,860
+Estimate, set to its low and then its high       Low      High    Swing
+Approver minutes saved (Aisha)               -$2,948   $49,072  $52,020
+Maintenance hours a year (Kofi)              $35,140  -$16,700  $51,840
+Adoption: share of reports (Sam)            -$17,067   $32,996  $50,062
+AP minutes saved: keying (Marcus)             $1,551   $26,643  $25,092
+AP minutes saved: chasing (Marcus)           $10,333   $22,879  $12,546
+Operations hours a year (Hollis)             $21,820    $9,940  $11,880
+Company sign-in hours (Hollis)               $19,300   $14,980   $4,320
+Export file hours, US-4 (Kofi)               $19,012   $16,132   $2,880</code></pre>
+<p>Three estimates each swing the three-year value by about $50,000: approvers’ minutes, maintenance hours, and adoption. The reader’s prediction was partly right, because adoption is among them, but it is not first. None of the three can be settled at a desk. They are measured by people using the application for their real work, which is what a pilot is for. At $4,779, the pilot buys information about three estimates worth about $50,000 each. Marcus’s prediction, however, failed outright. v1.7 saves at most a fraction of Accounts Payable’s two days, and the export decides whether the application is worth keeping at all.</p>
+</section>
+</section>
+<section id="when-things-go-wrong" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="when-things-go-wrong"><span class="header-section-number">19.7</span> When Things Go Wrong</h2>
+<div id="tbl-ch19-failures" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch19-failures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;19.4: Common failures in evaluating an application’s value
+</figcaption>
+<div aria-describedby="tbl-ch19-failures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 44%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Failure</th>
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Prevention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Sunk costs counted</td>
+<td style="text-align: left;">An option looks worse, or better, because of money already spent</td>
+<td style="text-align: left;">Ask of each cost whether any option would change it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">One number</td>
+<td style="text-align: left;">A point estimate presented as the answer</td>
+<td style="text-align: left;">Show a range and the chance of a loss</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unbounded draws</td>
+<td style="text-align: left;">Shares above 100 percent, negative times</td>
+<td style="text-align: left;">Bounded distributions, and tests of the bounds</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A benefit no step delivers</td>
+<td style="text-align: left;">Savings the software can’t produce, such as typing without an export</td>
+<td style="text-align: left;">Trace each benefit to a step that disappears</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Time counted as cash</td>
+<td style="text-align: left;">“Savings” that no budget will show</td>
+<td style="text-align: left;">Report cash separately</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No seed</td>
+<td style="text-align: left;">Results that change with each run and can’t be checked</td>
+<td style="text-align: left;">Seed the generator and record the seed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Adoption assumed</td>
+<td style="text-align: left;">A rollout plan that assumes everyone uses it</td>
+<td style="text-align: left;">Measure take-up weekly (R-11)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Targets set afterward</td>
+<td style="text-align: left;">Every result can be called a success</td>
+<td style="text-align: left;">Measures, targets, and stop conditions agreed before the pilot</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Ethics Check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“Accounts Payable minutes saved” is a benefit in a spreadsheet, but it is also a question in someone’s mind: <em>whose hours?</em> Report what the time will be used for, and decide it with the people affected. Do not let a value analysis be the way a colleague learns that a job is changing.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Business Impact
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Without the analysis, the pilot would have run on v1.7 and measured an Accounts Payable saving that v1.7 cannot deliver. With it, the export moved from Should Have to a condition for rollout, and Product P was rejected on cash and on fit. Furthermore, the pilot was designed to measure the three estimates that decide the answer, for about $4,800 of staff time.</p>
+</div>
+</div>
+</section>
+<section id="the-business-decision" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="the-business-decision"><span class="header-section-number">19.8</span> The Business Decision</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Stakeholder Decision
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>July 12–23 (fictional).</strong></p>
+<ol type="1">
+<li><strong>Valuing time and the deadline (Renée Okafor, July 12):</strong> staff time is valued at its loaded cost and reported apart from cash; the analysis covers three years from a rollout decision on Thursday, September 30, her deadline, so that any rollout finishes before the year-end close; costs spent before July 12 are sunk.</li>
+<li><strong>Build or buy (Renée and Sam Whitfield, July 21):</strong> keep building for the pilot; do not buy Product P. Revisit buying if maintenance passes 30 hours a month for two months in a row, or if neither Kofi nor the reader can maintain the application (R-13).</li>
+<li><strong>The export (Sam with Renée and Marcus Lindqvist, July 21):</strong> US-4 becomes a condition for rollout. Kofi Asante builds it as v1.8 during the pilot, and Marcus tests the import in the accounting system’s test company.</li>
+<li><strong>Measures (Sam and each owner, July 22):</strong> the KPIs, baselines, and targets in <a href="#tbl-ch19-kpis" class="quarto-xref">Table&nbsp;<span>19.5</span></a>.</li>
+<li><strong>Stop conditions (Renée, Elena Vargas, Aisha Rahman, and Hollis Grant, July 22):</strong> any line needing approval paid without one stops the pilot; any exposure of employee data stops it; any explanation in the weekly sample that contradicts a record switches every explanation to the template until reviewed; an outage not restored within the RTO pauses it.</li>
+<li><strong>Rollback (Hollis and Marcus, July 22):</strong> the spreadsheet process stays in place during the pilot. Anyone can return to it, and lines already in the application are paid from the application.</li>
+<li><strong>Go/no-go for rollout (Renée and Sam, July 22), decided September 30:</strong> no stop condition met; every target in <a href="#tbl-ch19-kpis" class="quarto-xref">Table&nbsp;<span>19.5</span></a> met; v1.8’s export passed Marcus’s test; the company’s sign-in ready; and the simulation, re-run with the pilot’s measurements, gives keeping the application less than a 25 percent chance of a loss.</li>
+<li><strong>The pilot (Sam, July 23):</strong> recommend to leadership a pilot with field sales (35 people) from Monday, August 2 to Friday, September 24, with a review on Friday, August 27 and a baseline survey of field sales and approvers in the week of July 26. The pilot also counts card and typed lines (Chapter 15) and includes at least one participant who uses assistive technology.</li>
+</ol>
+</div>
+</div>
+<div id="tbl-ch19-kpis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch19-kpis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;19.5: Pilot measures, baselines, and targets, agreed July 22 (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch19-kpis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 17%">
+<col style="width: 22%">
+<col style="width: 18%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measure</th>
+<th style="text-align: left;">Baseline</th>
+<th style="text-align: left;">Target</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Lines needing approval paid with one recorded</td>
+<td style="text-align: left;">Audit: 14 of 120 reports had gaps</td>
+<td style="text-align: left;">100 percent (a stop condition)</td>
+<td style="text-align: left;">Weekly check of every payment</td>
+<td style="text-align: left;">Elena</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Median days from submission to payment</td>
+<td style="text-align: left;">17</td>
+<td style="text-align: left;">9 or fewer</td>
+<td style="text-align: left;">Accounts Payable’s records</td>
+<td style="text-align: left;">Marcus</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Share of the group’s lines entered in the application</td>
+<td style="text-align: left;">None (new)</td>
+<td style="text-align: left;">90 percent by week 6</td>
+<td style="text-align: left;">The application and Accounts Payable</td>
+<td style="text-align: left;">Sam</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accounts Payable minutes per pilot report</td>
+<td style="text-align: left;">6.9</td>
+<td style="text-align: left;">Chasing under 1; typing measured</td>
+<td style="text-align: left;">Marcus’s log</td>
+<td style="text-align: left;">Marcus</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Approvers’ minutes per report</td>
+<td style="text-align: left;">2–5 (Aisha’s estimate)</td>
+<td style="text-align: left;">Measured on 15 timed approvals</td>
+<td style="text-align: left;">Timed sample</td>
+<td style="text-align: left;">Aisha</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maintenance hours</td>
+<td style="text-align: left;">200 a year (Kofi’s estimate)</td>
+<td style="text-align: left;">No more than 6 a week</td>
+<td style="text-align: left;">The team’s weekly log</td>
+<td style="text-align: left;">Kofi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Satisfaction of submitters and approvers</td>
+<td style="text-align: left;">Survey, week of July 26</td>
+<td style="text-align: left;">Not lower than the baseline</td>
+<td style="text-align: left;">Survey in weeks 4 and 8</td>
+<td style="text-align: left;">Sam</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Explanations that contradict a record</td>
+<td style="text-align: left;">None (new)</td>
+<td style="text-align: left;">0 in a weekly sample of 25 (a stop condition)</td>
+<td style="text-align: left;">Hand check</td>
+<td style="text-align: left;">Aisha</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Health checks passed in working hours</td>
+<td style="text-align: left;">None (new)</td>
+<td style="text-align: left;">99 percent</td>
+<td style="text-align: left;">The operations report (Chapter 18)</td>
+<td style="text-align: left;">Hollis</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The risk register gained two risks, and R-11 gained a measure:</p>
+<div id="tbl-ch19-risks" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch19-risks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;19.6: Changes to the risk register at the pilot recommendation (fictional case)
+</figcaption>
+<div aria-describedby="tbl-ch19-risks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 23%">
+<col style="width: 14%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 22%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Risk</th>
+<th style="text-align: left;">Likelihood</th>
+<th style="text-align: left;">Impact</th>
+<th style="text-align: left;">Owner</th>
+<th style="text-align: left;">Response</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">R-11</td>
+<td style="text-align: left;">Field sales keep using the spreadsheet</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Marcus</td>
+<td style="text-align: left;">Training; support; weekly take-up, 90 percent by week 6</td>
+<td style="text-align: left;">Monitored</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R-12</td>
+<td style="text-align: left;">The export isn’t built, so Accounts Payable keeps typing and the economic case fails</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Kofi</td>
+<td style="text-align: left;">v1.8 during the pilot; a condition for rollout</td>
+<td style="text-align: left;">Open</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R-13</td>
+<td style="text-align: left;">Only two people know the code</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Sam</td>
+<td style="text-align: left;">Handoff documentation (Chapter 20); a review trigger for buying</td>
+<td style="text-align: left;">Open</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Pilot Checkpoint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Established so far:</strong> decided rules with single owners; durable storage; reviewed, versioned changes; one path through the rules for every interface; a test plan with oracles; a repair process; evidence that employees can record common lines correctly; checked explanations with a template fallback; sign-in and tested access rules; a release running in staging with backups, monitoring, and a runbook; and now a value analysis in which every figure has an owner, building beats buying, the economic case depends on the export, and a pilot can measure the three estimates that decide it, with targets and stop conditions agreed in advance.</p>
+<p><strong>Not yet established:</strong> whether leadership accepts the recommendation, and whether the team can explain it to people who were not in the room (Chapter 20).</p>
+<p><strong>Recommendation at this stage:</strong> pilot with field sales for eight weeks, on the conditions above. Do not roll out without the export.</p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">19.9</span> Chapter Summary</h2>
+<p>Renée’s questions turned evidence into a decision. The team described four options in the same terms, with every estimate given as a range by the person who owns it, and left out the $79,200 already spent. At most likely values, keeping the application with the export returns $17,860 over three years, while v1.7 as it is and Product P lose money. However, a seeded NumPy simulation showed that the point estimate was optimistic. Keeping the application loses money in 43 percent of trials, because the estimates lean toward higher costs and lower savings. A sensitivity analysis then found three estimates, approvers’ minutes, maintenance hours, and adoption, that each swing the answer by about $50,000 and can only be measured in use. An assistant’s simulation looked precise and, beyond reporting a mean to the cent, was wrong in four ways. It counted a sunk cost, which decided its recommendation; drew adoption without bounds; credited minutes that only an export could save; and left out approvers’ time. As a result of the analysis, the team recommended an eight-week pilot with measures, targets, stop conditions, and go/no-go criteria agreed in advance, and made the export a condition for rollout.</p>
+<p><strong>Key takeaways</strong></p>
+<ul>
+<li>Compare every option, changing nothing included, on the same terms.</li>
+<li>Leave out what is already spent, and count what each option would spend from now on.</li>
+<li>Separate cash from staff time, and value time at its opportunity cost.</li>
+<li>Report a range and the chance of a loss rather than one number.</li>
+<li>Adding up most likely values does not give the most likely total.</li>
+<li>A sensitivity analysis tells a pilot what to measure.</li>
+<li>Set baselines, targets, and stop conditions before the results arrive.</li>
+<li>An unsourced figure is a reason to measure.</li>
+</ul>
+<p><strong>Key terms:</strong> array · baseline · business feasibility · cashable benefit · go/no-go decision · key performance indicator · Monte Carlo simulation · opportunity cost · organizational readiness · pilot-ready · point estimate · production-ready · return on investment · seed · sensitivity analysis · stop condition · sunk cost · three-point estimate · total cost of ownership</p>
+</section>
+<section id="exercises" class="level2" data-number="19.10">
+<h2 data-number="19.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">19.10</span> Exercises</h2>
+<p>Attempt every exercise without an AI assistant except those under <em>AI-assisted development</em>. Once you have an answer of your own, you may ask an assistant to challenge it.</p>
+<section id="conceptual-review" class="level3" data-number="19.10.1">
+<h3 data-number="19.10.1" class="anchored" data-anchor-id="conceptual-review"><span class="header-section-number">19.10.1</span> Conceptual review</h3>
+<ol type="1">
+<li>Explain why GAO’s life-cycle cost estimate includes sunk costs and OMB’s decision rule ignores them. Which question does each answer?</li>
+<li>Classify each of these as cashable or non-cashable: Product P’s subscription avoided, Marcus’s hours saved, a temporary worker no longer hired at month-end, faster reimbursement for Jun Park.</li>
+<li>What does the simulation tell Renée that <code class="nobreak">costs.py</code> does not? What does <code class="nobreak">sensitivity.py</code> tell her that the simulation does not?</li>
+<li>Use <a href="#tbl-ch19-ready" class="quarto-xref">Table&nbsp;<span>19.2</span></a> to explain why v1.7 can be pilot-ready but not production-ready.</li>
+</ol>
+</section>
+<section id="critical-thinking" class="level3" data-number="19.10.2">
+<h3 data-number="19.10.2" class="anchored" data-anchor-id="critical-thinking"><span class="header-section-number">19.10.2</span> Critical thinking</h3>
+<ol type="1">
+<li>Theo Brandt argues, “We’ve put $79,200 into this. We can’t stop now.” Answer him, using this chapter’s sources, and say what would make stopping the right decision.</li>
+<li>Renée asks whether to report $17,860 or $4,000 to leadership. Recommend what to report, and how, in two sentences.</li>
+</ol>
+</section>
+<section id="applied-business-exercises" class="level3" data-number="19.10.3">
+<h3 data-number="19.10.3" class="anchored" data-anchor-id="applied-business-exercises"><span class="header-section-number">19.10.3</span> Applied business exercises</h3>
+<ol type="1">
+<li><strong>Alder Creek Veterinary Group (fictional)</strong> is choosing between building and buying appointment reminders for four clinics. Write three-point estimates with owners for five costs and two benefits, compute a point estimate by hand, and say which estimate a pilot should measure first.</li>
+<li><strong>Northgate Facilities (fictional)</strong> will pilot a work-order application with two of its nine crews. Write four KPIs with baselines, targets, sources, and owners, two stop conditions, and go/no-go criteria for the rollout.</li>
+</ol>
+</section>
+<section id="code-reading" class="level3" data-number="19.10.4">
+<h3 data-number="19.10.4" class="anchored" data-anchor-id="code-reading"><span class="header-section-number">19.10.4</span> Code reading</h3>
+<p>Read <code class="nobreak">costs.py</code> and <code class="nobreak">simulate.py</code>. Where does each round to the cent? Why does <code class="nobreak">test_with_no_uncertainty_the_simulation_gives_the_point_estimate</code> expect the two programs to agree exactly, and what change to either one would break that agreement?</p>
+</section>
+<section id="ai-assisted-development" class="level3" data-number="19.10.5">
+<h3 data-number="19.10.5" class="anchored" data-anchor-id="ai-assisted-development"><span class="header-section-number">19.10.5</span> AI-assisted development</h3>
+<p>Give an assistant <code class="nobreak">estimates.py</code> and ask it to challenge the team’s assumptions: which estimates are missing, which ranges look too narrow, and which benefits no step delivers. Check every claim against the case and this chapter’s sources, reject any figure without a source, and record the tool, the date, and what you shared.</p>
+</section>
+<section id="verification" class="level3" data-number="19.10.6">
+<h3 data-number="19.10.6" class="anchored" data-anchor-id="verification"><span class="header-section-number">19.10.6</span> Verification</h3>
+<p>In a copy of <code class="nobreak">examples/ch19</code>, make one change at a time and predict which tests fail before running them: (a) in <code class="nobreak">costs.py</code>, count every cost each year (<code>times = YEARS</code>); (b) in <code class="nobreak">sensitivity.py</code>, sort by <code>row[2] - row[1]</code> without <code class="nobreak">abs</code>; (c) in <code class="nobreak">simulate.py</code>, draw adoption separately for each saving, inside the loop. One of the three is caught only by a test that has nothing to do with its mistake. Which one, what does the change do to the answer, why is that a weak catch, and what test would state the rule it breaks?</p>
+</section>
+<section id="independent-programming" class="level3" data-number="19.10.7">
+<h3 data-number="19.10.7" class="anchored" data-anchor-id="independent-programming"><span class="header-section-number">19.10.7</span> Independent programming</h3>
+<p>Work out by hand, then write as a function <code>payback_years(cost, yearly_benefit, yearly_cost)</code>, how long a cost takes to be repaid by the yearly benefit after yearly running costs. Predict the result for a cost of $12,000, a benefit of $9,000, and running costs of $4,000. Then decide what the function returns when running costs equal the benefit, and test it.</p>
+</section>
+<section id="creative-and-ethical-reasoning" class="level3" data-number="19.10.8">
+<h3 data-number="19.10.8" class="anchored" data-anchor-id="creative-and-ethical-reasoning"><span class="header-section-number">19.10.8</span> Creative and ethical reasoning</h3>
+<ol type="1">
+<li><strong>Creative.</strong> Propose a pilot that costs half as much and still answers the question that matters most. What would it no longer tell you?</li>
+<li><strong>Ethics.</strong> The median outcome is far below the most likely estimate, and the pilot’s sponsor would prefer that you lead with the larger number. What do you report, and what do you say to the sponsor?</li>
+</ol>
+</section>
+<section id="communication-and-reflection" class="level3" data-number="19.10.9">
+<h3 data-number="19.10.9" class="anchored" data-anchor-id="communication-and-reflection"><span class="header-section-number">19.10.9</span> Communication and reflection</h3>
+<ol type="1">
+<li><strong>Communication.</strong> Explain “a 43 percent chance of losing money” to someone who hears it as “it will probably fail.” Use two sentences and no formula.</li>
+<li><strong>Reflection.</strong> Think of a decision you kept supporting because of what you had already spent on it. What would you have decided without that history?</li>
+</ol>
+</section>
+</section>
+<section id="portfolio-deliverable" class="level2" data-number="19.11">
+<h2 data-number="19.11" class="anchored" data-anchor-id="portfolio-deliverable"><span class="header-section-number">19.11</span> Portfolio Deliverable</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Portfolio Evidence · Chapter 19
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Write a value and readiness evaluation of your application, and submit:</p>
+<ol type="1">
+<li>At least three options, changing nothing included, described in the same terms.</li>
+<li>Three-point estimates for each cost and benefit, each with a source or an owner, and your sunk costs listed and left out.</li>
+<li>A point estimate and a seeded simulation, with the seed, the range, and the chance of a loss.</li>
+<li>A sensitivity analysis and the estimates it tells you to measure.</li>
+<li>KPIs with baselines, targets, sources, and owners; stop conditions; and go/no-go criteria.</li>
+<li>A recommendation, which may be “not yet” or “no,” with the evidence for it.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="chapter-references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="chapter-references">Chapter References</h2>
+<p>Budiu, R. (2026, November 6). <em>Usability 101: Introduction to usability</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/" class="uri">https://www.nngroup.com/articles/usability-101-introduction-to-usability/</a></p>
+<p>Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. <em>MIS Quarterly</em>, <em>13</em>(3), 319–340. <a href="https://doi.org/10.2307/249008" class="uri">https://doi.org/10.2307/249008</a></p>
+<p>DeLone, W. H., &amp; McLean, E. R. (1992). Information systems success: The quest for the dependent variable. <em>Information Systems Research</em>, <em>3</em>(1), 60–95. <a href="https://doi.org/10.1287/isre.3.1.60" class="uri">https://doi.org/10.1287/isre.3.1.60</a></p>
+<p>Government Digital Service. (2017, December 5). <em>How to set performance metrics for your service</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service" class="uri">https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service</a></p>
+<p>Government Digital Service. (2018, June 20). <em>Measuring the benefits of your service</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits" class="uri">https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits</a></p>
+<p>Government Digital Service. (2021a, February 19). <em>How the beta phase works</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works" class="uri">https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works</a></p>
+<p>Government Digital Service. (2021b, February 19). <em>Measuring user satisfaction</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction" class="uri">https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction</a></p>
+<p>Matplotlib Development Team. (n.d.-a). <em><span class="nocase">matplotlib.axes.Axes.hist</span></em>. Matplotlib 3.11.2 documentation. Retrieved December 15, 2026, from <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.hist.html" class="uri">https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.hist.html</a></p>
+<p>Matplotlib Development Team. (n.d.-b). <em>Quick start guide</em>. Matplotlib 3.11.2 documentation. Retrieved December 15, 2026, from <a href="https://matplotlib.org/stable/users/explain/quick_start.html" class="uri">https://matplotlib.org/stable/users/explain/quick_start.html</a></p>
+<p>NumPy Developers. (n.d.-a). <em>NumPy: The absolute basics for beginners</em>. NumPy v2.5 Manual. Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/user/absolute_beginners.html" class="uri">https://numpy.org/doc/stable/user/absolute_beginners.html</a></p>
+<p>NumPy Developers. (n.d.-b). <em><span class="nocase">numpy.random.Generator.triangular</span></em>. NumPy v2.5 Manual. Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.triangular.html" class="uri">https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.triangular.html</a></p>
+<p>NumPy Developers. (n.d.-c). <em>Random Generator</em>. NumPy v2.5 Manual. Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/reference/random/generator.html" class="uri">https://numpy.org/doc/stable/reference/random/generator.html</a></p>
+<p>NumPy Developers. (n.d.-d). <em>Random sampling</em>. NumPy v2.5 Manual. Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/reference/random/index.html" class="uri">https://numpy.org/doc/stable/reference/random/index.html</a></p>
+<p>Office of Management and Budget. (1992). <em>Guidelines and discount rates for benefit-cost analysis of federal programs</em> (Circular A-94). Executive Office of the President. <a href="https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf" class="uri">https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf</a></p>
+<p>U.S. Government Accountability Office. (2020). <em>Cost estimating and assessment guide: Best practices for developing and managing program costs</em> (GAO-20-195G). U.S. Government Accountability Office. <a href="https://www.gao.gov/products/gao-20-195g" class="uri">https://www.gao.gov/products/gao-20-195g</a></p>
+</section>
+<section id="further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="further-reading">Further Reading</h2>
+<ul>
+<li>U.S. Government Accountability Office. (2020). <em>Cost estimating and assessment guide</em> (GAO-20-195G). Free to download; its chapters on sensitivity analysis and on risk and uncertainty analysis go much further than this chapter.</li>
+<li>Office of Management and Budget. (1992). <em>Guidelines and discount rates for benefit-cost analysis of federal programs</em> (Circular A-94). Short and plain on what to count, including discounting, which this chapter’s three-year comparison leaves out.</li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-budiu2026" class="csl-entry" role="listitem">
+Budiu, R. (2026, November 6). <em>Usability 101: Introduction to usability</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/">https://www.nngroup.com/articles/usability-101-introduction-to-usability/</a>
+</div>
+<div id="ref-davis1989" class="csl-entry" role="listitem">
+Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. <em>MIS Quarterly</em>, <em>13</em>(3), 319–340. <a href="https://doi.org/10.2307/249008">https://doi.org/10.2307/249008</a>
+</div>
+<div id="ref-delone1992" class="csl-entry" role="listitem">
+DeLone, W. H., &amp; McLean, E. R. (1992). Information systems success: The quest for the dependent variable. <em>Information Systems Research</em>, <em>3</em>(1), 60–95. <a href="https://doi.org/10.1287/isre.3.1.60">https://doi.org/10.1287/isre.3.1.60</a>
+</div>
+<div id="ref-govuk2017" class="csl-entry" role="listitem">
+Government Digital Service. (2017, December 5). <em>How to set performance metrics for your service</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service">https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service</a>
+</div>
+<div id="ref-govuk2018" class="csl-entry" role="listitem">
+Government Digital Service. (2018, June 20). <em>Measuring the benefits of your service</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits">https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits</a>
+</div>
+<div id="ref-govuk2021a" class="csl-entry" role="listitem">
+Government Digital Service. (2021a, February 19). <em>How the beta phase works</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works">https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works</a>
+</div>
+<div id="ref-govuk2021b" class="csl-entry" role="listitem">
+Government Digital Service. (2021b, February 19). <em>Measuring user satisfaction</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction">https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction</a>
+</div>
+<div id="ref-matplotlib2026b" class="csl-entry" role="listitem">
+Matplotlib Development Team. (n.d.-a). <em><span class="nocase">matplotlib.axes.Axes.hist</span></em>. Matplotlib 3.11.2 documentation. Retrieved December 15, 2026, from <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.hist.html">https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.hist.html</a>
+</div>
+<div id="ref-matplotlib2026a" class="csl-entry" role="listitem">
+Matplotlib Development Team. (n.d.-b). <em>Quick start guide</em>. Matplotlib 3.11.2 documentation. Retrieved December 15, 2026, from <a href="https://matplotlib.org/stable/users/explain/quick_start.html">https://matplotlib.org/stable/users/explain/quick_start.html</a>
+</div>
+<div id="ref-numpy2026d" class="csl-entry" role="listitem">
+NumPy Developers. (n.d.-a). <em><span>NumPy</span>: The absolute basics for beginners</em>. NumPy v2.5 Manual. Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/user/absolute_beginners.html">https://numpy.org/doc/stable/user/absolute_beginners.html</a>
+</div>
+<div id="ref-numpy2026c" class="csl-entry" role="listitem">
+NumPy Developers. (n.d.-b). <em><span class="nocase">numpy.random.Generator.triangular</span></em>. NumPy v2.5 Manual. Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.triangular.html">https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.triangular.html</a>
+</div>
+<div id="ref-numpy2026b" class="csl-entry" role="listitem">
+NumPy Developers. (n.d.-c). <em>Random <span>Generator</span></em>. NumPy v2.5 Manual. Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/reference/random/generator.html">https://numpy.org/doc/stable/reference/random/generator.html</a>
+</div>
+<div id="ref-numpy2026a" class="csl-entry" role="listitem">
+NumPy Developers. (n.d.-d). <em>Random sampling</em>. NumPy v2.5 Manual. Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/reference/random/index.html">https://numpy.org/doc/stable/reference/random/index.html</a>
+</div>
+<div id="ref-omb1992" class="csl-entry" role="listitem">
+Office of Management and Budget. (1992). <em>Guidelines and discount rates for benefit-cost analysis of federal programs</em> (Circular A-94). <span>Executive Office of the President</span>. <a href="https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf">https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf</a>
+</div>
+<div id="ref-gao2020" class="csl-entry" role="listitem">
+U.S. Government Accountability Office. (2020). <em>Cost estimating and assessment guide: Best practices for developing and managing program costs</em> (GAO-20-195G). <span>U.S. Government Accountability Office</span>. <a href="https://www.gao.gov/products/gao-20-195g">https://www.gao.gov/products/gao-20-195g</a>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/business-app-dev\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/18-deploying-operating-maintaining.html" class="pagination-link" aria-label="Deploying, Operating, and Maintaining Applications">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Deploying, Operating, and Maintaining Applications</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/20-communicating-recommendations.html" class="pagination-link" aria-label="Communicating and Defending Recommendations">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

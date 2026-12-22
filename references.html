@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+
+<title>References – Business Application Development in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./appendices/a-python.html" rel="next">
+<link href="./chapters/21-capstone.html" rel="prev">
+<link href="./web/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-67a836870734962a253a415f12451f4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a7bae464dd53433651c4a112b5cb0f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="web/web.css">
+<meta property="og:title" content="References – Business Application Development in the Age of AI">
+<meta property="og:description" content="A free, open textbook on building and verifying business applications with AI, by Markum Reed, Ph.D.">
+<meta property="og:site_name" content="Business Application Development in the Age of AI">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Business Application Development in the Age of AI</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.pdf"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">PDF</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev/blob/main/Business-Application-Development.epub"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">EPUB</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/markumreed/business-app-dev-companion"> <i class="bi bi-folder2-open" role="img">
+</i> 
+<span class="menu-text">Student files</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://markumreed.github.io/python-for-business/"> <i class="bi bi-arrow-left-right" role="img">
+</i> 
+<span class="menu-text">Python for Business</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">References</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I · Foundations of AI-Augmented Development</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/01-business-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Application Development in the Age of AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/02-development-environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Modern Development Environment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/03-reading-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Computational Thinking and Reading Code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/04-working-with-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Working with Artificial Intelligence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II · Understanding and Modeling the Business</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/05-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">From Business Problems to Requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/06-rules-and-workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Business Rules and Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/07-object-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Object-Oriented Business Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/08-data-and-persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Business Data and Persistence</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III · Building and Managing Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/09-ai-assisted-development.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AI-Assisted Application Development</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/10-version-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Version Control and Development Evidence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/11-architecture-and-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Application Architecture and Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/12-changing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Managing Changing Requirements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV · Evaluating Business Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/13-testing-and-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Testing and Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/14-debugging-and-defect-investigation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Debugging and Defect Investigation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/15-human-centered-application-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Human-Centered Application Design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/16-generative-ai-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Applications Powered by Generative AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/17-security-privacy-responsible-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Security, Privacy, and Responsible AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V · Delivering Business Value</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/18-deploying-operating-maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Deploying, Operating, and Maintaining Applications</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/19-business-value-readiness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Business Value and Application Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/20-communicating-recommendations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Communicating and Defending Recommendations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/21-capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Capstone: Developing an AI-Augmented Business Application</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/a-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/b-oop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Object-Oriented Programming Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/c-git.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Git and GitHub Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/d-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">SQL and Database Fundamentals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/e-apis-json.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">APIs, HTTP, and JSON Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/f-prompting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">AI Prompting and Context Engineering Patterns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/g-requirements-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Requirements and Business Rule Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/h-testing-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Testing and Defect Reporting Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/i-documentation-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">AI Logs and Documentation Templates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/j-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">References</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Each chapter ends with its own reference list. Every source is listed below as well; because this page gathers the whole book, a source that a chapter cites as, for example, <em>2026</em> may carry a letter here (<em>2026a</em>) to tell it apart from another source by the same author in the same year.</p>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-agendaless2026" class="csl-entry" role="listitem">
+Agendaless Consulting. (n.d.). <em>Waitress</em>. Waitress 3.0.2
+documentation. Retrieved December 15, 2026, from <a href="https://docs.pylonsproject.org/projects/waitress/en/stable/">https://docs.pylonsproject.org/projects/waitress/en/stable/</a>
+</div>
+<div id="ref-agentsmd2026" class="csl-entry" role="listitem">
+Agentic AI Foundation. (n.d.). <em><span class="nocase">AGENTS.md</span></em>. Retrieved December 15, 2026, from
+<a href="https://agents.md/">https://agents.md/</a>
+</div>
+<div id="ref-agilebusiness2026" class="csl-entry" role="listitem">
+Agile Business Consortium. (n.d.). <em>What is <span>MoSCoW</span>
+prioritization?</em> Agile Business Consortium. Retrieved December 15,
+2026, from <a href="https://www.agilebusiness.org/resource/what-is-moscow-prioritization/">https://www.agilebusiness.org/resource/what-is-moscow-prioritization/</a>
+</div>
+<div id="ref-amershi2019" class="csl-entry" role="listitem">
+Amershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B.,
+Collisson, P., Suh, J., Iqbal, S., Bennett, P. N., Inkpen, K., Teevan,
+J., Kikin-Gil, R., &amp; Horvitz, E. (2019). Guidelines for
+human-<span>AI</span> interaction. <em>Proceedings of the 2019
+<span>CHI</span> Conference on Human Factors in Computing Systems</em>,
+1–13. <a href="https://doi.org/10.1145/3290605.3300233">https://doi.org/10.1145/3290605.3300233</a>
+</div>
+<div id="ref-analysisfunction2022" class="csl-entry" role="listitem">
+Analysis Function Central Team. (2022, May 19). <em>Data visualisation:
+<span>Charts</span></em>. Government Analysis Function. <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/">https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/</a>
+</div>
+<div id="ref-acm2018" class="csl-entry" role="listitem">
+Association for Computing Machinery. (2018). <em><span>ACM</span> code
+of ethics and professional conduct</em>. <a href="https://www.acm.org/code-of-ethics">https://www.acm.org/code-of-ethics</a>
+</div>
+<div id="ref-astral2026a" class="csl-entry" role="listitem">
+Astral. (n.d.-a). <em>Ruff</em>. Ruff documentation. Retrieved December
+14, 2026, from <a href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a>
+</div>
+<div id="ref-astral2026b" class="csl-entry" role="listitem">
+Astral. (n.d.-b). <em>Structure and files</em>. uv documentation.
+Retrieved December 14, 2026, from <a href="https://docs.astral.sh/uv/concepts/projects/layout/">https://docs.astral.sh/uv/concepts/projects/layout/</a>
+</div>
+<div id="ref-atil2024" class="csl-entry" role="listitem">
+Atil, B., Aykent, S., Chittams, A., Fu, L., Passonneau, R. J.,
+Radcliffe, E., Rajagopal, G. R., Sloan, A., Tudrej, T., Ture, F., Wu,
+Z., Xu, L., &amp; Baldwin, B. (2024). <em>Non-determinism of
+<span>“deterministic”</span> <span>LLM</span> settings</em>
+(arXiv:2408.04667). arXiv. <a href="https://doi.org/10.48550/arXiv.2408.04667">https://doi.org/10.48550/arXiv.2408.04667</a>
+</div>
+<div id="ref-barr2015" class="csl-entry" role="listitem">
+Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., &amp; Yoo, S. (2015).
+The oracle problem in software testing: A survey. <em>IEEE Transactions
+on Software Engineering</em>, <em>41</em>(5), 507–525. <a href="https://doi.org/10.1109/TSE.2014.2372785">https://doi.org/10.1109/TSE.2014.2372785</a>
+</div>
+<div id="ref-batchelder2026" class="csl-entry" role="listitem">
+Batchelder, N. (n.d.). <em>Coverage.py</em>. coverage.py documentation
+(version 7.18.0). Retrieved December 14, 2026, from <a href="https://coverage.readthedocs.io/en/latest/">https://coverage.readthedocs.io/en/latest/</a>
+</div>
+<div id="ref-bcs2026" class="csl-entry" role="listitem">
+BCS, The Chartered Institute for IT. (n.d.). <em><span>BCS</span> code
+of conduct</em>. Retrieved December 15, 2026, from <a href="https://www.bcs.org/membership-and-registrations/become-a-member/bcs-code-of-conduct/">https://www.bcs.org/membership-and-registrations/become-a-member/bcs-code-of-conduct/</a>
+</div>
+<div id="ref-becker2025" class="csl-entry" role="listitem">
+Becker, J., Rush, N., Barnes, E., &amp; Rein, D. (2025). <em>Measuring
+the impact of early-2025 <span>AI</span> on experienced open-source
+developer productivity</em>. <a href="https://doi.org/10.48550/arXiv.2507.09089">https://doi.org/10.48550/arXiv.2507.09089</a>
+</div>
+<div id="ref-metr2026" class="csl-entry" role="listitem">
+Becker, J., Rush, N., Cunningham, T., Rein, D., &amp; Mahamud, K. (2026,
+February 24). <em>We are changing our developer productivity experiment
+design</em>. METR. <a href="https://metr.org/blog/2026-02-24-uplift-update/">https://metr.org/blog/2026-02-24-uplift-update/</a>
+</div>
+<div id="ref-bender2020" class="csl-entry" role="listitem">
+Bender, A. (2020). Testing overview. In T. Winters, T. Manshreck, &amp;
+H. Wright (Eds.), <em>Software engineering at <span>Google</span>:
+Lessons learned from programming over time</em> (Chapter 11). O’Reilly
+Media. <a href="https://abseil.io/resources/swe-book/html/ch11.html">https://abseil.io/resources/swe-book/html/ch11.html</a>
+</div>
+<div id="ref-bierman2026" class="csl-entry" role="listitem">
+Bierman, G. (n.d.). <em><span>JEP</span> 395: records</em>. OpenJDK.
+Retrieved December 14, 2026, from <a href="https://openjdk.org/jeps/395">https://openjdk.org/jeps/395</a>
+</div>
+<div id="ref-biggs1996" class="csl-entry" role="listitem">
+Biggs, J. (1996). Enhancing teaching through constructive alignment.
+<em>Higher Education</em>, <em>32</em>(3), 347–364. <a href="https://doi.org/10.1007/BF00138871">https://doi.org/10.1007/BF00138871</a>
+</div>
+<div id="ref-bommasani2021" class="csl-entry" role="listitem">
+Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., Arx, S.
+von, Bernstein, M. S., Bohg, J., Bosselut, A., Brunskill, E.,
+Brynjolfsson, E., Buch, S., Card, D., Castellon, R., Chatterji, N.,
+Chen, A., Creel, K., Davis, J. Q., Demszky, D., … Liang, P. (2021).
+<em>On the opportunities and risks of foundation models</em>
+(arXiv:2108.07258). arXiv. <a href="https://doi.org/10.48550/arXiv.2108.07258">https://doi.org/10.48550/arXiv.2108.07258</a>
+</div>
+<div id="ref-booth2024" class="csl-entry" role="listitem">
+Booth, W. C., Colomb, G. G., Williams, J. M., Bizup, J., &amp;
+FitzGerald, W. T. (2024). <em>The craft of research</em> (5th ed.).
+University of Chicago Press.
+</div>
+<div id="ref-bostrom1977" class="csl-entry" role="listitem">
+Bostrom, R. P., &amp; Heinen, J. S. (1977). <span>MIS</span> problems
+and failures: A socio-technical perspective. Part <span>I</span>: The
+causes. <em>MIS Quarterly</em>, <em>1</em>(3), 17–32. <a href="https://doi.org/10.2307/248710">https://doi.org/10.2307/248710</a>
+</div>
+<div id="ref-bray2017" class="csl-entry" role="listitem">
+Bray, T. (Ed.). (2017). <em>The <span>JavaScript</span> object notation
+(<span>JSON</span>) data interchange format</em> (Request for Comments
+No. 8259). RFC Editor. <a href="https://doi.org/10.17487/RFC8259">https://doi.org/10.17487/RFC8259</a>
+</div>
+<div id="ref-brown2026" class="csl-entry" role="listitem">
+Brown, S. (n.d.). <em>System context diagram</em>. The <span>C4</span>
+model for visualising software architecture. Retrieved December 14,
+2026, from <a href="https://c4model.com/diagrams/system-context">https://c4model.com/diagrams/system-context</a>
+</div>
+<div id="ref-brown2008" class="csl-entry" role="listitem">
+Brown, T. (2008). Design thinking. <em>Harvard Business Review</em>. <a href="https://hbr.org/2008/06/design-thinking">https://hbr.org/2008/06/design-thinking</a>
+</div>
+<div id="ref-budiu2026" class="csl-entry" role="listitem">
+Budiu, R. (2026, November 6). <em>Usability 101: Introduction to
+usability</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/">https://www.nngroup.com/articles/usability-101-introduction-to-usability/</a>
+</div>
+<div id="ref-campbell2024" class="csl-entry" role="listitem">
+Campbell, A., Adams, C., Bradley Montgomery, R., Cooper, M., &amp;
+Kirkpatrick, A. (Eds.). (2024). <em>Web content accessibility guidelines
+(<span>WCAG</span>) 2.2</em>. W3C Recommendation, 12 December 2024;
+World Wide Web Consortium. <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a>
+</div>
+<div id="ref-chacon2014" class="csl-entry" role="listitem">
+Chacon, S., &amp; Straub, B. (2014). <em>Pro <span>Git</span></em> (2nd
+ed.). Apress. <a href="https://git-scm.com/book/en/v2">https://git-scm.com/book/en/v2</a>
+</div>
+<div id="ref-chan2024" class="csl-entry" role="listitem">
+Chan, M. (2024, January 26). <em>Mental models</em>. Nielsen Norman
+Group. <a href="https://www.nngroup.com/articles/mental-models/">https://www.nngroup.com/articles/mental-models/</a>
+</div>
+<div id="ref-codd1970" class="csl-entry" role="listitem">
+Codd, E. F. (1970). A relational model of data for large shared data
+banks. <em>Communications of the ACM</em>, <em>13</em>(6), 377–387. <a href="https://doi.org/10.1145/362384.362685">https://doi.org/10.1145/362384.362685</a>
+</div>
+<div id="ref-cognition2026b" class="csl-entry" role="listitem">
+Cognition. (n.d.-a). <em>Cascade (legacy)</em>. Devin Docs. Retrieved
+December 15, 2026, from <a href="https://docs.devin.ai/desktop/cascade">https://docs.devin.ai/desktop/cascade</a>
+</div>
+<div id="ref-cognition2026c" class="csl-entry" role="listitem">
+Cognition. (n.d.-b). <em>Devin <span>Local</span></em>. Devin Docs.
+Retrieved December 15, 2026, from <a href="https://docs.devin.ai/desktop/devin-local/overview">https://docs.devin.ai/desktop/devin-local/overview</a>
+</div>
+<div id="ref-cognition2026" class="csl-entry" role="listitem">
+Cognition. (n.d.-c). <em>Welcome to <span>Devin</span>
+<span>Desktop</span></em>. Devin Docs. Retrieved December 15, 2026, from
+<a href="https://docs.devin.ai/desktop/getting-started">https://docs.devin.ai/desktop/getting-started</a>
+</div>
+<div id="ref-conventional2026" class="csl-entry" role="listitem">
+Conventional Commits. (n.d.). <em>Conventional <span>Commits</span>
+1.0.0</em>. conventionalcommits.org. Retrieved December 14, 2026, from
+<a href="https://www.conventionalcommits.org/en/v1.0.0/">https://www.conventionalcommits.org/en/v1.0.0/</a>
+</div>
+<div id="ref-cucumber2026" class="csl-entry" role="listitem">
+Cucumber. (n.d.). <em>Gherkin reference</em>. Cucumber documentation.
+Retrieved December 14, 2026, from <a href="https://cucumber.io/docs/gherkin/reference/">https://cucumber.io/docs/gherkin/reference/</a>
+</div>
+<div id="ref-dqhub2018" class="csl-entry" role="listitem">
+Data Quality Hub. (2018, December 17). <em>Communicating quality,
+uncertainty and change</em>. Government Analysis Function. <a href="https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/">https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/</a>
+</div>
+<div id="ref-dateutil2026" class="csl-entry" role="listitem">
+<span class="nocase">dateutil</span>. (n.d.). <em>Parser</em>. dateutil
+documentation. Retrieved December 14, 2026, from <a href="https://dateutil.readthedocs.io/en/stable/parser.html">https://dateutil.readthedocs.io/en/stable/parser.html</a>
+</div>
+<div id="ref-davis1989" class="csl-entry" role="listitem">
+Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and
+user acceptance of information technology. <em>MIS Quarterly</em>,
+<em>13</em>(3), 319–340. <a href="https://doi.org/10.2307/249008">https://doi.org/10.2307/249008</a>
+</div>
+<div id="ref-delone1992" class="csl-entry" role="listitem">
+DeLone, W. H., &amp; McLean, E. R. (1992). Information systems success:
+The quest for the dependent variable. <em>Information Systems
+Research</em>, <em>3</em>(1), 60–95. <a href="https://doi.org/10.1287/isre.3.1.60">https://doi.org/10.1287/isre.3.1.60</a>
+</div>
+<div id="ref-designcouncil2026" class="csl-entry" role="listitem">
+Design Council. (n.d.). <em>The double diamond</em>. Design Council
+resources. Retrieved December 14, 2026, from <a href="https://www.designcouncil.org.uk/our-resources/the-double-diamond/">https://www.designcouncil.org.uk/our-resources/the-double-diamond/</a>
+</div>
+<div id="ref-devcontainers2026b" class="csl-entry" role="listitem">
+Development Containers. (n.d.-a). <em>Dev container metadata
+reference</em>. Retrieved December 15, 2026, from <a href="https://containers.dev/implementors/json_reference/">https://containers.dev/implementors/json_reference/</a>
+</div>
+<div id="ref-devcontainers2026" class="csl-entry" role="listitem">
+Development Containers. (n.d.-b). <em>Development containers</em>.
+Retrieved December 15, 2026, from <a href="https://containers.dev/">https://containers.dev/</a>
+</div>
+<div id="ref-devcontainers2026c" class="csl-entry" role="listitem">
+Development Containers. (n.d.-c). <em>Python (python)</em>.
+devcontainers/images repository, GitHub. Retrieved December 15, 2026,
+from <a href="https://github.com/devcontainers/images/tree/main/src/python">https://github.com/devcontainers/images/tree/main/src/python</a>
+</div>
+<div id="ref-devcontainers2026d" class="csl-entry" role="listitem">
+Development Containers. (n.d.-d). <em>Supporting tools and
+services</em>. Retrieved December 15, 2026, from <a href="https://containers.dev/supporting">https://containers.dev/supporting</a>
+</div>
+<div id="ref-diataxis2026" class="csl-entry" role="listitem">
+<em><span>Diátaxis</span></em>. (n.d.). Retrieved December 16, 2026,
+from <a href="https://diataxis.fr/">https://diataxis.fr/</a>
+</div>
+<div id="ref-digitalgov2026b" class="csl-entry" role="listitem">
+Digital.gov. (n.d.-a). <em>Organize the information</em>. Plain language
+guide series. Retrieved December 16, 2026, from <a href="https://digital.gov/guides/plain-language/principles/organize">https://digital.gov/guides/plain-language/principles/organize</a>
+</div>
+<div id="ref-digitalgov2026a" class="csl-entry" role="listitem">
+Digital.gov. (n.d.-b). <em>Write for the reader</em>. Plain language
+guide series. Retrieved December 16, 2026, from <a href="https://digital.gov/guides/plain-language/principles/write-for-reader">https://digital.gov/guides/plain-language/principles/write-for-reader</a>
+</div>
+<div id="ref-dijkstra1972" class="csl-entry" role="listitem">
+Dijkstra, E. W. (1972). <em>The humble programmer (<span>EWD</span>
+340)</em>. E. W. Dijkstra Archive, University of Texas at Austin. <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html">https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html</a>
+</div>
+<div id="ref-docker2026c" class="csl-entry" role="listitem">
+Docker. (n.d.-a). <em>Build secrets</em>. Docker Docs. Retrieved
+December 15, 2026, from <a href="https://docs.docker.com/build/building/secrets/">https://docs.docker.com/build/building/secrets/</a>
+</div>
+<div id="ref-docker2026a" class="csl-entry" role="listitem">
+Docker. (n.d.-b). <em>Building best practices</em>. Docker Docs.
+Retrieved December 15, 2026, from <a href="https://docs.docker.com/build/building/best-practices/">https://docs.docker.com/build/building/best-practices/</a>
+</div>
+<div id="ref-docker2026d" class="csl-entry" role="listitem">
+Docker. (n.d.-c). <em><span class="nocase">docker container
+run</span></em>. Docker Docs. Retrieved December 15, 2026, from <a href="https://docs.docker.com/reference/cli/docker/container/run/">https://docs.docker.com/reference/cli/docker/container/run/</a>
+</div>
+<div id="ref-docker2026e" class="csl-entry" role="listitem">
+Docker. (n.d.-d). <em><span class="nocase">docker container
+stop</span></em>. Docker Docs. Retrieved December 15, 2026, from <a href="https://docs.docker.com/reference/cli/docker/container/stop/">https://docs.docker.com/reference/cli/docker/container/stop/</a>
+</div>
+<div id="ref-docker2026b" class="csl-entry" role="listitem">
+Docker. (n.d.-e). <em>Dockerfile reference</em>. Docker Docs. Retrieved
+December 15, 2026, from <a href="https://docs.docker.com/reference/dockerfile/">https://docs.docker.com/reference/dockerfile/</a>
+</div>
+<div id="ref-docker2026" class="csl-entry" role="listitem">
+Docker. (n.d.-f). <em>Linux post-installation steps for
+<span>Docker</span> engine</em>. Docker Docs. Retrieved December 15,
+2026, from <a href="https://docs.docker.com/engine/install/linux-postinstall/">https://docs.docker.com/engine/install/linux-postinstall/</a>
+</div>
+<div id="ref-dumas2018" class="csl-entry" role="listitem">
+Dumas, M., La Rosa, M., Mendling, J., &amp; Reijers, H. A. (2018).
+<em>Fundamentals of business process management</em> (2nd ed.).
+Springer. <a href="https://doi.org/10.1007/978-3-662-56509-4">https://doi.org/10.1007/978-3-662-56509-4</a>
+</div>
+<div id="ref-ewaschuk2017" class="csl-entry" role="listitem">
+Ewaschuk, R. (2017). Monitoring distributed systems. In B. Beyer, C.
+Jones, J. Petoff, &amp; N. R. Murphy (Eds.), <em>Site reliability
+engineering</em> (Chapter 6). O’Reilly Media. <a href="https://sre.google/sre-book/monitoring-distributed-systems/">https://sre.google/sre-book/monitoring-distributed-systems/</a>
+</div>
+<div id="ref-facione1990" class="csl-entry" role="listitem">
+Facione, P. A. (1990). <em>Critical thinking: A statement of expert
+consensus for purposes of educational assessment and instruction.
+Research findings and recommendations</em> (ERIC Document Reproduction
+Service No. ED315423). American Philosophical Association. <a href="https://eric.ed.gov/?id=ED315423">https://eric.ed.gov/?id=ED315423</a>
+</div>
+<div id="ref-fessenden2022" class="csl-entry" role="listitem">
+Fessenden, T. (2022, July 3). <em>Obtaining consent for user
+research</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/informed-consent/">https://www.nngroup.com/articles/informed-consent/</a>
+</div>
+<div id="ref-fielding2000" class="csl-entry" role="listitem">
+Fielding, R. T. (2000). <em>Architectural styles and the design of
+network-based software architectures</em> [PhD thesis, University of
+California, Irvine]. <a href="https://ics.uci.edu/~fielding/pubs/dissertation/top.htm">https://ics.uci.edu/~fielding/pubs/dissertation/top.htm</a>
+</div>
+<div id="ref-rfc9110" class="csl-entry" role="listitem">
+Fielding, R. T., Nottingham, M., &amp; Reschke, J. (Eds.). (2022).
+<em><span>HTTP</span> semantics</em> (RFC No. 9110). RFC Editor. <a href="https://doi.org/10.17487/RFC9110">https://doi.org/10.17487/RFC9110</a>
+</div>
+<div id="ref-fowler2026" class="csl-entry" role="listitem">
+Fowler, M. (n.d.-a). <em>Domain model</em>. Catalog of Patterns of
+Enterprise Application Architecture. Retrieved December 14, 2026, from
+<a href="https://martinfowler.com/eaaCatalog/domainModel.html">https://martinfowler.com/eaaCatalog/domainModel.html</a>
+</div>
+<div id="ref-fowler2026c" class="csl-entry" role="listitem">
+Fowler, M. (n.d.-b). <em>Gateway</em>. Catalog of Patterns of Enterprise
+Application Architecture. Retrieved December 14, 2026, from <a href="https://martinfowler.com/eaaCatalog/gateway.html">https://martinfowler.com/eaaCatalog/gateway.html</a>
+</div>
+<div id="ref-fowler2026d" class="csl-entry" role="listitem">
+Fowler, M. (n.d.-c). <em>Refactoring</em>. refactoring.com. Retrieved
+December 14, 2026, from <a href="https://refactoring.com/">https://refactoring.com/</a>
+</div>
+<div id="ref-fowler2026b" class="csl-entry" role="listitem">
+Fowler, M. (n.d.-d). <em>Service layer</em>. Catalog of Patterns of
+Enterprise Application Architecture. Retrieved December 14, 2026, from
+<a href="https://martinfowler.com/eaaCatalog/serviceLayer.html">https://martinfowler.com/eaaCatalog/serviceLayer.html</a>
+</div>
+<div id="ref-fowler2006" class="csl-entry" role="listitem">
+Fowler, M. (2006, February 9). <em>Code smell</em>. martinfowler.com. <a href="https://martinfowler.com/bliki/CodeSmell.html">https://martinfowler.com/bliki/CodeSmell.html</a>
+</div>
+<div id="ref-fowler2013" class="csl-entry" role="listitem">
+Fowler, M. (2013, May 30). <em>Continuous delivery</em>.
+martinfowler.com. <a href="https://martinfowler.com/bliki/ContinuousDelivery.html">https://martinfowler.com/bliki/ContinuousDelivery.html</a>
+</div>
+<div id="ref-fowler2015b" class="csl-entry" role="listitem">
+Fowler, M. (2015a, June 3). <em>Monolith first</em>. martinfowler.com.
+<a href="https://martinfowler.com/bliki/MonolithFirst.html">https://martinfowler.com/bliki/MonolithFirst.html</a>
+</div>
+<div id="ref-fowler2015" class="csl-entry" role="listitem">
+Fowler, M. (2015b, August 26). <em>Presentation domain data
+layering</em>. martinfowler.com. <a href="https://martinfowler.com/bliki/PresentationDomainDataLayering.html">https://martinfowler.com/bliki/PresentationDomainDataLayering.html</a>
+</div>
+<div id="ref-fowler2019" class="csl-entry" role="listitem">
+Fowler, M. (2019, May 21). <em>Technical debt</em>. martinfowler.com. <a href="https://martinfowler.com/bliki/TechnicalDebt.html">https://martinfowler.com/bliki/TechnicalDebt.html</a>
+</div>
+<div id="ref-fowler2020" class="csl-entry" role="listitem">
+Fowler, M. (2020, April 22). <em>Domain driven design</em>.
+martinfowler.com. <a href="https://martinfowler.com/bliki/DomainDrivenDesign.html">https://martinfowler.com/bliki/DomainDrivenDesign.html</a>
+</div>
+<div id="ref-fowler2023" class="csl-entry" role="listitem">
+Fowler, M. (2023, December 11). <em>Test driven development</em>.
+martinfowler.com. <a href="https://martinfowler.com/bliki/TestDrivenDevelopment.html">https://martinfowler.com/bliki/TestDrivenDevelopment.html</a>
+</div>
+<div id="ref-fowler2024" class="csl-entry" role="listitem">
+Fowler, M. (2024, January 18). <em>Continuous integration</em>.
+martinfowler.com. <a href="https://martinfowler.com/articles/continuousIntegration.html">https://martinfowler.com/articles/continuousIntegration.html</a>
+</div>
+<div id="ref-friedman2013" class="csl-entry" role="listitem">
+Friedman, B., Kahn, P. H., Borning, A., &amp; Huldtgren, A. (2013).
+Value sensitive design and information systems. In N. Doorn, D.
+Schuurbiers, I. van de Poel, &amp; M. E. Gorman (Eds.), <em>Early
+engagement and new technologies: Opening up the laboratory</em> (pp.
+55–95). Springer. <a href="https://doi.org/10.1007/978-94-007-7844-3_4">https://doi.org/10.1007/978-94-007-7844-3_4</a>
+</div>
+<div id="ref-garfinkel2015" class="csl-entry" role="listitem">
+Garfinkel, S. L. (2015). <em>De-identification of personal
+information</em> (NISTIR 8053). <span>National Institute of Standards
+and Technology</span>. <a href="https://doi.org/10.6028/NIST.IR.8053">https://doi.org/10.6028/NIST.IR.8053</a>
+</div>
+<div id="ref-gitscm2026f" class="csl-entry" role="listitem">
+Git. (n.d.-a). <em>Git documentation</em>. Git reference manual.
+Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git">https://git-scm.com/docs/git</a>
+</div>
+<div id="ref-gitscm2026d" class="csl-entry" role="listitem">
+Git. (n.d.-b). <em>Git-bisect documentation</em>. Git reference manual.
+Retrieved December 14, 2026, from <a href="https://git-scm.com/docs/git-bisect">https://git-scm.com/docs/git-bisect</a>
+</div>
+<div id="ref-gitscm2026b" class="csl-entry" role="listitem">
+Git. (n.d.-c). <em>Git-commit documentation</em>. Git reference manual.
+Retrieved December 14, 2026, from <a href="https://git-scm.com/docs/git-commit">https://git-scm.com/docs/git-commit</a>
+</div>
+<div id="ref-gitscm2026e" class="csl-entry" role="listitem">
+Git. (n.d.-d). <em>Git-config documentation</em>. Git reference manual.
+Retrieved December 15, 2026, from <a href="https://git-scm.com/docs/git-config">https://git-scm.com/docs/git-config</a>
+</div>
+<div id="ref-gitscm2026j" class="csl-entry" role="listitem">
+Git. (n.d.-e). <em>Git-log documentation</em>. Git reference manual.
+Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-log">https://git-scm.com/docs/git-log</a>
+</div>
+<div id="ref-gitscm2026h" class="csl-entry" role="listitem">
+Git. (n.d.-f). <em>Git-merge documentation</em>. Git reference manual.
+Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-merge">https://git-scm.com/docs/git-merge</a>
+</div>
+<div id="ref-gitscm2026g" class="csl-entry" role="listitem">
+Git. (n.d.-g). <em>Git-pull documentation</em>. Git reference manual.
+Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-pull">https://git-scm.com/docs/git-pull</a>
+</div>
+<div id="ref-gitscm2026i" class="csl-entry" role="listitem">
+Git. (n.d.-h). <em>Git-push documentation</em>. Git reference manual.
+Retrieved December 16, 2026, from <a href="https://git-scm.com/docs/git-push">https://git-scm.com/docs/git-push</a>
+</div>
+<div id="ref-gitscm2026c" class="csl-entry" role="listitem">
+Git. (n.d.-i). <em>Git-restore documentation</em>. Git reference manual.
+Retrieved December 14, 2026, from <a href="https://git-scm.com/docs/git-restore">https://git-scm.com/docs/git-restore</a>
+</div>
+<div id="ref-gitscm2026a" class="csl-entry" role="listitem">
+Git. (n.d.-j). <em>Git-revert documentation</em>. Git reference manual.
+Retrieved December 14, 2026, from <a href="https://git-scm.com/docs/git-revert">https://git-scm.com/docs/git-revert</a>
+</div>
+<div id="ref-gitclear2026" class="csl-entry" role="listitem">
+GitClear. (n.d.). <em><span>AI</span> <span>Copilot</span> code quality:
+2025 look back at 12 months of data</em>. GitClear research summary.
+Retrieved December 15, 2026, from <a href="https://www.gitclear.com/ai_assistant_code_quality_2025_research">https://www.gitclear.com/ai_assistant_code_quality_2025_research</a>
+</div>
+<div id="ref-github2026m" class="csl-entry" role="listitem">
+GitHub. (n.d.-a). <em>About commit signature verification</em>. GitHub
+Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification">https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification</a>
+</div>
+<div id="ref-github2026" class="csl-entry" role="listitem">
+GitHub. (n.d.-b). <em>About <span>GitHub Copilot</span></em>. GitHub
+Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/get-started/what-is-github-copilot">https://docs.github.com/en/copilot/get-started/what-is-github-copilot</a>
+</div>
+<div id="ref-github2026s" class="csl-entry" role="listitem">
+GitHub. (n.d.-c). <em>About <span>GitHub</span> <span>Copilot</span>
+<span>Memory</span></em>. GitHub Docs. Retrieved December 15, 2026, from
+<a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory">https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory</a>
+</div>
+<div id="ref-github2026n" class="csl-entry" role="listitem">
+GitHub. (n.d.-d). <em>About issues</em>. GitHub Docs. Retrieved December
+14, 2026, from <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues">https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues</a>
+</div>
+<div id="ref-github2026af" class="csl-entry" role="listitem">
+GitHub. (n.d.-e). <em>About merge methods on <span>GitHub</span></em>.
+GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github">https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github</a>
+</div>
+<div id="ref-github2026ah" class="csl-entry" role="listitem">
+GitHub. (n.d.-f). <em>About milestones</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones">https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones</a>
+</div>
+<div id="ref-github2026ak" class="csl-entry" role="listitem">
+GitHub. (n.d.-g). <em>About <span>Projects</span></em>. GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects">https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects</a>
+</div>
+<div id="ref-github2026an" class="csl-entry" role="listitem">
+GitHub. (n.d.-h). <em>About protected branches</em>. GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches</a>
+</div>
+<div id="ref-github2026aa" class="csl-entry" role="listitem">
+GitHub. (n.d.-i). <em>About remote repositories</em>. GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/get-started/git-basics/about-remote-repositories">https://docs.github.com/en/get-started/git-basics/about-remote-repositories</a>
+</div>
+<div id="ref-github2026l" class="csl-entry" role="listitem">
+GitHub. (n.d.-j). <em>About repositories</em>. GitHub Docs. Retrieved
+December 14, 2026, from <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories">https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories</a>
+</div>
+<div id="ref-github2026ao" class="csl-entry" role="listitem">
+GitHub. (n.d.-k). <em>About rulesets</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets">https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets</a>
+</div>
+<div id="ref-github2026ab" class="csl-entry" role="listitem">
+GitHub. (n.d.-l). <em>About <span>SSH</span></em>. GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh">https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh</a>
+</div>
+<div id="ref-github2026j" class="csl-entry" role="listitem">
+GitHub. (n.d.-m). <em>About the repository <span>README</span>
+file</em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes</a>
+</div>
+<div id="ref-github2026f" class="csl-entry" role="listitem">
+GitHub. (n.d.-n). <em>Adding repository custom instructions for
+<span>GitHub Copilot</span></em>. GitHub Docs. Retrieved December 14,
+2026, from <a href="https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide">https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide</a>
+</div>
+<div id="ref-github2026r" class="csl-entry" role="listitem">
+GitHub. (n.d.-o). <em>Agentic code review</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review">https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review</a>
+</div>
+<div id="ref-github2026e" class="csl-entry" role="listitem">
+GitHub. (n.d.-p). <em><span>AI</span> model comparison</em>. GitHub
+Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/reference/ai-models/model-comparison">https://docs.github.com/en/copilot/reference/ai-models/model-comparison</a>
+</div>
+<div id="ref-github2026ai" class="csl-entry" role="listitem">
+GitHub. (n.d.-q). <em>Assigning issues and pull requests to other
+<span>GitHub</span> users</em>. GitHub Docs. Retrieved December 15,
+2026, from <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users">https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users</a>
+</div>
+<div id="ref-github2026ad" class="csl-entry" role="listitem">
+GitHub. (n.d.-r). <em>Basic writing and formatting syntax</em>. GitHub
+Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax</a>
+</div>
+<div id="ref-github2026c" class="csl-entry" role="listitem">
+GitHub. (n.d.-s). <em>Custom instructions for <span>GitHub
+Copilot</span></em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions">https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions</a>
+</div>
+<div id="ref-github2026ar" class="csl-entry" role="listitem">
+GitHub. (n.d.-t). <em>Dependabot options reference</em>. GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference">https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference</a>
+</div>
+<div id="ref-github2026aq" class="csl-entry" role="listitem">
+GitHub. (n.d.-u). <em>Dependabot version updates</em>. GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates">https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates</a>
+</div>
+<div id="ref-github2026x" class="csl-entry" role="listitem">
+GitHub. (n.d.-v). <em>Forks</em>. GitHub Docs. Retrieved December 15,
+2026, from <a href="https://docs.github.com/en/pull-requests/reference/forks">https://docs.github.com/en/pull-requests/reference/forks</a>
+</div>
+<div id="ref-github2026i" class="csl-entry" role="listitem">
+GitHub. (n.d.-w). <em>Getting permanent links to files</em>. GitHub
+Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files">https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files</a>
+</div>
+<div id="ref-github2026t" class="csl-entry" role="listitem">
+GitHub. (n.d.-x). <em><span>GitHub</span> <span>Copilot</span> in
+<span>IDEs</span></em>. GitHub Docs. Retrieved December 15, 2026, from
+<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides">https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides</a>
+</div>
+<div id="ref-github2026h" class="csl-entry" role="listitem">
+GitHub. (n.d.-y). <em><span>GitHub</span> flow</em>. GitHub Docs.
+Retrieved December 14, 2026, from <a href="https://docs.github.com/en/get-started/using-github/github-flow">https://docs.github.com/en/get-started/using-github/github-flow</a>
+</div>
+<div id="ref-github2026p" class="csl-entry" role="listitem">
+GitHub. (n.d.-z). <em>Introduction to dev containers</em>. GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers">https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers</a>
+</div>
+<div id="ref-github2026aj" class="csl-entry" role="listitem">
+GitHub. (n.d.-aa). <em>Linking a pull request to an issue</em>. GitHub
+Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue</a>
+</div>
+<div id="ref-github2026d" class="csl-entry" role="listitem">
+GitHub. (n.d.-ab). <em>Managing context for <span>GitHub
+Copilot</span></em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management">https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management</a>
+</div>
+<div id="ref-github2026ag" class="csl-entry" role="listitem">
+GitHub. (n.d.-ac). <em>Managing labels</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels">https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels</a>
+</div>
+<div id="ref-github2026z" class="csl-entry" role="listitem">
+GitHub. (n.d.-ad). <em>Managing your personal access tokens</em>. GitHub
+Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens</a>
+</div>
+<div id="ref-github2026ae" class="csl-entry" role="listitem">
+GitHub. (n.d.-ae). <em>Merge conflicts</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/pull-requests/reference/merge-conflicts">https://docs.github.com/en/pull-requests/reference/merge-conflicts</a>
+</div>
+<div id="ref-github2026w" class="csl-entry" role="listitem">
+GitHub. (n.d.-af). <em>Permission levels for a personal account
+repository</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository</a>
+</div>
+<div id="ref-github2026b" class="csl-entry" role="listitem">
+GitHub. (n.d.-ag). <em>Prompt engineering for <span>GitHub
+Copilot</span></em>. GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering">https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering</a>
+</div>
+<div id="ref-github2026ac" class="csl-entry" role="listitem">
+GitHub. (n.d.-ah). <em>Push protection</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/code-security/concepts/secret-security/push-protection">https://docs.github.com/en/code-security/concepts/secret-security/push-protection</a>
+</div>
+<div id="ref-github2026k" class="csl-entry" role="listitem">
+GitHub. (n.d.-ai). <em>Removing sensitive data from a repository</em>.
+GitHub Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a>
+</div>
+<div id="ref-github2026v" class="csl-entry" role="listitem">
+GitHub. (n.d.-aj). <em>Repository roles for an organization</em>. GitHub
+Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization">https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization</a>
+</div>
+<div id="ref-github2026g" class="csl-entry" role="listitem">
+GitHub. (n.d.-ak). <em>Review <span>Copilot</span> output</em>. GitHub
+Docs. Retrieved December 14, 2026, from <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output">https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output</a>
+</div>
+<div id="ref-github2026as" class="csl-entry" role="listitem">
+GitHub. (n.d.-al). <em>Secret scanning</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning">https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning</a>
+</div>
+<div id="ref-github2026am" class="csl-entry" role="listitem">
+GitHub. (n.d.-am). <em>Secure use reference</em>. GitHub Docs. Retrieved
+December 15, 2026, from <a href="https://docs.github.com/en/actions/reference/security/secure-use">https://docs.github.com/en/actions/reference/security/secure-use</a>
+</div>
+<div id="ref-github2026au" class="csl-entry" role="listitem">
+GitHub. (n.d.-an). <em>Setting your commit email address</em>. GitHub
+Docs. Retrieved December 17, 2026, from <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address</a>
+</div>
+<div id="ref-github2026q" class="csl-entry" role="listitem">
+GitHub. (n.d.-ao). <em>Spec kit</em>. README, github/spec-kit
+repository, GitHub. Retrieved December 15, 2026, from <a href="https://github.com/github/spec-kit">https://github.com/github/spec-kit</a>
+</div>
+<div id="ref-github2026ap" class="csl-entry" role="listitem">
+GitHub. (n.d.-ap). <em>Syntax for issue forms</em>. GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms">https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms</a>
+</div>
+<div id="ref-github2026al" class="csl-entry" role="listitem">
+GitHub. (n.d.-aq). <em>Understanding <span>GitHub</span>
+<span>Actions</span></em>. GitHub Docs. Retrieved December 15, 2026,
+from <a href="https://docs.github.com/en/actions/get-started/understand-github-actions">https://docs.github.com/en/actions/get-started/understand-github-actions</a>
+</div>
+<div id="ref-github2026o" class="csl-entry" role="listitem">
+GitHub. (n.d.-ar). <em>What are <span>GitHub</span>
+<span>Codespaces</span>?</em> GitHub Docs. Retrieved December 15, 2026,
+from <a href="https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces">https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces</a>
+</div>
+<div id="ref-github2026u" class="csl-entry" role="listitem">
+GitHub. (n.d.-as). <em>What is <span>GitHub</span>?</em> GitHub Docs.
+Retrieved December 15, 2026, from <a href="https://docs.github.com/en/get-started/start-your-journey/what-is-github">https://docs.github.com/en/get-started/start-your-journey/what-is-github</a>
+</div>
+<div id="ref-github2026at" class="csl-entry" role="listitem">
+GitHub. (n.d.-at). <em>Working with the <span>Container</span>
+registry</em>. GitHub Docs. Retrieved December 15, 2026, from <a href="https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry">https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry</a>
+</div>
+<div id="ref-gfm2019" class="csl-entry" role="listitem">
+GitHub. (2019). <em><span>GitHub</span> flavored <span>Markdown</span>
+spec</em> (Versions 0.29-gfm). <a href="https://github.github.com/gfm/">https://github.github.com/gfm/</a>
+</div>
+<div id="ref-google2026" class="csl-entry" role="listitem">
+Google. (n.d.). <em>The standard of code review</em>. Google Engineering
+Practices Documentation. Retrieved December 14, 2026, from <a href="https://google.github.io/eng-practices/review/reviewer/standard.html">https://google.github.io/eng-practices/review/reviewer/standard.html</a>
+</div>
+<div id="ref-govuk2026a" class="csl-entry" role="listitem">
+Government Digital Service. (n.d.-a). <em>Measuring digital
+take-up</em>. GOV.UK Service Manual. Retrieved December 15, 2026, from
+<a href="https://www.gov.uk/service-manual/measuring-success/measuring-digital-take-up">https://www.gov.uk/service-manual/measuring-success/measuring-digital-take-up</a>
+</div>
+<div id="ref-govuk2026" class="csl-entry" role="listitem">
+Government Digital Service. (n.d.-b). <em>Using in-depth
+interviews</em>. GOV.UK Service Manual. Retrieved December 14, 2026,
+from <a href="https://www.gov.uk/service-manual/user-research/using-in-depth-interviews">https://www.gov.uk/service-manual/user-research/using-in-depth-interviews</a>
+</div>
+<div id="ref-govuk2017" class="csl-entry" role="listitem">
+Government Digital Service. (2017, December 5). <em>How to set
+performance metrics for your service</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service">https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service</a>
+</div>
+<div id="ref-govuk2018" class="csl-entry" role="listitem">
+Government Digital Service. (2018, June 20). <em>Measuring the benefits
+of your service</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits">https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits</a>
+</div>
+<div id="ref-govuk2021a" class="csl-entry" role="listitem">
+Government Digital Service. (2021a, February 19). <em>How the beta phase
+works</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works">https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works</a>
+</div>
+<div id="ref-govuk2021b" class="csl-entry" role="listitem">
+Government Digital Service. (2021b, February 19). <em>Measuring user
+satisfaction</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction">https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction</a>
+</div>
+<div id="ref-govuk2026b" class="csl-entry" role="listitem">
+Government Digital Service. (2026, March 31). <em>Agile tools and
+techniques</em>. GOV.UK Service Manual. <a href="https://www.gov.uk/service-manual/agile-delivery/agile-tools-techniques">https://www.gov.uk/service-manual/agile-delivery/agile-tools-techniques</a>
+</div>
+<div id="ref-guo2013" class="csl-entry" role="listitem">
+Guo, P. J. (2013). <span>Online Python Tutor</span>: Embeddable
+web-based program visualization for <span>CS</span> education.
+<em>Proceedings of the 44th <span>ACM</span> Technical Symposium on
+Computer Science Education</em>, 579–584. <a href="https://doi.org/10.1145/2445196.2445368">https://doi.org/10.1145/2445196.2445368</a>
+</div>
+<div id="ref-hevner2004" class="csl-entry" role="listitem">
+Hevner, A. R., March, S. T., Park, J., &amp; Ram, S. (2004). Design
+science in information systems research. <em><span>MIS</span>
+Quarterly</em>, <em>28</em>(1), 75–106. <a href="https://doi.org/10.2307/25148625">https://doi.org/10.2307/25148625</a>
+</div>
+<div id="ref-ideo2026" class="csl-entry" role="listitem">
+IDEO.org. (n.d.). <em>What is human-centered design?</em> Design Kit.
+Retrieved December 14, 2026, from <a href="https://www.designkit.org/human-centered-design.html">https://www.designkit.org/human-centered-design.html</a>
+</div>
+<div id="ref-innersource2026" class="csl-entry" role="listitem">
+InnerSource Commons. (n.d.). <em>Introduction</em>. InnerSource Commons
+learning path. Retrieved December 15, 2026, from <a href="https://innersourcecommons.org/learn/learning-path/introduction/">https://innersourcecommons.org/learn/learning-path/introduction/</a>
+</div>
+<div id="ref-ieee2020" class="csl-entry" role="listitem">
+Institute of Electrical and Electronics Engineers. (2020).
+<em><span>IEEE</span> code of ethics</em>. <a href="https://www.ieee.org/content/dam/ieee-org/ieee/web/org/about/corporate/ieee-code-of-ethics.pdf">https://www.ieee.org/content/dam/ieee-org/ieee/web/org/about/corporate/ieee-code-of-ethics.pdf</a>
+</div>
+<div id="ref-ji2023" class="csl-entry" role="listitem">
+Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang,
+Y. J., Madotto, A., &amp; Fung, P. (2023). Survey of hallucination in
+natural language generation. <em>ACM Computing Surveys</em>,
+<em>55</em>(12), 1–38. <a href="https://doi.org/10.1145/3571730">https://doi.org/10.1145/3571730</a>
+</div>
+<div id="ref-jsonschema2026" class="csl-entry" role="listitem">
+JSON Schema. (n.d.). <em>What is <span>JSON</span> schema?</em>
+json-schema.org. Retrieved December 14, 2026, from <a href="https://json-schema.org/overview/what-is-jsonschema">https://json-schema.org/overview/what-is-jsonschema</a>
+</div>
+<div id="ref-kuefler2020" class="csl-entry" role="listitem">
+Kuefler, E. (2020). Unit testing. In T. Winters, T. Manshreck, &amp; H.
+Wright (Eds.), <em>Software engineering at <span>Google</span>: Lessons
+learned from programming over time</em> (Chapter 12). O’Reilly Media. <a href="https://abseil.io/resources/swe-book/html/ch12.html">https://abseil.io/resources/swe-book/html/ch12.html</a>
+</div>
+<div id="ref-larman2004" class="csl-entry" role="listitem">
+Larman, C. (2004). <em>Applying <span>UML</span> and patterns: An
+introduction to object-oriented analysis and design and iterative
+development</em> (3rd ed.). Pearson.
+</div>
+<div id="ref-laubheimer2016" class="csl-entry" role="listitem">
+Laubheimer, P. (2016, December 4). <em>Wireflows: A <span>UX</span>
+deliverable for workflows and apps</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/wireflows/">https://www.nngroup.com/articles/wireflows/</a>
+</div>
+<div id="ref-lee2004" class="csl-entry" role="listitem">
+Lee, J. D., &amp; See, K. A. (2004). Trust in automation: Designing for
+appropriate reliance. <em>Human Factors</em>, <em>46</em>(1), 50–80. <a href="https://doi.org/10.1518/hfes.46.1.50_30392">https://doi.org/10.1518/hfes.46.1.50_30392</a>
+</div>
+<div id="ref-leidig2022" class="csl-entry" role="listitem">
+Leidig, P. M., &amp; Salmela, H. (2022). The <span>ACM/AIS</span>
+<span>IS2020</span> competency model for undergraduate programs in
+information systems: A joint <span>ACM/AIS</span> task force report.
+<em>Communications of the Association for Information Systems</em>,
+<em>50</em>(1), 470–480. <a href="https://doi.org/10.17705/1CAIS.05021">https://doi.org/10.17705/1CAIS.05021</a>
+</div>
+<div id="ref-lent1994" class="csl-entry" role="listitem">
+Lent, R. W., Brown, S. D., &amp; Hackett, G. (1994). Toward a unifying
+social cognitive theory of career and academic interest, choice, and
+performance. <em>Journal of Vocational Behavior</em>, <em>45</em>(1),
+79–122. <a href="https://doi.org/10.1006/jvbe.1994.1027">https://doi.org/10.1006/jvbe.1994.1027</a>
+</div>
+<div id="ref-lewis2014" class="csl-entry" role="listitem">
+Lewis, J., &amp; Fowler, M. (2014, March 25). <em>Microservices</em>.
+martinfowler.com. <a href="https://martinfowler.com/articles/microservices.html">https://martinfowler.com/articles/microservices.html</a>
+</div>
+<div id="ref-lewis2020" class="csl-entry" role="listitem">
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N.,
+Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., &amp;
+Kiela, D. (2020). <em>Retrieval-augmented generation for
+knowledge-intensive <span>NLP</span> tasks</em> (arXiv:2005.11401).
+arXiv. <a href="https://doi.org/10.48550/arXiv.2005.11401">https://doi.org/10.48550/arXiv.2005.11401</a>
+</div>
+<div id="ref-lunney2017" class="csl-entry" role="listitem">
+Lunney, J., &amp; Lueder, S. (2017). Postmortem culture: Learning from
+failure. In B. Beyer, C. Jones, J. Petoff, &amp; N. R. Murphy (Eds.),
+<em>Site reliability engineering</em> (Chapter 15). O’Reilly Media. <a href="https://sre.google/sre-book/postmortem-culture/">https://sre.google/sre-book/postmortem-culture/</a>
+</div>
+<div id="ref-manshreck2020b" class="csl-entry" role="listitem">
+Manshreck, T. (2020). Documentation. In T. Winters, T. Manshreck, &amp;
+H. Wright (Eds.), <em>Software engineering at <span>Google</span>:
+Lessons learned from programming over time</em> (Chapter 10). O’Reilly
+Media. <a href="https://abseil.io/resources/swe-book/html/ch10.html">https://abseil.io/resources/swe-book/html/ch10.html</a>
+</div>
+<div id="ref-manshreck2020" class="csl-entry" role="listitem">
+Manshreck, T., &amp; Sadowski, C. (2020). Code review. In T. Winters, T.
+Manshreck, &amp; H. Wright (Eds.), <em>Software engineering at
+<span>Google</span>: Lessons learned from programming over time</em>
+(Chapter 9). O’Reilly Media. <a href="https://abseil.io/resources/swe-book/html/ch09.html">https://abseil.io/resources/swe-book/html/ch09.html</a>
+</div>
+<div id="ref-markkula2021" class="csl-entry" role="listitem">
+Markkula Center for Applied Ethics. (2021, November 5). <em>A framework
+for ethical decision making</em>. Santa Clara University. <a href="https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/">https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/</a>
+</div>
+<div id="ref-matplotlib2026b" class="csl-entry" role="listitem">
+Matplotlib Development Team. (n.d.-a). <em><span class="nocase">matplotlib.axes.Axes.hist</span></em>. Matplotlib 3.11.2
+documentation. Retrieved December 15, 2026, from <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.hist.html">https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.hist.html</a>
+</div>
+<div id="ref-matplotlib2026a" class="csl-entry" role="listitem">
+Matplotlib Development Team. (n.d.-b). <em>Quick start guide</em>.
+Matplotlib 3.11.2 documentation. Retrieved December 15, 2026, from <a href="https://matplotlib.org/stable/users/explain/quick_start.html">https://matplotlib.org/stable/users/explain/quick_start.html</a>
+</div>
+<div id="ref-mdn2026f" class="csl-entry" role="listitem">
+MDN contributors. (n.d.-a). <em>Basic <span>HTML</span> syntax</em>. MDN
+Web Docs. Retrieved December 15, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax">https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax</a>
+</div>
+<div id="ref-mdn2026e" class="csl-entry" role="listitem">
+MDN contributors. (n.d.-b). <em>Client-server overview</em>. MDN Web
+Docs. Retrieved December 15, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview">https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview</a>
+</div>
+<div id="ref-mdn2026i" class="csl-entry" role="listitem">
+MDN contributors. (n.d.-c). <em>&lt;Label&gt;: The label element</em>.
+MDN Web Docs. Retrieved December 15, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label">https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label</a>
+</div>
+<div id="ref-mdn2026j" class="csl-entry" role="listitem">
+MDN contributors. (n.d.-d). <em><span>PATCH</span> request method</em>.
+MDN Web Docs. Retrieved December 15, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PATCH">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PATCH</a>
+</div>
+<div id="ref-mdn2026g" class="csl-entry" role="listitem">
+MDN contributors. (n.d.-e). <em>Sending form data</em>. MDN Web Docs.
+Retrieved December 15, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data">https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data</a>
+</div>
+<div id="ref-mdn2026h" class="csl-entry" role="listitem">
+MDN contributors. (n.d.-f). <em>What is <span>CSS</span>?</em> MDN Web
+Docs. Retrieved December 15, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS">https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS</a>
+</div>
+<div id="ref-mell2011" class="csl-entry" role="listitem">
+Mell, P., &amp; Grance, T. (2011). <em>The <span>NIST</span> definition
+of cloud computing</em> (NIST SP 800-145). <span>National Institute of
+Standards and Technology</span>. <a href="https://doi.org/10.6028/NIST.SP.800-145">https://doi.org/10.6028/NIST.SP.800-145</a>
+</div>
+<div id="ref-mermaid2026b" class="csl-entry" role="listitem">
+Mermaid. (n.d.-a). <em>Class diagrams</em>. Mermaid documentation.
+Retrieved December 16, 2026, from <a href="https://mermaid.js.org/syntax/classDiagram.html">https://mermaid.js.org/syntax/classDiagram.html</a>
+</div>
+<div id="ref-mermaid2026" class="csl-entry" role="listitem">
+Mermaid. (n.d.-b). <em>Sequence diagrams</em>. Mermaid documentation.
+Retrieved December 15, 2026, from <a href="https://mermaid.js.org/syntax/sequenceDiagram.html">https://mermaid.js.org/syntax/sequenceDiagram.html</a>
+</div>
+<div id="ref-microsoft2026" class="csl-entry" role="listitem">
+Microsoft. (n.d.-a). <em>About_environment_variables</em>. PowerShell
+documentation. Retrieved December 15, 2026, from <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables">https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables</a>
+</div>
+<div id="ref-vscode2026f" class="csl-entry" role="listitem">
+Microsoft. (n.d.-b). <em>Developing inside a container</em>. Visual
+Studio Code documentation. Retrieved December 15, 2026, from <a href="https://code.visualstudio.com/docs/devcontainers/containers">https://code.visualstudio.com/docs/devcontainers/containers</a>
+</div>
+<div id="ref-msdocs2026b" class="csl-entry" role="listitem">
+Microsoft. (n.d.-c). <em>Object-oriented programming
+(<span>C#</span>)</em>. Microsoft Learn. Retrieved December 14, 2026,
+from <a href="https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/">https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/</a>
+</div>
+<div id="ref-vscode2026h" class="csl-entry" role="listitem">
+Microsoft. (n.d.-d). <em>Plan work with agents in <span>VS
+Code</span></em>. Visual Studio Code documentation. Retrieved December
+15, 2026, from <a href="https://code.visualstudio.com/docs/agents/run/planning">https://code.visualstudio.com/docs/agents/run/planning</a>
+</div>
+<div id="ref-microsoft2026b" class="csl-entry" role="listitem">
+Microsoft. (n.d.-e). <em>Python</em>. Visual Studio Marketplace.
+Retrieved December 15, 2026, from <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python">https://marketplace.visualstudio.com/items?itemName=ms-python.python</a>
+</div>
+<div id="ref-vscode2026e" class="csl-entry" role="listitem">
+Microsoft. (n.d.-f). <em>Python debugging in <span>VS Code</span></em>.
+Visual Studio Code documentation. Retrieved December 14, 2026, from <a href="https://code.visualstudio.com/docs/python/debugging">https://code.visualstudio.com/docs/python/debugging</a>
+</div>
+<div id="ref-msdocs2026a" class="csl-entry" role="listitem">
+Microsoft. (n.d.-g). <em>Records (<span>C#</span> reference)</em>.
+Microsoft Learn. Retrieved December 14, 2026, from <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record">https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record</a>
+</div>
+<div id="ref-vscode2026d" class="csl-entry" role="listitem">
+Microsoft. (n.d.-h). <em>Source control in <span>VS Code</span></em>.
+Visual Studio Code documentation. Retrieved December 14, 2026, from <a href="https://code.visualstudio.com/docs/sourcecontrol/overview">https://code.visualstudio.com/docs/sourcecontrol/overview</a>
+</div>
+<div id="ref-vscode2026i" class="csl-entry" role="listitem">
+Microsoft. (n.d.-i). <em>Understand trust and safety for <span>AI</span>
+agents</em>. Visual Studio Code documentation. Retrieved December 15,
+2026, from <a href="https://code.visualstudio.com/docs/agents/concepts/trust-and-safety">https://code.visualstudio.com/docs/agents/concepts/trust-and-safety</a>
+</div>
+<div id="ref-vscode2026j" class="csl-entry" role="listitem">
+Microsoft. (n.d.-j). <em>Use custom instructions in <span>VS
+Code</span></em>. Visual Studio Code documentation. Retrieved December
+15, 2026, from <a href="https://code.visualstudio.com/docs/agent-customization/custom-instructions">https://code.visualstudio.com/docs/agent-customization/custom-instructions</a>
+</div>
+<div id="ref-vscode2026g" class="csl-entry" role="listitem">
+Microsoft. (n.d.-k). <em>Why did we build <span>Visual</span>
+<span>Studio</span> <span>Code</span>?</em> Visual Studio Code
+documentation. Retrieved December 15, 2026, from <a href="https://code.visualstudio.com/docs/editor/whyvscode">https://code.visualstudio.com/docs/editor/whyvscode</a>
+</div>
+<div id="ref-vscode2026c" class="csl-entry" role="listitem">
+Microsoft. (2026a). <em>Build with <span>AI</span> in <span>VS
+Code</span></em>. Visual Studio Code documentation. <a href="https://code.visualstudio.com/docs/copilot/overview">https://code.visualstudio.com/docs/copilot/overview</a>
+</div>
+<div id="ref-vscode2026a" class="csl-entry" role="listitem">
+Microsoft. (2026b). <em>Getting started with <span>Python</span> in
+<span>VS Code</span></em>. Visual Studio Code documentation. <a href="https://code.visualstudio.com/docs/python/python-tutorial">https://code.visualstudio.com/docs/python/python-tutorial</a>
+</div>
+<div id="ref-vscode2026b" class="csl-entry" role="listitem">
+Microsoft. (2026c). <em>Terminal basics</em>. Visual Studio Code
+documentation. <a href="https://code.visualstudio.com/docs/terminal/basics">https://code.visualstudio.com/docs/terminal/basics</a>
+</div>
+<div id="ref-min2023" class="csl-entry" role="listitem">
+Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W., Koh, P. W., Iyyer,
+M., Zettlemoyer, L., &amp; Hajishirzi, H. (2023).
+<span>FActScore</span>: Fine-grained atomic evaluation of factual
+precision in long form text generation. <em>Proceedings of the 2023
+Conference on Empirical Methods in Natural Language Processing</em>,
+12076–12100. <a href="https://doi.org/10.18653/v1/2023.emnlp-main.741">https://doi.org/10.18653/v1/2023.emnlp-main.741</a>
+</div>
+<div id="ref-minto2026" class="csl-entry" role="listitem">
+Minto, B. (n.d.). <em>The <span>Minto Pyramid Principle</span></em>.
+Retrieved December 16, 2026, from <a href="https://barbaraminto.com/">https://barbaraminto.com/</a>
+</div>
+<div id="ref-mcp2026" class="csl-entry" role="listitem">
+Model Context Protocol. (2026). <em>Specification</em> (Versions
+2026-07-28). <a href="https://modelcontextprotocol.io/specification/2026-07-28">https://modelcontextprotocol.io/specification/2026-07-28</a>
+</div>
+<div id="ref-mollick2024" class="csl-entry" role="listitem">
+Mollick, E. (2024). <em>Co-intelligence: Living and working with
+<span>AI</span></em>. Portfolio.
+</div>
+<div id="ref-moran2026" class="csl-entry" role="listitem">
+Moran, K., &amp; Rosala, M. (2026, November 27). <em>Usability testing
+101</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/usability-testing-101/">https://www.nngroup.com/articles/usability-testing-101/</a>
+</div>
+<div id="ref-mountaingoat2026" class="csl-entry" role="listitem">
+Mountain Goat Software. (2026, July 12). <em>User stories: What they
+are, how to write them, and examples</em>. Mountain Goat Software. <a href="https://www.mountaingoatsoftware.com/agile/user-stories">https://www.mountaingoatsoftware.com/agile/user-stories</a>
+</div>
+<div id="ref-mdn2026c" class="csl-entry" role="listitem">
+Mozilla. (n.d.-a). <em><span>HTTP</span> authentication</em>. MDN Web
+Docs. Retrieved December 14, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication</a>
+</div>
+<div id="ref-mdn2026b" class="csl-entry" role="listitem">
+Mozilla. (n.d.-b). <em><span>HTTP</span> response status codes</em>. MDN
+Web Docs. Retrieved December 14, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status</a>
+</div>
+<div id="ref-mdn2026d" class="csl-entry" role="listitem">
+Mozilla. (n.d.-c). <em><span class="nocase">inputmode</span></em>. MDN
+Web Docs. Retrieved December 14, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode">https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode</a>
+</div>
+<div id="ref-mdn2026a" class="csl-entry" role="listitem">
+Mozilla. (n.d.-d). <em>Overview of <span>HTTP</span></em>. MDN Web Docs.
+Retrieved December 14, 2026, from <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview</a>
+</div>
+<div id="ref-murray2008" class="csl-entry" role="listitem">
+Murray, M., Pérez, J., &amp; Guimaraes, M. (2008). A model for using a
+capstone experience as one method of assessment of an information
+systems degree program. <em>Journal of Information Systems
+Education</em>, <em>19</em>(2), 197–208. <a href="https://jise.org/Volume19/n2/JISEv19n2p197.html">https://jise.org/Volume19/n2/JISEv19n2p197.html</a>
+</div>
+<div id="ref-nistglossary2026" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (n.d.-a). <em>Least
+privilege</em>. Computer Security Resource Center glossary. Retrieved
+December 15, 2026, from <a href="https://csrc.nist.gov/glossary/term/least_privilege">https://csrc.nist.gov/glossary/term/least_privilege</a>
+</div>
+<div id="ref-nistglossary2026b" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (n.d.-b). <em>Role-based
+access control (<span>RBAC</span>)</em>. Computer Security Resource
+Center glossary. Retrieved December 15, 2026, from <a href="https://csrc.nist.gov/glossary/term/role_based_access_control">https://csrc.nist.gov/glossary/term/role_based_access_control</a>
+</div>
+<div id="ref-nist2004" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (2004). <em>Standards
+for security categorization of federal information and information
+systems</em> (FIPS PUB 199). <a href="https://doi.org/10.6028/NIST.FIPS.199">https://doi.org/10.6028/NIST.FIPS.199</a>
+</div>
+<div id="ref-nist2023" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (2023). <em>Artificial
+intelligence risk management framework (<span>AI RMF</span> 1.0)</em>
+(NIST AI 100-1). <a href="https://doi.org/10.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a>
+</div>
+<div id="ref-nist2024" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (2024). <em>Artificial
+intelligence risk management framework: Generative artificial
+intelligence profile</em> (NIST AI 600-1). U.S. Department of Commerce.
+<a href="https://doi.org/10.6028/NIST.AI.600-1">https://doi.org/10.6028/NIST.AI.600-1</a>
+</div>
+<div id="ref-nist2026" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (2026).
+<em><span>NIST</span> privacy framework 1.1</em> (NIST CSWP 40). <a href="https://doi.org/10.6028/NIST.CSWP.40">https://doi.org/10.6028/NIST.CSWP.40</a>
+</div>
+<div id="ref-nelson2025" class="csl-entry" role="listitem">
+Nelson, A., Rekhi, S., Souppaya, M., &amp; Scarfone, K. (2025).
+<em>Incident response recommendations and considerations for
+cybersecurity risk management: A <span>CSF</span> 2.0 community
+profile</em> (NIST SP 800-61r3). <span>National Institute of Standards
+and Technology</span>. <a href="https://doi.org/10.6028/NIST.SP.800-61r3">https://doi.org/10.6028/NIST.SP.800-61r3</a>
+</div>
+<div id="ref-nielsen1994" class="csl-entry" role="listitem">
+Nielsen, J. (1994, April 24). <em>10 usability heuristics for user
+interface design</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">https://www.nngroup.com/articles/ten-usability-heuristics/</a>
+</div>
+<div id="ref-nielsen2000" class="csl-entry" role="listitem">
+Nielsen, J. (2000, March 18). <em>Why you only need to test with 5
+users</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/">https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/</a>
+</div>
+<div id="ref-nielsen2012" class="csl-entry" role="listitem">
+Nielsen, J. (2012, January 15). <em>Thinking aloud: The #1 usability
+tool</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/">https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/</a>
+</div>
+<div id="ref-norman2008" class="csl-entry" role="listitem">
+Norman, D. (2008, November 17). <em>Affordances and design</em>.
+jnd.org. <a href="https://jnd.org/affordances-and-design/">https://jnd.org/affordances-and-design/</a>
+</div>
+<div id="ref-numpy2026d" class="csl-entry" role="listitem">
+NumPy Developers. (n.d.-a). <em><span>NumPy</span>: The absolute basics
+for beginners</em>. NumPy v2.5 Manual. Retrieved December 15, 2026, from
+<a href="https://numpy.org/doc/stable/user/absolute_beginners.html">https://numpy.org/doc/stable/user/absolute_beginners.html</a>
+</div>
+<div id="ref-numpy2026c" class="csl-entry" role="listitem">
+NumPy Developers. (n.d.-b). <em><span class="nocase">numpy.random.Generator.triangular</span></em>. NumPy v2.5
+Manual. Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.triangular.html">https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.triangular.html</a>
+</div>
+<div id="ref-numpy2026b" class="csl-entry" role="listitem">
+NumPy Developers. (n.d.-c). <em>Random <span>Generator</span></em>.
+NumPy v2.5 Manual. Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/reference/random/generator.html">https://numpy.org/doc/stable/reference/random/generator.html</a>
+</div>
+<div id="ref-numpy2026a" class="csl-entry" role="listitem">
+NumPy Developers. (n.d.-d). <em>Random sampling</em>. NumPy v2.5 Manual.
+Retrieved December 15, 2026, from <a href="https://numpy.org/doc/stable/reference/random/index.html">https://numpy.org/doc/stable/reference/random/index.html</a>
+</div>
+<div id="ref-nygard2011" class="csl-entry" role="listitem">
+Nygard, M. (2011, November 15). <em>Documenting architecture
+decisions</em>. Cognitect Blog. <a href="https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions">https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions</a>
+</div>
+<div id="ref-omg2014" class="csl-entry" role="listitem">
+Object Management Group. (2014). <em>Business process model and notation
+(<span>BPMN</span>), version 2.0.2</em>. Object Management Group. <a href="https://www.omg.org/spec/BPMN/2.0.2/">https://www.omg.org/spec/BPMN/2.0.2/</a>
+</div>
+<div id="ref-omg2017" class="csl-entry" role="listitem">
+Object Management Group. (2017). <em>Unified modeling language
+(<span>UML</span>), version 2.5.1</em>. Object Management Group. <a href="https://www.omg.org/spec/UML/2.5.1/">https://www.omg.org/spec/UML/2.5.1/</a>
+</div>
+<div id="ref-omg2026" class="csl-entry" role="listitem">
+Object Management Group. (2026). <em>Decision model and notation
+(<span>DMN</span>), version 1.6</em> (Formal/25-12-02). Object
+Management Group. <a href="https://www.omg.org/spec/DMN/1.6/">https://www.omg.org/spec/DMN/1.6/</a>
+</div>
+<div id="ref-oecd2024" class="csl-entry" role="listitem">
+OECD. (2024). <em><span>OECD</span> <span>AI</span> principles</em>. <a href="https://oecd.ai/en/ai-principles">https://oecd.ai/en/ai-principles</a>
+</div>
+<div id="ref-omb1992" class="csl-entry" role="listitem">
+Office of Management and Budget. (1992). <em>Guidelines and discount
+rates for benefit-cost analysis of federal programs</em> (Circular
+A-94). <span>Executive Office of the President</span>. <a href="https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf">https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf</a>
+</div>
+<div id="ref-ollama2026a" class="csl-entry" role="listitem">
+Ollama. (n.d.-a). <em><span>OpenAI</span> compatibility</em>. Ollama
+documentation. Retrieved December 15, 2026, from <a href="https://docs.ollama.com/api/openai-compatibility">https://docs.ollama.com/api/openai-compatibility</a>
+</div>
+<div id="ref-ollama2026b" class="csl-entry" role="listitem">
+Ollama. (n.d.-b). <em>Structured outputs</em>. Ollama documentation.
+Retrieved December 15, 2026, from <a href="https://docs.ollama.com/capabilities/structured-outputs">https://docs.ollama.com/capabilities/structured-outputs</a>
+</div>
+<div id="ref-osi2024" class="csl-entry" role="listitem">
+Open Source Initiative. (2024). <em>The open source definition</em>. <a href="https://opensource.org/osd">https://opensource.org/osd</a>
+</div>
+<div id="ref-openapi2026" class="csl-entry" role="listitem">
+OpenAPI Initiative. (2026, September 10). <em><span>OpenAPI</span>
+specification v3.2.1</em>. <a href="https://spec.openapis.org/oas/v3.2.1.html">https://spec.openapis.org/oas/v3.2.1.html</a>
+</div>
+<div id="ref-owasp2026b" class="csl-entry" role="listitem">
+OWASP Foundation. (n.d.-a). <em>Authorization cheat sheet</em>. OWASP
+Cheat Sheet Series. Retrieved December 15, 2026, from <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html</a>
+</div>
+<div id="ref-owasp2026h" class="csl-entry" role="listitem">
+OWASP Foundation. (n.d.-b). <em>Cross-site request forgery prevention
+cheat sheet</em>. OWASP Cheat Sheet Series. Retrieved December 15, 2026,
+from <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html</a>
+</div>
+<div id="ref-owasp2026i" class="csl-entry" role="listitem">
+OWASP Foundation. (n.d.-c). <em><span>HTTP</span> headers cheat
+sheet</em>. OWASP Cheat Sheet Series. Retrieved December 15, 2026, from
+<a href="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html</a>
+</div>
+<div id="ref-owasp2026e" class="csl-entry" role="listitem">
+OWASP Foundation. (n.d.-d). <em>Logging cheat sheet</em>. OWASP Cheat
+Sheet Series. Retrieved December 15, 2026, from <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html</a>
+</div>
+<div id="ref-owasp2026d" class="csl-entry" role="listitem">
+OWASP Foundation. (n.d.-e). <em>Password storage cheat sheet</em>. OWASP
+Cheat Sheet Series. Retrieved December 15, 2026, from <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html</a>
+</div>
+<div id="ref-owasp2026" class="csl-entry" role="listitem">
+OWASP Foundation. (n.d.-f). <em><span>SQL</span> injection</em>. OWASP
+community pages. Retrieved December 15, 2026, from <a href="https://owasp.org/www-community/attacks/SQL_Injection">https://owasp.org/www-community/attacks/SQL_Injection</a>
+</div>
+<div id="ref-owasp2026f" class="csl-entry" role="listitem">
+OWASP Foundation. (n.d.-g). <em>Threat modeling cheat sheet</em>. OWASP
+Cheat Sheet Series. Retrieved December 15, 2026, from <a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html</a>
+</div>
+<div id="ref-owasp2025c" class="csl-entry" role="listitem">
+OWASP Foundation. (2025a). <em><span>A07</span>:2025
+<span>Authentication</span> failures</em>. OWASP Top 10:2025. <a href="https://top10.owasp.org/2025/A07_2025-Authentication_Failures/">https://top10.owasp.org/2025/A07_2025-Authentication_Failures/</a>
+</div>
+<div id="ref-owasp2025b" class="csl-entry" role="listitem">
+OWASP Foundation. (2025b). <em><span>OWASP</span> <span>Top</span>
+10:2025</em>. <a href="https://top10.owasp.org/2025/">https://top10.owasp.org/2025/</a>
+</div>
+<div id="ref-owasp2026g" class="csl-entry" role="listitem">
+OWASP Gen AI Security Project. (2026a, October 27). <em>2026 top 10
+critical security risks for <span>LLM</span> applications</em>. <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">https://genai.owasp.org/top-10-for-llm-applications-2026/</a>
+</div>
+<div id="ref-owasp2026c" class="csl-entry" role="listitem">
+OWASP Gen AI Security Project. (2026b, October 27).
+<em><span>LLM01:2026</span> prompt injection</em>. <a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">https://genai.owasp.org/llm2026/llm012026-prompt-injection/</a>
+</div>
+<div id="ref-flask2026a" class="csl-entry" role="listitem">
+Pallets. (n.d.-a). <em>Deploying to production</em>. Flask documentation
+(3.1.x). Retrieved December 15, 2026, from <a href="https://flask.palletsprojects.com/en/stable/deploying/">https://flask.palletsprojects.com/en/stable/deploying/</a>
+</div>
+<div id="ref-flask2026" class="csl-entry" role="listitem">
+Pallets. (n.d.-b). <em>Quickstart</em>. Flask documentation (3.1.x).
+Retrieved December 15, 2026, from <a href="https://flask.palletsprojects.com/en/stable/quickstart/">https://flask.palletsprojects.com/en/stable/quickstart/</a>
+</div>
+<div id="ref-flask2026b" class="csl-entry" role="listitem">
+Pallets. (n.d.-c). <em>Security considerations</em>. Flask documentation
+(3.1.x). Retrieved December 15, 2026, from <a href="https://flask.palletsprojects.com/en/stable/web-security/">https://flask.palletsprojects.com/en/stable/web-security/</a>
+</div>
+<div id="ref-pandas2026" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026a).
+<em>Pandas.<span>DataFrame</span></em>. pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html</a>
+</div>
+<div id="ref-pandas2026b" class="csl-entry" role="listitem">
+<span class="nocase">pandas development team</span>. (2026b).
+<em>Pandas.read_csv</em>. pandas 3.1.2 documentation. <a href="https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html">https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html</a>
+</div>
+<div id="ref-parnas1972" class="csl-entry" role="listitem">
+Parnas, D. L. (1972). On the criteria to be used in decomposing systems
+into modules. <em>Communications of the ACM</em>, <em>15</em>(12),
+1053–1058. <a href="https://doi.org/10.1145/361598.361623">https://doi.org/10.1145/361598.361623</a>
+</div>
+<div id="ref-peffers2007" class="csl-entry" role="listitem">
+Peffers, K., Tuunanen, T., Rothenberger, M. A., &amp; Chatterjee, S.
+(2007). A design science research methodology for information systems
+research. <em>Journal of Management Information Systems</em>,
+<em>24</em>(3), 45–77. <a href="https://doi.org/10.2753/MIS0742-1222240302">https://doi.org/10.2753/MIS0742-1222240302</a>
+</div>
+<div id="ref-peng2023" class="csl-entry" role="listitem">
+Peng, S., Kalliamvakou, E., Cihon, P., &amp; Demirer, M. (2023). <em>The
+impact of <span>AI</span> on developer productivity: Evidence from
+<span>GitHub Copilot</span></em>. <a href="https://doi.org/10.48550/arXiv.2302.06590">https://doi.org/10.48550/arXiv.2302.06590</a>
+</div>
+<div id="ref-percival2020a" class="csl-entry" role="listitem">
+Percival, H. (2020a, January 25). <em>Writing tests for external
+<span>API</span> calls</em>. Cosmic Python. <a href="https://www.cosmicpython.com/blog/2020-01-25-testing_external_api_calls.html">https://www.cosmicpython.com/blog/2020-01-25-testing_external_api_calls.html</a>
+</div>
+<div id="ref-percival2020b" class="csl-entry" role="listitem">
+Percival, H. (2020b, August 13). <em>So many layers! <span>A</span> note
+of caution</em>. Cosmic Python. <a href="https://www.cosmicpython.com/blog/2020-08-13-so-many-layers.html">https://www.cosmicpython.com/blog/2020-08-13-so-many-layers.html</a>
+</div>
+<div id="ref-pernice2016" class="csl-entry" role="listitem">
+Pernice, K. (2016, December 18). <em><span>UX</span> prototypes: Low
+fidelity vs. <span class="nocase">high</span> fidelity</em>. Nielsen
+Norman Group. <a href="https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/">https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/</a>
+</div>
+<div id="ref-peters2004" class="csl-entry" role="listitem">
+Peters, T. (2004, August 19). <em><span>PEP</span> 20: The
+<span>Zen</span> of <span>Python</span></em>. Python Enhancement
+Proposals. <a href="https://peps.python.org/pep-0020/">https://peps.python.org/pep-0020/</a>
+</div>
+<div id="ref-phillips2021" class="csl-entry" role="listitem">
+Phillips, P. J., Hahn, C. A., Fontana, P. C., Yates, A. N., Greene, K.,
+Broniatowski, D. A., &amp; Przybocki, M. A. (2021). <em>Four principles
+of explainable artificial intelligence</em> (NISTIR 8312).
+<span>National Institute of Standards and Technology</span>. <a href="https://doi.org/10.6028/NIST.IR.8312">https://doi.org/10.6028/NIST.IR.8312</a>
+</div>
+<div id="ref-pypa2026d" class="csl-entry" role="listitem">
+<span class="nocase">pip developers</span>. (n.d.). <em>Secure
+installs</em>. pip documentation (v26.3.1). Retrieved December 15, 2026,
+from <a href="https://pip.pypa.io/en/stable/topics/secure-installs/">https://pip.pypa.io/en/stable/topics/secure-installs/</a>
+</div>
+<div id="ref-porter1985" class="csl-entry" role="listitem">
+Porter, M. E., &amp; Millar, V. E. (1985). How information gives you
+competitive advantage. <em>Harvard Business Review</em>. <a href="https://hbr.org/1985/07/how-information-gives-you-competitive-advantage">https://hbr.org/1985/07/how-information-gives-you-competitive-advantage</a>
+</div>
+<div id="ref-prather2024" class="csl-entry" role="listitem">
+Prather, J., Reeves, B., Leinonen, J., MacNeil, S., Randrianasolo, A.
+S., Becker, B., Kimmel, B., Wright, J., &amp; Briggs, B. (2024). The
+widening gap: The benefits and harms of generative <span>AI</span> for
+novice programmers. <em>Proceedings of the 2024 <span>ACM</span>
+Conference on International Computing Education Research, Volume 1</em>,
+469–486. <a href="https://doi.org/10.1145/3632620.3671116">https://doi.org/10.1145/3632620.3671116</a>
+</div>
+<div id="ref-prestonwerner2026" class="csl-entry" role="listitem">
+Preston-Werner, T. (n.d.). <em>Semantic versioning 2.0.0</em>. Retrieved
+December 15, 2026, from <a href="https://semver.org/spec/v2.0.0.html">https://semver.org/spec/v2.0.0.html</a>
+</div>
+<div id="ref-pytest2026a" class="csl-entry" role="listitem">
+<span class="nocase">pytest developers</span>. (n.d.-a). <em>About
+fixtures</em>. pytest documentation. Retrieved December 15, 2026, from
+<a href="https://docs.pytest.org/en/stable/explanation/fixtures.html">https://docs.pytest.org/en/stable/explanation/fixtures.html</a>
+</div>
+<div id="ref-pytest2026e" class="csl-entry" role="listitem">
+<span class="nocase">pytest developers</span>. (n.d.-b). <em>Good
+integration practices</em>. pytest documentation. Retrieved December 16,
+2026, from <a href="https://docs.pytest.org/en/stable/explanation/goodpractices.html">https://docs.pytest.org/en/stable/explanation/goodpractices.html</a>
+</div>
+<div id="ref-pytest2026" class="csl-entry" role="listitem">
+<span class="nocase">pytest developers</span>. (n.d.-c). <em>How to
+parametrize fixtures and test functions</em>. pytest documentation.
+Retrieved December 14, 2026, from <a href="https://docs.pytest.org/en/stable/how-to/parametrize.html">https://docs.pytest.org/en/stable/how-to/parametrize.html</a>
+</div>
+<div id="ref-pytest2026b" class="csl-entry" role="listitem">
+<span class="nocase">pytest developers</span>. (n.d.-d). <em>How to use
+fixtures</em>. pytest documentation. Retrieved December 15, 2026, from
+<a href="https://docs.pytest.org/en/stable/how-to/fixtures.html">https://docs.pytest.org/en/stable/how-to/fixtures.html</a>
+</div>
+<div id="ref-pytest2026c" class="csl-entry" role="listitem">
+<span class="nocase">pytest developers</span>. (n.d.-e). <em>How to use
+temporary directories and files in tests</em>. pytest documentation.
+Retrieved December 15, 2026, from <a href="https://docs.pytest.org/en/stable/how-to/tmp_path.html">https://docs.pytest.org/en/stable/how-to/tmp_path.html</a>
+</div>
+<div id="ref-pytest2026d" class="csl-entry" role="listitem">
+<span class="nocase">pytest developers</span>. (n.d.-f). <em>How to
+write and report assertions in tests</em>. pytest documentation.
+Retrieved December 16, 2026, from <a href="https://docs.pytest.org/en/stable/how-to/assert.html">https://docs.pytest.org/en/stable/how-to/assert.html</a>
+</div>
+<div id="ref-pypa2026b" class="csl-entry" role="listitem">
+Python Packaging Authority. (n.d.-a). <em>Core metadata
+specifications</em>. Python Packaging User Guide. Retrieved December 15,
+2026, from <a href="https://packaging.python.org/en/latest/specifications/core-metadata/">https://packaging.python.org/en/latest/specifications/core-metadata/</a>
+</div>
+<div id="ref-pypa2026" class="csl-entry" role="listitem">
+Python Packaging Authority. (n.d.-b). <em>Installing packages</em>.
+Python Packaging User Guide. Retrieved December 14, 2026, from <a href="https://packaging.python.org/en/latest/tutorials/installing-packages/">https://packaging.python.org/en/latest/tutorials/installing-packages/</a>
+</div>
+<div id="ref-pypa2026c" class="csl-entry" role="listitem">
+Python Packaging Authority. (n.d.-c). <em><span class="nocase">pip-audit</span></em> (Version 2.10.1) [Computer
+software]. Retrieved December 15, 2026, from <a href="https://pypi.org/project/pip-audit/">https://pypi.org/project/pip-audit/</a>
+</div>
+<div id="ref-pythondocs2026p" class="csl-entry" role="listitem">
+Python Software Foundation. (n.d.-a). <em><span class="nocase">pdb</span> — the <span>Python</span> debugger</em>.
+Python 3.12 documentation. Retrieved December 14, 2026, from <a href="https://docs.python.org/3.12/library/pdb.html">https://docs.python.org/3.12/library/pdb.html</a>
+</div>
+<div id="ref-psf2026" class="csl-entry" role="listitem">
+Python Software Foundation. (n.d.-b). <em>Status of <span>Python</span>
+versions</em>. Python Developer’s Guide. Retrieved December 15, 2026,
+from <a href="https://devguide.python.org/versions/">https://devguide.python.org/versions/</a>
+</div>
+<div id="ref-pythondocs2026o" class="csl-entry" role="listitem">
+Python Software Foundation. (n.d.-c). <em><span class="nocase">sys.monitoring</span> — execution event monitoring</em>.
+Python 3.12 documentation. Retrieved December 14, 2026, from <a href="https://docs.python.org/3.12/library/sys.monitoring.html">https://docs.python.org/3.12/library/sys.monitoring.html</a>
+</div>
+<div id="ref-pythondocs2026t" class="csl-entry" role="listitem">
+Python Software Foundation. (2026a). <em>An informal introduction to
+<span>Python</span></em>. The <span>Python</span> tutorial
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/tutorial/introduction.html">https://docs.python.org/3.12/tutorial/introduction.html</a>
+</div>
+<div id="ref-pythondocs2026al" class="csl-entry" role="listitem">
+Python Software Foundation. (2026b). <em>Built-in functions</em>. The
+<span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/functions.html">https://docs.python.org/3.12/library/functions.html</a>
+</div>
+<div id="ref-pythondocs2026ah" class="csl-entry" role="listitem">
+Python Software Foundation. (2026c). <em>Built-in types</em>. The
+<span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/stdtypes.html">https://docs.python.org/3.12/library/stdtypes.html</a>
+</div>
+<div id="ref-pythondocs2026c" class="csl-entry" role="listitem">
+Python Software Foundation. (2026d). <em>Classes</em>. The
+<span>Python</span> tutorial (<span>Python</span> 3.12 documentation).
+<a href="https://docs.python.org/3.12/tutorial/classes.html">https://docs.python.org/3.12/tutorial/classes.html</a>
+</div>
+<div id="ref-pythondocs2026e" class="csl-entry" role="listitem">
+Python Software Foundation. (2026e). <em><span class="nocase">csv</span>: <span>CSV</span> file reading and
+writing</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/csv.html">https://docs.python.org/3.12/library/csv.html</a>
+</div>
+<div id="ref-pythondocs2026ak" class="csl-entry" role="listitem">
+Python Software Foundation. (2026f). <em>Data model</em>. The
+<span>Python</span> language reference (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/reference/datamodel.html">https://docs.python.org/3.12/reference/datamodel.html</a>
+</div>
+<div id="ref-pythondocs2026s" class="csl-entry" role="listitem">
+Python Software Foundation. (2026g). <em>Data structures</em>. The
+<span>Python</span> tutorial (<span>Python</span> 3.12 documentation).
+<a href="https://docs.python.org/3.12/tutorial/datastructures.html">https://docs.python.org/3.12/tutorial/datastructures.html</a>
+</div>
+<div id="ref-pythondocs2026d" class="csl-entry" role="listitem">
+Python Software Foundation. (2026h). <em><span class="nocase">dataclasses</span>: Data classes</em>. The
+<span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/dataclasses.html">https://docs.python.org/3.12/library/dataclasses.html</a>
+</div>
+<div id="ref-pythondocs2026ai" class="csl-entry" role="listitem">
+Python Software Foundation. (2026i). <em><span class="nocase">decimal</span>: Decimal fixed-point and floating-point
+arithmetic</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/decimal.html">https://docs.python.org/3.12/library/decimal.html</a>
+</div>
+<div id="ref-pythondocs2026r" class="csl-entry" role="listitem">
+Python Software Foundation. (2026j). <em>Errors and exceptions</em>. The
+<span>Python</span> tutorial (<span>Python</span> 3.12 documentation).
+<a href="https://docs.python.org/3.12/tutorial/errors.html">https://docs.python.org/3.12/tutorial/errors.html</a>
+</div>
+<div id="ref-pythondocs2026ag" class="csl-entry" role="listitem">
+Python Software Foundation. (2026k). <em>Expressions</em>. The
+<span>Python</span> language reference (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/reference/expressions.html">https://docs.python.org/3.12/reference/expressions.html</a>
+</div>
+<div id="ref-pythondocs2026v" class="csl-entry" role="listitem">
+Python Software Foundation. (2026l). <em>Glossary</em>.
+<span>Python</span> 3.12 documentation. <a href="https://docs.python.org/3.12/glossary.html">https://docs.python.org/3.12/glossary.html</a>
+</div>
+<div id="ref-pythondocs2026z" class="csl-entry" role="listitem">
+Python Software Foundation. (2026m). <em><span class="nocase">hashlib</span>: Secure hashes and message digests</em>.
+The <span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/hashlib.html">https://docs.python.org/3.12/library/hashlib.html</a>
+</div>
+<div id="ref-pythondocs2026ab" class="csl-entry" role="listitem">
+Python Software Foundation. (2026n). <em><span class="nocase">hmac</span>: Keyed-hashing for message
+authentication</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/hmac.html">https://docs.python.org/3.12/library/hmac.html</a>
+</div>
+<div id="ref-pythondocs2026l" class="csl-entry" role="listitem">
+Python Software Foundation. (2026o). <em><span class="nocase">http.server</span>: <span>HTTP</span> servers</em>.
+Python 3.12 documentation. <a href="https://docs.python.org/3.12/library/http.server.html">https://docs.python.org/3.12/library/http.server.html</a>
+</div>
+<div id="ref-pythondocs2026x" class="csl-entry" role="listitem">
+Python Software Foundation. (2026p). <em><span class="nocase">importlib.metadata</span>: Accessing package
+metadata</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/importlib.metadata.html">https://docs.python.org/3.12/library/importlib.metadata.html</a>
+</div>
+<div id="ref-pythondocs2026h" class="csl-entry" role="listitem">
+Python Software Foundation. (2026q). <em>Input and output</em>. The
+<span>Python</span> tutorial (<span>Python</span> 3.12 documentation).
+<a href="https://docs.python.org/3.12/tutorial/inputoutput.html">https://docs.python.org/3.12/tutorial/inputoutput.html</a>
+</div>
+<div id="ref-pythondocs2026f" class="csl-entry" role="listitem">
+Python Software Foundation. (2026r). <em><span class="nocase">json</span>: <span>JSON</span> encoder and decoder</em>.
+The <span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/json.html">https://docs.python.org/3.12/library/json.html</a>
+</div>
+<div id="ref-pythondocs2026u" class="csl-entry" role="listitem">
+Python Software Foundation. (2026s). <em>Modules</em>. The
+<span>Python</span> tutorial (<span>Python</span> 3.12 documentation).
+<a href="https://docs.python.org/3.12/tutorial/modules.html">https://docs.python.org/3.12/tutorial/modules.html</a>
+</div>
+<div id="ref-pythondocs2026b" class="csl-entry" role="listitem">
+Python Software Foundation. (2026t). <em>More control flow tools</em>.
+The <span>Python</span> tutorial (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/tutorial/controlflow.html">https://docs.python.org/3.12/tutorial/controlflow.html</a>
+</div>
+<div id="ref-pythondocs2026i" class="csl-entry" role="listitem">
+Python Software Foundation. (2026u). <em><span class="nocase">os</span>:
+Miscellaneous operating system interfaces</em>. The <span>Python</span>
+standard library (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/os.html">https://docs.python.org/3.12/library/os.html</a>
+</div>
+<div id="ref-pythondocs2026aj" class="csl-entry" role="listitem">
+Python Software Foundation. (2026v). <em><span class="nocase">random</span>: Generate pseudo-random numbers</em>. The
+<span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/random.html">https://docs.python.org/3.12/library/random.html</a>
+</div>
+<div id="ref-pythondocs2026af" class="csl-entry" role="listitem">
+Python Software Foundation. (2026w). <em><span class="nocase">re</span>:
+Regular expression operations</em>. The <span>Python</span> standard
+library (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/re.html">https://docs.python.org/3.12/library/re.html</a>
+</div>
+<div id="ref-pythondocs2026aa" class="csl-entry" role="listitem">
+Python Software Foundation. (2026x). <em><span class="nocase">secrets</span>: Generate secure random numbers for
+managing secrets</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/secrets.html">https://docs.python.org/3.12/library/secrets.html</a>
+</div>
+<div id="ref-pythondocs2026am" class="csl-entry" role="listitem">
+Python Software Foundation. (2026y). <em>Simple statements</em>. The
+<span>Python</span> language reference (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/reference/simple_stmts.html">https://docs.python.org/3.12/reference/simple_stmts.html</a>
+</div>
+<div id="ref-pythondocs2026m" class="csl-entry" role="listitem">
+Python Software Foundation. (2026z). <em><span class="nocase">socket</span>: Low-level networking interface</em>.
+Python 3.12 documentation. <a href="https://docs.python.org/3.12/library/socket.html">https://docs.python.org/3.12/library/socket.html</a>
+</div>
+<div id="ref-pythondocs2026g" class="csl-entry" role="listitem">
+Python Software Foundation. (2026aa). <em><span class="nocase">sqlite3</span>: <span>DB-API</span> 2.0 interface for
+<span>SQLite</span> databases</em>. The <span>Python</span> standard
+library (<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/sqlite3.html">https://docs.python.org/3.12/library/sqlite3.html</a>
+</div>
+<div id="ref-pythondocs2026w" class="csl-entry" role="listitem">
+Python Software Foundation. (2026ab). <em><span class="nocase">sys</span>: System-specific parameters and
+functions</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/sys.html">https://docs.python.org/3.12/library/sys.html</a>
+</div>
+<div id="ref-pythondocs2026ac" class="csl-entry" role="listitem">
+Python Software Foundation. (2026ac). <em>The <span>Python</span>
+profilers</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/profile.html">https://docs.python.org/3.12/library/profile.html</a>
+</div>
+<div id="ref-pythondocs2026ad" class="csl-entry" role="listitem">
+Python Software Foundation. (2026ad). <em><span class="nocase">timeit</span>: Measure execution time of small code
+snippets</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/timeit.html">https://docs.python.org/3.12/library/timeit.html</a>
+</div>
+<div id="ref-pythondocs2026ae" class="csl-entry" role="listitem">
+Python Software Foundation. (2026ae). <em><span class="nocase">tracemalloc</span>: Trace memory allocations</em>. The
+<span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/tracemalloc.html">https://docs.python.org/3.12/library/tracemalloc.html</a>
+</div>
+<div id="ref-pythondocs2026n" class="csl-entry" role="listitem">
+Python Software Foundation. (2026af). <em><span class="nocase">typing</span>: Support for type hints</em>. Python 3.12
+documentation. <a href="https://docs.python.org/3.12/library/typing.html">https://docs.python.org/3.12/library/typing.html</a>
+</div>
+<div id="ref-pythondocs2026k" class="csl-entry" role="listitem">
+Python Software Foundation. (2026ag). <em><span class="nocase">urllib.error</span>: Exception classes raised by
+urllib.request</em>. Python 3.12 documentation. <a href="https://docs.python.org/3.12/library/urllib.error.html">https://docs.python.org/3.12/library/urllib.error.html</a>
+</div>
+<div id="ref-pythondocs2026j" class="csl-entry" role="listitem">
+Python Software Foundation. (2026ah). <em><span class="nocase">urllib.request</span>: Extensible library for opening
+<span>URLs</span></em>. Python 3.12 documentation. <a href="https://docs.python.org/3.12/library/urllib.request.html">https://docs.python.org/3.12/library/urllib.request.html</a>
+</div>
+<div id="ref-pythondocs2026q" class="csl-entry" role="listitem">
+Python Software Foundation. (2026ai). <em><span class="nocase">venv</span>: Creation of virtual environments</em>. The
+<span>Python</span> standard library (<span>Python</span> 3.12
+documentation). <a href="https://docs.python.org/3.12/library/venv.html">https://docs.python.org/3.12/library/venv.html</a>
+</div>
+<div id="ref-pythondocs2026" class="csl-entry" role="listitem">
+Python Software Foundation. (2026aj). <em>Virtual environments and
+packages</em>. The <span>Python</span> tutorial (<span>Python</span>
+3.12 documentation). <a href="https://docs.python.org/3.12/tutorial/venv.html">https://docs.python.org/3.12/tutorial/venv.html</a>
+</div>
+<div id="ref-pythondocs2026y" class="csl-entry" role="listitem">
+Python Software Foundation. (2026ak). <em><span class="nocase">wsgiref</span>: <span>WSGI</span> utilities and reference
+implementation</em>. The <span>Python</span> standard library
+(<span>Python</span> 3.12 documentation). <a href="https://docs.python.org/3.12/library/wsgiref.html">https://docs.python.org/3.12/library/wsgiref.html</a>
+</div>
+<div id="ref-rajasekaran2025" class="csl-entry" role="listitem">
+Rajasekaran, P., Dixon, E., Ryan, C., &amp; Hadfield, J. (2025,
+September 29). <em>Effective context engineering for <span>AI</span>
+agents</em>. Anthropic. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a>
+</div>
+<div id="ref-refactoringguru2026b" class="csl-entry" role="listitem">
+Refactoring.Guru. (n.d.-a). <em>Strategy</em>. Refactoring.Guru.
+Retrieved December 15, 2026, from <a href="https://refactoring.guru/design-patterns/strategy">https://refactoring.guru/design-patterns/strategy</a>
+</div>
+<div id="ref-refactoringguru2026" class="csl-entry" role="listitem">
+Refactoring.Guru. (n.d.-b). <em>What’s a design pattern?</em>
+Refactoring.Guru. Retrieved December 15, 2026, from <a href="https://refactoring.guru/design-patterns/what-is-pattern">https://refactoring.guru/design-patterns/what-is-pattern</a>
+</div>
+<div id="ref-replit2026" class="csl-entry" role="listitem">
+Replit. (n.d.-a). <em>How coding with <span>Replit</span> works</em>.
+Replit Docs. Retrieved December 15, 2026, from <a href="https://docs.replit.com/build/code/working-with-code">https://docs.replit.com/build/code/working-with-code</a>
+</div>
+<div id="ref-replit2026c" class="csl-entry" role="listitem">
+Replit. (n.d.-b). <em>Replit [<span>Agent</span> overview]</em>. Replit
+Docs. Retrieved December 15, 2026, from <a href="https://docs.replit.com/features/agent/overview">https://docs.replit.com/features/agent/overview</a>
+</div>
+<div id="ref-replit2026b" class="csl-entry" role="listitem">
+Replit. (n.d.-c). <em>Welcome to <span>Replit</span></em>. Replit Docs.
+Retrieved December 15, 2026, from <a href="https://docs.replit.com/welcome">https://docs.replit.com/welcome</a>
+</div>
+<div id="ref-rhysd2026" class="csl-entry" role="listitem">
+<span class="nocase">rhysd</span>. (n.d.). <em><span class="nocase">actionlint</span>: Static checker for <span>GitHub</span>
+<span>Actions</span> workflow files</em> (Version 1.7.12) [Computer
+software]. GitHub. Retrieved December 15, 2026, from <a href="https://github.com/rhysd/actionlint">https://github.com/rhysd/actionlint</a>
+</div>
+<div id="ref-ries2009" class="csl-entry" role="listitem">
+Ries, E. (2009, August 3). <em>Minimum viable product: A guide</em>.
+Startup Lessons Learned. <a href="https://www.startuplessonslearned.com/2009/08/minimum-viable-product-guide.html">https://www.startuplessonslearned.com/2009/08/minimum-viable-product-guide.html</a>
+</div>
+<div id="ref-sajip2026" class="csl-entry" role="listitem">
+Sajip, V. (n.d.). <em>Logging <span>HOWTO</span></em>. Python 3.12
+documentation. Retrieved December 14, 2026, from <a href="https://docs.python.org/3.12/howto/logging.html">https://docs.python.org/3.12/howto/logging.html</a>
+</div>
+<div id="ref-schulhoff2024" class="csl-entry" role="listitem">
+Schulhoff, S., Ilie, M., Balepur, N., Kahadze, K., Liu, A., Si, C., Li,
+Y., Gupta, A., Han, H., Schulhoff, S., Dulepet, P. S., Vidyadhara, S.,
+Ki, D., Agrawal, S., Pham, C., Kroiz, G., Li, F., Tao, H., Srivastava,
+A., … Resnik, P. (2024). <em>The prompt report: A systematic survey of
+prompt engineering techniques</em> (arXiv:2406.06608). arXiv. <a href="https://doi.org/10.48550/arXiv.2406.06608">https://doi.org/10.48550/arXiv.2406.06608</a>
+</div>
+<div id="ref-schwartz2020" class="csl-entry" role="listitem">
+Schwartz, S. (2020). Style guides and rules. In T. Winters, T.
+Manshreck, &amp; H. Wright (Eds.), <em>Software engineering at
+<span>Google</span>: Lessons learned from programming over time</em>
+(Chapter 8). O’Reilly Media. <a href="https://abseil.io/resources/swe-book/html/ch08.html">https://abseil.io/resources/swe-book/html/ch08.html</a>
+</div>
+<div id="ref-shafranovich2005" class="csl-entry" role="listitem">
+Shafranovich, Y. (2005). <em>Common format and <span>MIME</span> type
+for comma-separated values (<span>CSV</span>) files</em> (Request for
+Comments No. 4180). RFC Editor. <a href="https://doi.org/10.17487/RFC4180">https://doi.org/10.17487/RFC4180</a>
+</div>
+<div id="ref-shneiderman2020" class="csl-entry" role="listitem">
+Shneiderman, B. (2020). Human-centered artificial intelligence:
+Reliable, safe &amp; trustworthy. <em>International Journal of
+Human–Computer Interaction</em>, <em>36</em>(6), 495–504. <a href="https://doi.org/10.1080/10447318.2020.1741118">https://doi.org/10.1080/10447318.2020.1741118</a>
+</div>
+<div id="ref-spdx2026" class="csl-entry" role="listitem">
+SPDX. (n.d.). <em><span>SPDX</span> license list</em>. Software Package
+Data Exchange, Linux Foundation. Retrieved December 15, 2026, from <a href="https://spdx.org/licenses/">https://spdx.org/licenses/</a>
+</div>
+<div id="ref-spracklen2024" class="csl-entry" role="listitem">
+Spracklen, J., Wijewickrama, R., Sakib, A. H. M. N., Maiti, A.,
+Viswanath, B., &amp; Jadliwala, M. (2024). <em>We have a package for
+you! <span>A</span> comprehensive analysis of package hallucinations by
+code generating <span>LLMs</span></em>. arXiv preprint arXiv:2406.10279.
+<a href="https://doi.org/10.48550/arXiv.2406.10279">https://doi.org/10.48550/arXiv.2406.10279</a>
+</div>
+<div id="ref-sqlalchemy2026" class="csl-entry" role="listitem">
+SQLAlchemy authors and contributors. (2026a). <em>Overview</em>.
+SQLAlchemy 2.1 documentation. <a href="https://docs.sqlalchemy.org/en/21/intro.html">https://docs.sqlalchemy.org/en/21/intro.html</a>
+</div>
+<div id="ref-sqlalchemy2026b" class="csl-entry" role="listitem">
+SQLAlchemy authors and contributors. (2026b). <em>Relationship loading
+techniques</em>. SQLAlchemy 2.1 documentation. <a href="https://docs.sqlalchemy.org/en/21/orm/queryguide/relationships.html">https://docs.sqlalchemy.org/en/21/orm/queryguide/relationships.html</a>
+</div>
+<div id="ref-sqlite2026f" class="csl-entry" role="listitem">
+SQLite. (n.d.-a). <em><span>ALTER</span> <span>TABLE</span></em>. SQLite
+documentation. Retrieved December 15, 2026, from <a href="https://www.sqlite.org/lang_altertable.html">https://www.sqlite.org/lang_altertable.html</a>
+</div>
+<div id="ref-sqlite2026d" class="csl-entry" role="listitem">
+SQLite. (n.d.-b). <em>Appropriate uses for <span>SQLite</span></em>.
+SQLite documentation. Retrieved December 14, 2026, from <a href="https://www.sqlite.org/whentouse.html">https://www.sqlite.org/whentouse.html</a>
+</div>
+<div id="ref-sqlite2026l" class="csl-entry" role="listitem">
+SQLite. (n.d.-c). <em>Built-in aggregate functions</em>. SQLite
+documentation. Retrieved December 16, 2026, from <a href="https://www.sqlite.org/lang_aggfunc.html">https://www.sqlite.org/lang_aggfunc.html</a>
+</div>
+<div id="ref-sqlite2026j" class="csl-entry" role="listitem">
+SQLite. (n.d.-d). <em><span>CREATE INDEX</span></em>. SQLite
+documentation. Retrieved December 16, 2026, from <a href="https://www.sqlite.org/lang_createindex.html">https://www.sqlite.org/lang_createindex.html</a>
+</div>
+<div id="ref-sqlite2026a" class="csl-entry" role="listitem">
+SQLite. (n.d.-e). <em>Datatypes in <span>SQLite</span></em>. SQLite
+documentation. Retrieved December 14, 2026, from <a href="https://www.sqlite.org/datatype3.html">https://www.sqlite.org/datatype3.html</a>
+</div>
+<div id="ref-sqlite2026g" class="csl-entry" role="listitem">
+SQLite. (n.d.-f). <em><span>EXPLAIN QUERY PLAN</span></em>. SQLite
+documentation. Retrieved December 15, 2026, from <a href="https://www.sqlite.org/eqp.html">https://www.sqlite.org/eqp.html</a>
+</div>
+<div id="ref-sqlite2026e" class="csl-entry" role="listitem">
+SQLite. (n.d.-g). <em>Pragma statements supported by
+<span>SQLite</span></em>. SQLite documentation. Retrieved December 15,
+2026, from <a href="https://www.sqlite.org/pragma.html">https://www.sqlite.org/pragma.html</a>
+</div>
+<div id="ref-sqlite2026h" class="csl-entry" role="listitem">
+SQLite. (n.d.-h). <em><span>SQLite</span> backup <span>API</span></em>.
+SQLite documentation. Retrieved December 15, 2026, from <a href="https://www.sqlite.org/backup.html">https://www.sqlite.org/backup.html</a>
+</div>
+<div id="ref-sqlite2026b" class="csl-entry" role="listitem">
+SQLite. (n.d.-i). <em><span>SQLite</span> foreign key support</em>.
+SQLite documentation. Retrieved December 14, 2026, from <a href="https://www.sqlite.org/foreignkeys.html">https://www.sqlite.org/foreignkeys.html</a>
+</div>
+<div id="ref-sqlite2026c" class="csl-entry" role="listitem">
+SQLite. (n.d.-j). <em><span>SQLite</span> is transactional</em>. SQLite
+documentation. Retrieved December 14, 2026, from <a href="https://www.sqlite.org/transactional.html">https://www.sqlite.org/transactional.html</a>
+</div>
+<div id="ref-sqlite2026k" class="csl-entry" role="listitem">
+SQLite. (n.d.-k). <em>Transaction</em>. SQLite documentation. Retrieved
+December 16, 2026, from <a href="https://www.sqlite.org/lang_transaction.html">https://www.sqlite.org/lang_transaction.html</a>
+</div>
+<div id="ref-sqlite2026i" class="csl-entry" role="listitem">
+SQLite. (n.d.-l). <em>Write-ahead logging</em>. SQLite documentation.
+Retrieved December 15, 2026, from <a href="https://www.sqlite.org/wal.html">https://www.sqlite.org/wal.html</a>
+</div>
+<div id="ref-stackoverflow2026" class="csl-entry" role="listitem">
+Stack Overflow. (n.d.). <em>How to create a minimal, reproducible
+example</em>. Stack Overflow Help Center. Retrieved December 14, 2026,
+from <a href="https://stackoverflow.com/help/minimal-reproducible-example">https://stackoverflow.com/help/minimal-reproducible-example</a>
+</div>
+<div id="ref-dschool2026" class="csl-entry" role="listitem">
+Stanford d.school. (n.d.). <em>Design thinking bootleg</em>. Stanford
+d.school tools. Retrieved December 14, 2026, from <a href="https://dschool.stanford.edu/tools/design-thinking-bootleg">https://dschool.stanford.edu/tools/design-thinking-bootleg</a>
+</div>
+<div id="ref-stribblehill2017" class="csl-entry" role="listitem">
+Stribblehill, A. (2017). Managing incidents. In B. Beyer, C. Jones, J.
+Petoff, &amp; N. R. Murphy (Eds.), <em>Site reliability engineering</em>
+(Chapter 14). O’Reilly Media. <a href="https://sre.google/sre-book/managing-incidents/">https://sre.google/sre-book/managing-incidents/</a>
+</div>
+<div id="ref-swanson2010" class="csl-entry" role="listitem">
+Swanson, M., Bowen, P., Phillips, A. W., Gallup, D., &amp; Lynes, D.
+(2010). <em>Contingency planning guide for federal information
+systems</em> (NIST SP 800-34 Rev. 1). <span>National Institute of
+Standards and Technology</span>. <a href="https://doi.org/10.6028/NIST.SP.800-34r1">https://doi.org/10.6028/NIST.SP.800-34r1</a>
+</div>
+<div id="ref-hypothesis2026" class="csl-entry" role="listitem">
+The Hypothesis team. (n.d.). <em>Welcome to
+<span>Hypothesis</span>!</em> Hypothesis documentation. Retrieved
+December 14, 2026, from <a href="https://hypothesis.readthedocs.io/en/latest/">https://hypothesis.readthedocs.io/en/latest/</a>
+</div>
+<div id="ref-missing2026" class="csl-entry" role="listitem">
+<em>The missing semester of your <span>CS</span> education</em>. (2026).
+Massachusetts Institute of Technology. <a href="https://missing.csail.mit.edu/">https://missing.csail.mit.edu/</a>
+</div>
+<div id="ref-thomas2021" class="csl-entry" role="listitem">
+Thomas, G., Klose, M., Laíns, F., Stufft, D., Chung, T., Rivera, S.,
+Hashman, E., &amp; Gedam, P. (2021). <em>Marking <span>Python</span>
+base environments as <span>“externally managed”</span></em> (PEP 668).
+Python Enhancement Proposals. <a href="https://peps.python.org/pep-0668/">https://peps.python.org/pep-0668/</a>
+</div>
+<div id="ref-purdueowl2026" class="csl-entry" role="listitem">
+<em>Toulmin argument</em>. (n.d.). Purdue <span>OWL</span>. Retrieved
+December 16, 2026, from <a href="https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html">https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html</a>
+</div>
+<div id="ref-gao2020" class="csl-entry" role="listitem">
+U.S. Government Accountability Office. (2020). <em>Cost estimating and
+assessment guide: Best practices for developing and managing program
+costs</em> (GAO-20-195G). <span>U.S. Government Accountability
+Office</span>. <a href="https://www.gao.gov/products/gao-20-195g">https://www.gao.gov/products/gao-20-195g</a>
+</div>
+<div id="ref-vanrossum2001" class="csl-entry" role="listitem">
+<span class="nocase">van Rossum, G., Warsaw, B., &amp; Coghlan,
+A.</span> (2001). <em><span>PEP</span> 8: Style guide for
+<span>Python</span> code</em>. Python Enhancement Proposals. <a href="https://peps.python.org/pep-0008/">https://peps.python.org/pep-0008/</a>
+</div>
+<div id="ref-vaswani2017" class="csl-entry" role="listitem">
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez,
+A. N., Kaiser, L., &amp; Polosukhin, I. (2017). <em>Attention is all you
+need</em> (arXiv:1706.03762). arXiv. <a href="https://doi.org/10.48550/arXiv.1706.03762">https://doi.org/10.48550/arXiv.1706.03762</a>
+</div>
+<div id="ref-wai2024" class="csl-entry" role="listitem">
+W3C Web Accessibility Initiative. (2024). <em>Selecting web
+accessibility evaluation tools</em>. W3C WAI (updated 13 May 2024). <a href="https://www.w3.org/WAI/test-evaluate/tools/selecting/">https://www.w3.org/WAI/test-evaluate/tools/selecting/</a>
+</div>
+<div id="ref-wang2026" class="csl-entry" role="listitem">
+Wang, H.-H., &amp; Gibbons, S. (2026, November 13). <em>Journey mapping
+101</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/journey-mapping-101/">https://www.nngroup.com/articles/journey-mapping-101/</a>
+</div>
+<div id="ref-washizaki2026" class="csl-entry" role="listitem">
+Washizaki, H. (Ed.). (2026). <em>Guide to the software engineering body
+of knowledge (<span>SWEBOK</span> guide)</em> (Version 4.0a). IEEE
+Computer Society. <a href="https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf">https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf</a>
+</div>
+<div id="ref-watt2014" class="csl-entry" role="listitem">
+Watt, A., &amp; Eng, N. (2014). <em>Database design</em> (2nd ed.).
+BCcampus. <a href="https://opentextbc.ca/dbdesign01/">https://opentextbc.ca/dbdesign01/</a>
+</div>
+<div id="ref-wiggins2017a" class="csl-entry" role="listitem">
+Wiggins, A. (2017a). <em><span>III</span>. <span>Config</span></em>. The
+Twelve-Factor App. <a href="https://12factor.net/config">https://12factor.net/config</a>
+</div>
+<div id="ref-wiggins2017b" class="csl-entry" role="listitem">
+Wiggins, A. (2017b). <em><span>IV</span>. Backing services</em>. The
+Twelve-Factor App. <a href="https://12factor.net/backing-services">https://12factor.net/backing-services</a>
+</div>
+<div id="ref-wiggins2017e" class="csl-entry" role="listitem">
+Wiggins, A. (2017c). <em><span>IX</span>.
+<span>Disposability</span></em>. The Twelve-Factor App. <a href="https://12factor.net/disposability">https://12factor.net/disposability</a>
+</div>
+<div id="ref-wiggins2017f" class="csl-entry" role="listitem">
+Wiggins, A. (2017d). <em><span>V</span>. <span>Build</span>, release,
+run</em>. The Twelve-Factor App. <a href="https://12factor.net/build-release-run">https://12factor.net/build-release-run</a>
+</div>
+<div id="ref-wiggins2017c" class="csl-entry" role="listitem">
+Wiggins, A. (2017e). <em><span>X</span>. <span>Dev</span>/prod
+parity</em>. The Twelve-Factor App. <a href="https://12factor.net/dev-prod-parity">https://12factor.net/dev-prod-parity</a>
+</div>
+<div id="ref-wiggins2017d" class="csl-entry" role="listitem">
+Wiggins, A. (2017f). <em><span>XI</span>. <span>Logs</span></em>. The
+Twelve-Factor App. <a href="https://12factor.net/logs">https://12factor.net/logs</a>
+</div>
+<div id="ref-willison2025" class="csl-entry" role="listitem">
+Willison, S. (2025, March 19). <em>Not all <span>AI</span>-assisted
+programming is vibe coding (but vibe coding rocks)</em>. Simon
+Willison’s Weblog. <a href="https://simonwillison.net/2025/Mar/19/vibe-coding/">https://simonwillison.net/2025/Mar/19/vibe-coding/</a>
+</div>
+<div id="ref-wing2006" class="csl-entry" role="listitem">
+Wing, J. M. (2006). Computational thinking. <em>Communications of the
+ACM</em>, <em>49</em>(3), 33–35. <a href="https://doi.org/10.1145/1118178.1118215">https://doi.org/10.1145/1118178.1118215</a>
+</div>
+<div id="ref-winters2020b" class="csl-entry" role="listitem">
+Winters, T. (2020). Dependency management. In T. Winters, T. Manshreck,
+&amp; H. Wright (Eds.), <em>Software engineering at <span>Google</span>:
+Lessons learned from programming over time</em> (Chapter 21). O’Reilly
+Media. <a href="https://abseil.io/resources/swe-book/html/ch21.html">https://abseil.io/resources/swe-book/html/ch21.html</a>
+</div>
+<div id="ref-woods2026" class="csl-entry" role="listitem">
+Woods, G. (n.d.). <em>The <span>AI</span>-driven leader: The
+<span>CRIT</span> framework</em>. AI Leadership (book website).
+Retrieved December 14, 2026, from <a href="https://www.aileadership.com/book">https://www.aileadership.com/book</a>
+</div>
+<div id="ref-zeller2024" class="csl-entry" role="listitem">
+Zeller, A. (2024). Introduction to debugging. In <em>The debugging
+book</em>. CISPA Helmholtz Center for Information Security. <a href="https://www.debuggingbook.org/html/Intro_Debugging.html">https://www.debuggingbook.org/html/Intro_Debugging.html</a>
+</div>
+<div id="ref-zeller2025" class="csl-entry" role="listitem">
+Zeller, A. (2025). Reducing failure-inducing inputs. In <em>The
+debugging book</em>. CISPA Helmholtz Center for Information Security. <a href="https://www.debuggingbook.org/html/DeltaDebugger.html">https://www.debuggingbook.org/html/DeltaDebugger.html</a>
+</div>
+</div>
+
+
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/markumreed\.github\.io\/business-app-dev\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapters/21-capstone.html" class="pagination-link" aria-label="Capstone: Developing an AI-Augmented Business Application">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Capstone: Developing an AI-Augmented Business Application</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./appendices/a-python.html" class="pagination-link" aria-label="Python Essentials">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Python Essentials</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Markum Reed. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
